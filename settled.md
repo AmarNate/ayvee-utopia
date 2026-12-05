@@ -127,3 +127,22 @@ that he kept are proven here too.
 | what he said | what proves it holds | result |
 |---|---|---|
 | "I hear scratching and it speeds up when it scratches ... I hear it at the beginning" | `clipTap` / `clipTapSound`; a clip's sound as long as its picture, the test song's bass hits all 0.500 s apart (`tools/scripts/clip_sound.mjs`) | holds; a real Tab clip needs his hands |
+
+## Standing rulings from before α1.3.1 (Sept–Oct 2026), carried from memory on 5 Dec 2026
+
+| what he said | where it lives now |
+|---|---|
+| The song that started Ay-Vee: "right now" by onlywoke | lore |
+| Ay-Vee runs on online playlists because that is how he listens: he doesn't buy music, he streams on YouTube Premium (26 Sept) | Songs / Tab |
+| 0.x → Alpha 1.0 "because that's what it is", shown as α1.0 (25 Sept) | version mark |
+| Ay-Vee and the Scribe share one version number: a release with updates is reshaped and renamed; one without is still renamed to match (26 Sept) | both builds |
+| Sensitivity means how quiet a layer can be and still register, not swirly-goes-BRRR ("swirLIE"); each band read between its own floor and ceiling (18 Sept, built 0.4) | the analyser |
+| Pelvy (coined 13 Sept): a companion, not a standalone embodiment; he is the Echo mechanism — gathers Echoes, holds at most 3 stacks, hoarding doesn't work because he trebles to oversaturation; Focused Frequency relieves him and he transmutes what he gathered into the Focus that releases the embodiment; the tremble is anticipation and wanting to give, not suffering | `pelvy*` |
+| F spends everything Pelvy holds; 1, 2 and 3 stacks are three different Focuses, each kicking up her release fantasy a bit more (3 Oct) | `focus.*` |
+| Hingez (25 Sept): literal hinges going unhinged ever so slightly and then going back in, in high-tech mythic realism — the frame some nasty material, the hinges made of frequency (WIP, flagged in the build) | `hingez.wip` |
+| 900 points: the count is set by measurement against the frame budget, never offered to him as options; a check that can be run must not be pushed onto him (29 Sept) | statute |
+| If the only fix is reducing something, tell him first (30 Sept) | statute |
+| The test kit: Telo, right now, Growing Pain, lowerr, So proud, Death of a Daydream (sixth, 3 Oct), Astro Radio Disco, Possession, Your Type | `tools/` |
+| Glass panes yes (3 Oct); Matherin: his email signature is the reference until he makes real glyphs (the whole language to be phonetic glyphs) | DESIGN.md |
+| Chrome on his PC paints Canvas hardware accelerated (chrome://gpu, GTX 1080) | setup |
+| Live: https://amarnate.github.io/ayvee-utopia/ — after every upload, hard refresh (Ctrl+Shift+R) | standing |

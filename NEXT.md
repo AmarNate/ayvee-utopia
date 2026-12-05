@@ -1,0 +1,19 @@
+# Ay-Vee · what's next (open)
+
+Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
+
+## α1.6
+- Gali and Wren designed fresh by Claude ("you go have fun"), shown as sketches before any build; the approved 16 Nov sketches are dropped. Gali keeps her cannonball; her flat-water look "doesn't translate quirkiness" — a full visual/character rethink plus her Focus with Pelvy. Wren's movement and personality are fine; his look gets a redesign "to make his spot in the verse solidified."
+- Pelvy goes INSIDE each embodiment on Focus, relative to how each is made (e.g. Wren: Pelvy joins him for a sec, then on release Wren cascades into bursts of cinders, "WREN ALL AROUND").
+- More "reactions" to music elements for Bod-e and Gali, giving them character. His standard: readable to the naked eye and anthropomorphic, like a person's emotional response.
+
+## Ideas to simmer (his)
+- Room effects inside her existing room (a club, "feels like home"), toggled on there: a spotlight from above, blackout before a slam, a rare strobe, beams through haze, the floor catching the light; e.g. a drop-in disco-ball-like fixture that is Focused Light™. No new room (2 Dec).
+- The woven thread: Ay-Vee recognising the one element woven through each song he loves (often the sound hiding at the back) and reacting when it comes back — the thread mark (α1.5) is the start. His example: 22hrs, the faint violin/cello-like sound in the most peaceful bridge, 2:05 until the chorus ("I wanna become that sound wave").
+- A Render button for frame-perfect offline full visualizers.
+- Device dynamics for the beta phase: many phones, vertical monitors, PC and phone each with their own dynamics (features follow the device; Clip stays on PC). In alpha, builds fit his own PC windows and iPhone 16 Pro.
+- A separate video-creation tool (sound isolation and clip editing moved out of Ay-Vee and the Scribe), with a niche, not "sloppy": cinematic shorts of one luminous being centred in a dark void, mirrored symmetry, chromatic split on hits, tunnel-dive camera, colour shifting by section, his handle as signature — after Ay-Vee and the Scribe.
+
+## Open for his hands
+- His clip test of α1.5d (60 fps grid).
+- Thread on 22hrs, a real drop, frames on Wren's 3-stack Focus, Lab Record step count.
