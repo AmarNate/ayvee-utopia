@@ -146,3 +146,5 @@ that he kept are proven here too.
 | Glass panes yes (3 Oct); Matherin: his email signature is the reference until he makes real glyphs (the whole language to be phonetic glyphs) | DESIGN.md |
 | Chrome on his PC paints Canvas hardware accelerated (chrome://gpu, GTX 1080) | setup |
 | Live: https://amarnate.github.io/ayvee-utopia/ — after every upload, hard refresh (Ctrl+Shift+R) | standing |
+| Its own icon, C (the release), home-screen name Ay-Vee; a home on every open: veils, title, the four vessels, Pelvy, start (also wakes the sound); first-visit words word for word with take the tour; a quiet loop on the homes only (7 Dec) | `AVHome`, scripts/home_check.cjs |
+| No saver yet: when it comes, his spec in NEXT.md (off by default; sleep = when the queue ends, or after 5 / 10 / 15 / 30 min; the clock starts at the queue's end, never on mouse movement; one touch wakes it straight into the studio) (7 Dec) | NEXT.md |

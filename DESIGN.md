@@ -109,6 +109,19 @@ No piece has a size of its own choosing: each is its content plus its breath, so
 - `tools/scripts/ink_check.mjs`: no plain white or grey ink in the HUD, in the same four states.
 - One hit fails.
 
+## 9 · The home (α1.5.1)
+
+Before the studio, on every open: the room powers up first (the veils' lit edges trace in from the window's corners,
+structure blue), then the title ("Ay-Vee" in structure blue, "Utopia" in the lamp lime), then the four awake vessels
+curve into shape one by one, each in its own colour holding its own light, then Pelvy's lantern comes in, then
+**start** in his lime. Quiet loop while it waits (the homes only, his ruling 7 Dec 2026): the vessels breathe, a
+current runs the veils, Pelvy roams on a slow figure of eight. Everything is a lamp or ink: no boxes, no plates. The
+first visit carries the old card's words word for word (blue-tinted ink, never grey) and **take the tour** in gold.
+Start presses the card's own Just start (the sound wakes on that tap); the home pulls back into the studio in 0.4 s.
+PC: the title at 22% of the height, the vessels in a row at 40%, start at 60%, the words from 70%. Phone: the title at
+15%, the vessels 2 x 2 at 27% and 42%, start at 53%, the words from 61%; its veils stay in the corners, clear of the
+words. Checked by `scripts/home_check.cjs`.
+
 ## Phone
 
 The phone layout keeps α1.4's and moves onto its own system in its own pass.

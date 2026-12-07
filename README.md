@@ -21,4 +21,4 @@ Designed by me, built by directing Claude. I set the vision, the look and the ru
 
 The look is my own design language, **Frequency Realism**: a dark field, bevelled plates, circuit traces, and light that behaves like real light.
 
-**Status:** alpha, in active development.
+**Status:** alpha (α1.5.1), in active development. Added to an iPhone's home screen it is its own app, Ay-Vee, and every open starts on its home.

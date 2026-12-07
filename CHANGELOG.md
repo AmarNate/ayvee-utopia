@@ -1,5 +1,29 @@
 # Ay-Vee changelog
 
+## α1.5.1 · 7 Dec 2026 · the icon and the home
+Base: α1.5d. Asked: "a round of app icons ... can you just also include Av here too? It's the one that we can start
+pushing to people for testing", and an idle home that animates with a little button to start. Icon C, the release (his
+pick); the home's storyboard (board 5) taken as drawn (his answer to that one question did not come through; he sees
+it on the sheets before it ships); it shows on every open.
+- **The icon** (C, the release): the vessel gone acute, the held light breaking out of its mouth in the Ears' four
+  colours. Drawn by the app's own code (`AVHome.icon`, `scripts/make_icon.cjs`), in icons/ (1024, 512, 192, 180),
+  with `manifest.webmanifest` and the home-screen tags: on an iPhone's home screen it is its own app, **Ay-Vee**.
+- **The home:** the studio powers up (the veils' lit edges trace in from the window's corners), "Ay-Vee Utopia"
+  lights, the four awake vessels (Bod-e, Gali, Hingez, Wren) curve into shape one by one in their own colours, each
+  holding its light, Pelvy's lantern comes in and roams, and **start** lights in his lime. While it waits: the vessels
+  breathe (soft to a little acute and back), a current runs the veils now and then, Pelvy roams. PC: the vessels in a
+  row; phone: a 2 x 2.
+- **Start also wakes the sound:** it presses the first-visit card's own Just start, so what it does is unchanged.
+  On a first visit the card's words sit on the home word for word, with **take the tour** (presses the card's own
+  Take the tour). The old card no longer shows; its words and buttons are the home's now.
+- While the home is up, no key reaches the studio behind it; Enter or Space is start.
+- No boxes, no plates, just ink (DESIGN 2): start and take the tour are lit words.
+
+Saver (the home coming back on its own) is not in this build, by his call: his spec is in NEXT.md for the next chat.
+The full function check (functions.mjs) could not run: its helper `lib.mjs` was never in the repo (it lived in an
+old session's folder). `scripts/home_check.cjs` checks the home, the start and the tour, and proves the studio after
+start is the old build's studio after Just start, control for control. Rebuilding lib.mjs is in NEXT.md.
+
 ## α1.5d · 24 Nov 2026 · the clip's picture on a 60 fps grid
 Base: α1.5c. Nate: "am I tripping or is it lagging occasionally?" His 22hrs clip: sound fixed (169.92 s against
 169.93 s of picture), but 1382 skipped frames in 170 s, mostly every 4th or 5th frame, 53 fps on average.

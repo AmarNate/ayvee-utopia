@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Ay-Vee · α1.5.1 · 7 Dec 2026: the icon (C, the release) and the home: the studio powers up, the four awake vessels wake, Pelvy comes in, "start" (which also wakes the sound); the first-visit words moved onto it word for word -->
 <!-- Ay-Vee · α1.5d (alpha 1.5d, the studio HUD + the clip sound and picture) · 23 Nov 2026 · VeilAcute CurVessels, Patch 1.5: They Come Alive.
      Bod-e's body moves with the song and carries her reactions (the brace, the crumple-then-burst drop, the held
      breath, letting go on a held note and snapping back), Pelvy fills with excitement instead of trembling and goes
@@ -19,8 +20,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Ay-Vee Utopia α1.5d</title>
-<meta name="version" content="α1.5d">
+<title>Ay-Vee Utopia α1.5.1</title>
+<meta name="version" content="α1.5.1">
+<!-- α1.5.1: the home-screen app, its own icon (C, the release) and its label Ay-Vee -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ay-Vee">
+<meta name="theme-color" content="#04070b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
 <meta name="release" content="3 Oct 2026: from α1.3 - the code restructured without changing the picture, Focus no longer slows down on a slow device, one, two or three stacks each do more (F spends one, S spends all), Bod-e's ribbons drawn in tiles, the HUD as glass panes with his mark">
 <style>
 /* Ay-Vee Utopia α1.3.1 · the HUD wears Frequency Realism: a dark field, baby blue as structure and a
@@ -1988,7 +1998,7 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
 <div id="hud">
 <div id="title" class="blade" data-blade="tl">
   <svg class="rune" aria-hidden="true"><use href="#rune" /></svg>
-  <span class="wm"><b>Ay-Vee</b><span class="room">in <i>Utopia</i> · <span id="titleSub">α1.5d · BOD-E</span></span></span>
+  <span class="wm"><b>Ay-Vee</b><span class="room">in <i>Utopia</i> · <span id="titleSub">α1.5.1 · BOD-E</span></span></span>
   <span class="tdots"><button id="legendBtn" class="dotb" title="Tour and guide" aria-label="Tour and guide">?</button><button id="tellBtn" class="dotb" title="Tell Nate: report something" aria-label="Tell Nate">&#9993;</button><button id="immerseP" class="dotb phone-only" title="Immerse" aria-label="Immerse">&#9974;</button></span>
 </div>
 
@@ -2192,7 +2202,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
   /* the metadata db (statute, article 2): what must not drift between builds */
   const AV = Object.freeze({
-    version: 'α1.5d',
+    version: 'α1.5.1',
     patch: 'VeilAcute CurVessels, Patch 1.5: They Come Alive',
     EMB: Object.freeze([
       Object.freeze({ id: 'bode', name: 'Bod-e', awake: true }),
@@ -9616,6 +9626,299 @@ If you want to offset all timestamps of a track such that the first one is zero,
   requestAnimationFrame(frame);
   earsStart();
 })();
+</script>
+<!-- ======================================================================
+     α1.5.1 · THE HOME (7 Dec 2026, his yes on the storyboard: board 5)
+     Every open: the studio powers up (the veils' lit edges trace in from the window's corners), the title lights,
+     the four awake vessels curve into shape one by one, each holding its own light, Pelvy's lantern comes in and
+     roams, and "start" lights in his lime. Start also wakes the sound (a browser wants a tap for that anyway).
+     First visit: the first-visit card's words, word for word, under start, and "take the tour".
+     The home's buttons press the card's own buttons (#start, #tourGo), so what they do is unchanged.
+     ====================================================================== -->
+<style>
+#avHome { position: fixed; inset: 0; z-index: 99; background: #04070b; transition: opacity 0.4s ease, transform 0.4s ease; }
+#avHome.gone { opacity: 0; transform: scale(0.97); pointer-events: none; }
+#avHome canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#avHome .av-words { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; opacity: var(--words, 0); }
+/* no boxes and no plates, just ink (DESIGN 2): the studio's button face is taken off the home's words */
+#avHome button { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0; min-width: 0; height: auto; }
+#avHome .av-go {
+  top: var(--go-y); font: 600 22px var(--sans, system-ui, sans-serif); letter-spacing: 0.06em; color: #b6ff3c;
+  text-shadow: 0 0 12px rgba(182, 255, 60, 0.55); background: none; border: 0; padding: 10px 26px; cursor: pointer;
+}
+#avHome .av-go:hover, #avHome .av-go:focus-visible { outline: none; text-shadow: 0 0 16px rgba(182, 255, 60, 0.85); transform: translateX(-50%) scale(1.08); }
+#avHome .av-first { top: var(--first-y); width: min(560px, 88vw); font-size: 14px; line-height: 1.55; color: #7f9db3; }
+#avHome .av-first p { margin: 0 0 8px; }
+#avHome .av-first b { color: #a9cde3; font-weight: 600; }
+#avHome .av-tour {
+  display: inline-block; margin-top: 6px; font: 600 15px var(--sans, system-ui, sans-serif); color: #ffd64a; letter-spacing: 0.04em;
+  text-shadow: 0 0 10px rgba(255, 214, 74, 0.45); background: none; border: 0; padding: 8px 16px; cursor: pointer;
+}
+#avHome .av-tour:hover, #avHome .av-tour:focus-visible { outline: none; text-shadow: 0 0 14px rgba(255, 214, 74, 0.8); }
+@media (prefers-reduced-motion: reduce) { #avHome { transition: none; } }
+</style>
+<div id="avHome" aria-label="Ay-Vee Utopia">
+  <canvas aria-hidden="true"></canvas>
+  <button class="av-words av-go" id="avStart" aria-label="start: into the studio, and the sound wakes">start</button>
+  <div class="av-words av-first" id="avFirst" hidden>
+    <div class="av-first-text"></div>
+    <button class="av-tour" id="avTour">take the tour</button>
+  </div>
+</div>
+<script>
+/* α1.5.1 · the home. Contents:
+     1. the timeline (seconds)
+     2. drawing: the veils, the title, a vessel, Pelvy
+     3. the home: every open, gone on start; a quiet loop while it waits
+     4. the icon: C, the release (the vessel gone acute, the held light breaking out) */
+window.AVHome = (function () {
+  'use strict';
+  const BLUE = '#8fd6ff', LIME = '#b6ff3c';
+  const EMB = [['#62f58a', 'Bod-e'], ['#2ad4ff', 'Gali'], ['#b07bff', 'Hingez'], ['#ff8a2a', 'Wren']];
+  const STR = ['#ff4d6a', '#ff9c3a', '#62f58a', '#b07bff'];
+
+  /* ---------- 1. the timeline ---------- */
+  const T = { veils: 0.6, title: 0.9, vessels: 1.6, pelvy: 1.6, words: 1.9, rest: 2.2, currentEvery: 4.4, currentFor: 1.6 };
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  function at(t, rest) {
+    if (rest) return { veils: 1, title: 1, vessels: 4, pelvy: 1, words: 1, idle: 0, current: -1 };
+    const idle = Math.max(0, t - T.rest), cur = idle % T.currentEvery;
+    return {
+      veils: ease(t / T.veils),
+      title: ease((t - T.veils) / (T.title - T.veils)),
+      vessels: clamp((t - T.title) / (T.vessels - T.title)) * 4,
+      pelvy: ease((t - T.pelvy) / 0.5),
+      words: ease((t - T.words) / 0.35),
+      idle,
+      current: idle > 0.8 && cur < T.currentFor ? cur / T.currentFor : -1
+    };
+  }
+
+  /* ---------- 2. drawing ---------- */
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+
+  /* light along a path without a blur: a wide faint line, a narrower one, a pale core (cheap enough for every frame) */
+  function light(g, path, col, w, a) {
+    g.save();
+    g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col;
+    [[5, 0.07], [2.6, 0.16], [1.2, 0.75]].forEach(([k, al]) => { g.globalAlpha = al * a; g.lineWidth = w * k; path(); g.stroke(); });
+    g.globalAlpha = 0.85 * a; g.lineWidth = Math.max(0.7, w * 0.4); g.strokeStyle = 'rgba(232,248,255,0.9)'; path(); g.stroke();
+    g.restore();
+  }
+  function lamp(g, x, y, r, col, a) {
+    g.save(); g.globalAlpha = a;
+    let h = g.createRadialGradient(x, y, 0, x, y, r * 6);
+    h.addColorStop(0, rgba(col, 0.3)); h.addColorStop(1, rgba(col, 0));
+    g.fillStyle = h; g.beginPath(); g.arc(x, y, r * 6, 0, 7); g.fill();
+    h = g.createRadialGradient(x, y, 0, x, y, r * 2);
+    h.addColorStop(0, rgba(col, 0.95)); h.addColorStop(1, rgba(col, 0));
+    g.fillStyle = h; g.beginPath(); g.arc(x, y, r * 2, 0, 7); g.fill();
+    g.fillStyle = 'rgba(236,250,240,0.92)'; g.beginPath(); g.arc(x, y, r * 0.6, 0, 7); g.fill();
+    g.restore();
+  }
+
+  /* a VeilAcute CurVessel: a curve that holds a light; k is how acute it is (0 soft, 1 acute, as on release) */
+  function vesselPath(g, x, y, s, k) {
+    return () => {
+      g.beginPath(); g.moveTo(x - s, y - s * 0.9);
+      g.quadraticCurveTo(x - s * (0.15 + k * 0.17), y + s * (1 - k * 0.1), x, y + s * (0.55 + 0.6 * k));
+      g.quadraticCurveTo(x + s * (0.15 + k * 0.17), y + s * (1 - k * 0.1), x + s, y - s * 0.9);
+    };
+  }
+  function vessel(g, x, y, s, col, k, a) {
+    light(g, vesselPath(g, x, y, s, k), col, Math.max(1.2, s * 0.055), a);
+    lamp(g, x, y + s * 0.15, s * 0.09, col, a);
+  }
+
+  /* the veils: the dark side of each corner's curve with its lit edge, as on the studio's hardware */
+  function veilPaths(g, w, h) {
+    if (w < h) /* the phone: shorter curves, kept to the corners and clear of the words */
+      return [
+        () => { g.beginPath(); g.moveTo(0, h * 0.2); g.quadraticCurveTo(w * 0.1, h * 0.07, w * 0.32, 0); },
+        () => { g.beginPath(); g.moveTo(w, h * 0.14); g.quadraticCurveTo(w * 0.9, h * 0.05, w * 0.74, 0); },
+        () => { g.beginPath(); g.moveTo(w, h * 0.93); g.quadraticCurveTo(w * 0.9, h * 0.96, w * 0.78, h); }
+      ];
+    return [
+      () => { g.beginPath(); g.moveTo(0, h * 0.42); g.quadraticCurveTo(w * 0.12, h * 0.2, w * 0.3, 0); },
+      () => { g.beginPath(); g.moveTo(w, h * 0.3); g.quadraticCurveTo(w * 0.88, h * 0.12, w * 0.78, 0); },
+      () => { g.beginPath(); g.moveTo(w, h * 0.8); g.quadraticCurveTo(w * 0.85, h * 0.86, w * 0.7, h); }
+    ];
+  }
+  function veils(g, w, h, on) {
+    if (on <= 0) return;
+    g.save();
+    g.setLineDash([2400 * on, 2400]);
+    veilPaths(g, w, h).forEach((p) => light(g, p, BLUE, 1.1, 0.8));
+    g.restore();
+  }
+  /* the current that runs the veils now and then: a short bright stretch travelling along each edge */
+  function current(g, w, h, u) {
+    if (u < 0) return;
+    g.save();
+    g.setLineDash([60, 2400]); g.lineDashOffset = -u * 1400;
+    veilPaths(g, w, h).forEach((p) => light(g, p, BLUE, 1.6, Math.sin(u * Math.PI)));
+    g.restore();
+  }
+
+  function title(g, L, a) {
+    if (a <= 0) return;
+    g.save();
+    g.globalAlpha = a; g.textBaseline = 'alphabetic';
+    g.font = `600 ${L.titleSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+    const w1 = g.measureText('Ay-Vee ').width, w2 = g.measureText('Utopia').width, x0 = L.cx - (w1 + w2) / 2;
+    g.shadowBlur = 14;
+    g.shadowColor = BLUE; g.fillStyle = BLUE; g.fillText('Ay-Vee', x0, L.titleY);
+    g.shadowColor = LIME; g.fillStyle = LIME; g.fillText('Utopia', x0 + w1, L.titleY);
+    g.restore();
+  }
+
+  /* ---------- 3. the home ---------- */
+  const H = { el: null, cv: null, raf: 0, t0: 0, L: null, still: false, open: false, back: null };
+
+  /* the vessels in a row on the PC, a 2 x 2 on the phone; the title above, start under them */
+  function layout() {
+    const w = window.innerWidth, h = window.innerHeight, k = Math.min(window.devicePixelRatio || 1, 2), phone = w < h;
+    const s = phone ? Math.min(34, w * 0.08) : Math.min(46, h * 0.05);
+    const spots = phone
+      ? EMB.map((_, i) => [w / 2 + (i % 2 ? 1 : -1) * w * 0.2, h * (i < 2 ? 0.27 : 0.42)])
+      : EMB.map((_, i) => [w / 2 + (i - 1.5) * Math.min(w * 0.13, s * 5.6), h * 0.4]);
+    H.L = { w, h, k, phone, cx: w / 2, s, spots, titleSize: phone ? 30 : 40, titleY: h * (phone ? 0.15 : 0.22), pelvyY: h * (phone ? 0.345 : 0.29) };
+    H.cv.width = Math.round(w * k); H.cv.height = Math.round(h * k);
+    H.el.style.setProperty('--go-y', Math.round(h * (phone ? 0.53 : 0.6)) + 'px');
+    H.el.style.setProperty('--first-y', Math.round(h * (phone ? 0.61 : 0.7)) + 'px');
+    H.back = null;
+  }
+
+  /* Pelvy's lantern roams between the vessels on a slow figure of eight */
+  function pelvy(g, L, s) {
+    if (s.pelvy <= 0) return;
+    const t = s.idle + 0.6, span = L.phone ? L.w * 0.26 : Math.min(L.w * 0.22, L.s * 8);
+    lamp(g, L.cx + Math.sin(t * 0.55) * span, L.pelvyY + Math.sin(t * 1.1) * L.s * 0.45, L.phone ? 3.5 : 4.5, LIME, s.pelvy);
+  }
+
+  function vessels(g, L, s) {
+    L.spots.forEach(([x, y], i) => {
+      const a = clamp(s.vessels - i);
+      if (a <= 0) return;
+      const breath = Math.sin(s.idle * 0.9 + i * 1.3);
+      vessel(g, x, y, L.s * (1 + 0.05 * breath), EMB[i][0], 0.22 + 0.14 * breath * clamp(s.idle), a);
+      g.save();
+      g.globalAlpha = a * 0.9; g.font = `500 ${L.phone ? 12 : 13}px system-ui, sans-serif`; g.textAlign = 'center';
+      g.fillStyle = EMB[i][0]; g.fillText(EMB[i][1], x, y + L.s * 1.75);
+      g.restore();
+    });
+  }
+
+  function lashes(g, w, h) {
+    const v = g.createRadialGradient(w / 2, h * 0.46, Math.min(w, h) * 0.32, w / 2, h * 0.46, Math.max(w, h) * 0.72);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
+    g.fillStyle = v; g.fillRect(0, 0, w, h);
+  }
+
+  /* the room: deep blue-black with a little cool light in its middle */
+  function room(g, w, h) {
+    g.fillStyle = '#04070b'; g.fillRect(0, 0, w, h);
+    const r = g.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h * 0.45, Math.max(w, h) * 0.6);
+    r.addColorStop(0, 'rgba(40,70,110,0.16)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = r; g.fillRect(0, 0, w, h);
+  }
+
+  function paint(s) {
+    const g = H.cv.getContext('2d'), L = H.L, rested = s.veils >= 1 && s.title >= 1;
+    if (rested && !H.back) { /* once arrived, the room, the veils and the title are one layer made once */
+      H.back = document.createElement('canvas'); H.back.width = H.cv.width; H.back.height = H.cv.height;
+      const b = H.back.getContext('2d'); b.setTransform(L.k, 0, 0, L.k, 0, 0);
+      room(b, L.w, L.h); veils(b, L.w, L.h, 1); title(b, L, 1);
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    if (rested) g.drawImage(H.back, 0, 0);
+    g.setTransform(L.k, 0, 0, L.k, 0, 0);
+    if (!rested) { room(g, L.w, L.h); veils(g, L.w, L.h, s.veils); title(g, L, s.title); }
+    current(g, L.w, L.h, s.current);
+    vessels(g, L, s);
+    pelvy(g, L, s);
+    lashes(g, L.w, L.h);
+    H.el.style.setProperty('--words', s.words.toFixed(3));
+  }
+
+  function tick(now) { paint(at((now - H.t0) / 1000)); H.raf = requestAnimationFrame(tick); }
+  function stop() { cancelAnimationFrame(H.raf); H.raf = 0; }
+
+  function show() {
+    let seen = false;
+    try { seen = !!localStorage.getItem('ayvee.seen'); } catch (e) {}
+    const first = document.getElementById('avFirst');
+    first.hidden = seen;
+    if (!seen) { /* the card's own words, word for word */
+      const ps = document.querySelectorAll('#tut .card > p');
+      first.querySelector('.av-first-text').innerHTML = Array.from(ps).map((p) => p.outerHTML).join('');
+    }
+    H.el.hidden = false; H.el.classList.remove('gone'); H.open = true;
+    layout(); stop(); H.t0 = performance.now();
+    if (H.still) paint(at(0, true)); else H.raf = requestAnimationFrame(tick);
+    setTimeout(() => H.open && document.getElementById('avStart').focus({ preventScroll: true }), 60);
+  }
+
+  /* start / the tour: the home pulls back into the studio (0.4 s) and the card's own button does the rest */
+  function leave(button, instant) {
+    if (!H.open) return;
+    H.open = false;
+    H.el.classList.add('gone');
+    const b = document.getElementById(button);
+    if (b) b.click();
+    setTimeout(() => { if (!H.open) { stop(); H.el.hidden = true; } }, instant ? 0 : 420);
+  }
+
+  function init() {
+    H.el = document.getElementById('avHome');
+    H.cv = H.el.querySelector('canvas');
+    H.still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    document.getElementById('avStart').addEventListener('click', () => leave('start'));
+    document.getElementById('avTour').addEventListener('click', () => leave('tourGo'));
+    /* while the home is up, nothing behind it hears a key; Enter or Space is start */
+    window.addEventListener('keydown', (e) => {
+      if (!H.open) return;
+      const own = [...H.el.querySelectorAll('button')].filter((x) => x.offsetParent !== null);
+      if (e.key === 'Enter' || e.key === ' ') { /* the focused word does its own thing; anywhere else it is start */
+        e.preventDefault();
+        leave(document.activeElement && document.activeElement.id === 'avTour' ? 'tourGo' : 'start');
+      } else if (e.key === 'Tab') { /* Tab moves between the home's own words only, never into the studio behind */
+        e.preventDefault();
+        const i = own.indexOf(document.activeElement);
+        const n = own[(i + (e.shiftKey ? own.length - 1 : 1) + own.length) % own.length];
+        if (n) n.focus({ preventScroll: true });
+      }
+      e.stopImmediatePropagation();
+    }, true);
+    window.addEventListener('resize', () => { if (H.open) { layout(); if (H.still) paint(at(0, true)); } });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop(); else if (H.open && !H.still && !H.raf) H.raf = requestAnimationFrame(tick);
+    });
+    show();
+  }
+
+  /* for the checks and the picture sheets: held at a moment (seconds, or 'rest'), the loop stopped */
+  function hold(t) { stop(); paint(t === 'rest' ? at(0, true) : at(t)); }
+
+  /* ---------- 4. the icon: C, the release ---------- */
+  function icon(px) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = px;
+    const g = cv.getContext('2d'), S = 420; g.scale(px / S, px / S);
+    room(g, S, S);
+    const cx = S / 2, cy = S * 0.45;
+    for (let i = 0; i < 9; i++) { /* the held light breaking out of the vessel's mouth, in the Ears' colours */
+      const a = -Math.PI / 2 + (i - 4) * 0.22, r0 = S * 0.07, r1 = S * (0.2 + (i % 3) * 0.05);
+      light(g, () => { g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); }, STR[i % 4], 2.2, 0.85);
+    }
+    vessel(g, cx, S * 0.4, S * 0.3, BLUE, 1, 1);
+    lashes(g, S, S);
+    return cv;
+  }
+
+  return { init, show, hold, icon, timing: T, running: () => !!H.raf, isOpen: () => H.open };
+})();
+window.addEventListener('DOMContentLoaded', () => window.AVHome.init());
 </script>
 </body>
 </html>

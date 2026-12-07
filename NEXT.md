@@ -7,6 +7,22 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
 - Pelvy goes INSIDE each embodiment on Focus, relative to how each is made (e.g. Wren: Pelvy joins him for a sec, then on release Wren cascades into bursts of cinders, "WREN ALL AROUND").
 - More "reactions" to music elements for Bod-e and Gali, giving them character. His standard: readable to the naked eye and anthropomorphic, like a person's emotional response.
 
+## The saver (his spec, 7 Dec 2026, for the next Ay-Vee chat)
+The home coming back on its own when the music has stopped, as a screensaver. His reason: "I would hate it to have to
+open AV every time a song ends; sometimes I am playing WoW and can't immediately turn to AV if the song is out." No
+movement does not mean someone is away: they may be on another screen.
+- A **saver** button in the screen tools (beside Clip and Immerse), **off by default**. Turning it on offers two
+  things: the **mode** and, for "after", the **time**.
+- Modes: **sleep** = the home comes back as soon as the queue ends; **after** = it comes back after **5 · 10 · 15
+  minutes**, or **30** for the extreme cases (numbers locked).
+- The clock starts when the queue ends (nothing playing). Mouse movement is not the trigger.
+- **One touch wakes it** (any click or key) straight back into the studio: no start, no re-entering the app.
+- Remembered per browser.
+
+## Also for the next chat
+- Rebuild `lib.mjs` (the helper the function check `functions.mjs` imports; it lived in an old session's folder and
+  never reached the repo), so the full function check runs again.
+
 ## Ideas to simmer (his)
 - Room effects inside her existing room (a club, "feels like home"), toggled on there: a spotlight from above, blackout before a slam, a rare strobe, beams through haze, the floor catching the light; e.g. a drop-in disco-ball-like fixture that is Focused Light™. No new room (2 Dec).
 - The woven thread: Ay-Vee recognising the one element woven through each song he loves (often the sound hiding at the back) and reacting when it comes back — the thread mark (α1.5) is the start. His example: 22hrs, the faint violin/cello-like sound in the most peaceful bridge, 2:05 until the chorus ("I wanna become that sound wave").
