@@ -19,7 +19,7 @@ const there = ['js', 'js/vendor', 'css'].flatMap((d) => fs.readdirSync(path.join
 say(names.every((n) => there.includes(n)) && there.every((n) => names.includes(n)) && new Set(names).size === names.length, 'every file there is is asked for, once', asked.length + ' files');
 const wrong = asked.filter((a) => !a.endsWith('?v=' + version.slice(1)));
 say(!wrong.length, 'every file is asked for by this version, so a browser never mixes two builds', version + (wrong.length ? ' but ' + wrong.join(' ') : ''));
-say(page.includes(`<meta name="version" content="${version}">`), "the page carries the db's version");
+say(page.includes(`<meta name="version" content="${version}">`) && page.includes(` ${version}</title>`), "the page and its title carry the db's version");
 say(new RegExp(`v: '${version}'`).test(db), "What's new has a line for this version");
 const toc = [...page.matchAll(/^ {7}([\w-]+\.js) /gm)].map((m) => m[1]),
   order = names.filter((n) => /^js\/[\w-]+\.js$/.test(n)).map((n) => n.slice(3));
