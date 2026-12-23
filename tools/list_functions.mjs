@@ -5,8 +5,8 @@ import fs from 'node:fs';
 const got = {};
 for (const f of process.argv.slice(2)) for (const r of JSON.parse(fs.readFileSync(f))) got[r.id + ' ' + r.where] = r;
 const cell = (s) => String(s || '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
-const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const version = /version: '(α[^']+)'/.exec(html)[1];
+const db = fs.readFileSync(new URL('../js/db.js', import.meta.url), 'utf8');
+const version = /version: '(α[^']+)'/.exec(db)[1];
 let out = `# Ay-Vee ${version} · every function\n\nMade by tools/list_functions.mjs from tools/functions.mjs and the results of the run. Do not write in it.\n`,
   group = '',
   n = { PASS: 0, FAIL: 0, 'NEEDS HIS HANDS': 0 };

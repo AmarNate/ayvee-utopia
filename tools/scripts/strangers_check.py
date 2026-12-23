@@ -1,5 +1,5 @@
 """The window, the keyboard, the screen reader, no network, flashing."""
-import os, sys
+import glob, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from av import *
 G = {}
@@ -76,7 +76,7 @@ def network():
         g.click('#nextBtn'); g.wait_for_timeout(800); a = audio(g); out = [r for r in g.reqs if not r.startswith(('http://127.0.0.1', 'blob:', 'data:'))]
         try: g.reload(timeout=6000); re_ok = g.evaluate("!!window.AV")
         except Exception as e: re_ok = 'no: ' + str(e).split('\n')[0][:80]
-        return verdict(bool(out), outside_requests=out, all_requests=sorted(set(g.reqs))[:12], plays_offline=a, reload_offline=re_ok, errs=g.errs, console=g.logs[:6], load_bytes=os.path.getsize(COPY + '/index.html'))
+        return verdict(bool(out), outside_requests=out, all_requests=sorted(set(g.reqs))[:12], plays_offline=a, reload_offline=re_ok, errs=g.errs, console=g.logs[:6], load_bytes=sum(os.path.getsize(p) for p in [COPY + '/index.html', *glob.glob(COPY + '/js/**/*.js', recursive=True), *glob.glob(COPY + '/css/*.css')]))
 @t
 def no_motion():
     """Reduced motion asked for: does the home stand still? (the stage: flashing)"""

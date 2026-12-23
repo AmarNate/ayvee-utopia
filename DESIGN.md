@@ -139,6 +139,14 @@ moves with the keyboard. Cards take the keyboard and give it back where it was.
 
 The phone layout keeps α1.4's and moves onto its own system in its own pass.
 
+## 12 · Where it lives (α1.5.2a)
+
+The palette and the materials: `css/base.css`. The parts every panel is made of: `css/parts.css`. The Eclipse underneath:
+`css/hud.css`. The studio on the computer: `css/computer.css`. The phone: `css/phone.css`. The cards, the tour: `css/cards.css`.
+The home: `css/home.css`. A later file wins over an earlier one. How the veils are drawn and move: `js/studio.js`. An
+embodiment's colour is in the db (`AV.EMB`) and in the stylesheet, and `files_check.mjs` holds the two together. While files
+are missing there is only the home's dark, a little cool light in its middle, and two lines of ink.
+
 ## For the next system
 
 Every new UI gets its own DESIGN.md with rules born from its own design. Traditional techniques are tools for

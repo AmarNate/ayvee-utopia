@@ -1,0 +1,396 @@
+/* AY-VEE · THE PHONE
+   iPhone 16 Pro: Chrome and the home-screen app.
+   The seven stylesheets are read in the order index.html names them; a later one wins. */
+
+/* ======================================================================
+   THE PHONE: iPhone 16 Pro, Chrome and the home-screen app (statute, article 8)
+   ====================================================================== */
+@media not all and (min-width: 960px) and (min-aspect-ratio: 5/4) {
+  .phone-only {
+    display: inline-flex !important;
+  }
+
+  .desk {
+    display: none !important;
+  }
+
+  #title {
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: calc(96px + var(--sT));
+    padding: var(--sT) 16px 0 18px;
+    gap: 10px;
+  }
+
+  #title .rune {
+    width: 22px;
+    height: 22px;
+  }
+
+  #title .wm b {
+    font-size: 19px;
+  }
+
+  #title .tdots {
+    gap: 6px;
+    position: absolute;
+    left: 50px;
+    top: calc(var(--sT) + 64px);
+  }
+
+  #title {
+    align-items: flex-start;
+    padding-top: calc(var(--sT) + 18px);
+  }
+
+  #hud .dotb {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  #meter {
+    right: 0;
+    top: 0;
+    width: 146px;
+    height: calc(104px + var(--sT));
+    padding: calc(var(--sT) + 16px) 14px 0 34px;
+    overflow: hidden;
+  }
+
+  #meter .bhead,
+  #meter .erow {
+    display: none;
+  }
+
+  #moreBtn.earsBtn {
+    cursor: pointer;
+    gap: 4px;
+    padding: 0;
+  }
+
+  .strings b {
+    width: 22px;
+  }
+
+  .strings b svg {
+    width: 18px;
+    height: 40px;
+  }
+
+  .strings b em {
+    display: none;
+  }
+
+  #meter.open {
+    width: 100%;
+    height: auto;
+    top: calc(100px + var(--sT));
+    padding: 18px 22px 24px;
+    z-index: 5;
+  }
+
+  #meter.open .bhead,
+  #meter.open .erow {
+    display: flex;
+  }
+
+  #meter.open > .slideBtn {
+    display: none !important;
+  }
+
+  #title .wm .room {
+    font-size: 10.5px;
+  }
+
+  #meter.open .strings b {
+    width: 70px;
+  }
+
+  #meter.open .strings b svg {
+    width: 40px;
+    height: 64px;
+  }
+
+  #meter.open .strings b em {
+    display: block;
+  }
+
+  #meter.open #moreBtn {
+    justify-content: space-around;
+    width: 100%;
+    padding: 14px 0 4px;
+  }
+
+  #lab.open {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(130px + var(--sT));
+    z-index: 6;
+  }
+
+  #layersPanel.open {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 250px;
+    z-index: 6;
+  }
+
+  #read {
+    left: 16px;
+    top: calc(110px + var(--sT));
+  }
+
+  #rail {
+    left: 0;
+    right: 0;
+    bottom: calc(232px + var(--sB));
+    height: 56px;
+    padding: 0 12px;
+  }
+
+  #rail > .lbl,
+  #rail .lbl-asleep {
+    display: none;
+  }
+
+  #shapes {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+
+  #shapes button {
+    font-size: 14px !important;
+    padding: 8px 10px 8px 22px;
+  }
+
+  #shapes button i {
+    left: 9px;
+    top: 13px;
+    width: 7px;
+    height: 7px;
+  }
+
+  #shapes button.on small {
+    display: none;
+  }
+
+  #shapes button.on::before,
+  #shapes button.on::after {
+    clip-path: none;
+    background: none;
+    filter: none;
+  }
+
+  #shapes button.on {
+    box-shadow: inset 0 -2px 0 var(--live);
+  }
+
+  #shapes button.soon {
+    width: 18px;
+    height: 22px;
+    padding: 0 !important;
+    font-size: 0 !important;
+    margin-left: 2px;
+  }
+
+  #transport .slideBtn,
+  #pelvy .slideBtn,
+  #track .slideBtn,
+  #tools .slideBtn,
+  #lab .slideBtn,
+  #layersPanel .slideBtn {
+    display: none !important;
+  }
+
+  #shapes .asleep {
+    display: flex;
+    margin-left: 6px;
+  }
+
+  #shapes button.soon i {
+    left: 2px;
+    top: -4px;
+  }
+
+  #wipNote {
+    left: 12px;
+    right: 12px;
+    bottom: 64px;
+  }
+
+  /* the tag sits over the corner of his name, taking no room in the row (the row wrapped Bod-e otherwise) */
+  #shapes button[data-shape='hinge'] {
+    position: relative;
+  }
+
+  #shapes .wip {
+    position: absolute;
+    left: calc(50% + 9px);
+    bottom: -12px;
+    transform: translateX(-50%);
+    font-size: 0;
+    padding: 2px 3px;
+    margin: 0;
+  }
+
+  #shapes .wip::after {
+    content: 'WIP';
+    font-size: 7.5px;
+  }
+
+  #layersBtn {
+    position: absolute !important;
+    left: 10px;
+    top: -50px;
+    margin: 0;
+    height: 30px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+
+  #track .qhead .lbl {
+    display: none;
+  }
+
+  #transport {
+    left: 50%;
+    margin-left: -184px;
+    bottom: 0;
+    width: 368px;
+    height: calc(222px + var(--sB));
+    padding-top: 34px;
+  }
+
+  #nowBar {
+    font-size: 19px;
+    padding: 0 70px;
+  }
+
+  #transport .tctl {
+    margin-top: 10px;
+    gap: 6px;
+  }
+
+  #playTrack {
+    width: 54px;
+    height: 54px !important;
+  }
+
+  #transport .vol.inbar,
+  #repeatBtn {
+    display: none !important;
+  }
+
+  #trackBtn {
+    margin-top: 10px;
+    height: 26px !important;
+    padding: 0 12px !important;
+    font-size: 11.5px !important;
+    color: var(--vdim) !important;
+    position: relative;
+    z-index: 2;
+  }
+
+  #pelvy {
+    right: 0;
+    bottom: calc(14px + var(--sB));
+    width: 170px;
+    height: 208px;
+    z-index: 2;
+  }
+
+  #pelvy .cressvg {
+    left: auto;
+    right: 12px;
+    top: 2px;
+    width: 60px;
+    height: 52px;
+  }
+
+  #pips {
+    right: 80px;
+    top: 12px;
+    gap: 6px;
+  }
+
+  #pips s {
+    width: 11px;
+    height: 10px;
+  }
+
+  #pelvy .pn,
+  #echoTrack {
+    display: none;
+  }
+
+  #pelvy .pmeta {
+    right: 14px;
+    top: 62px;
+    font-size: 10px;
+  }
+
+  #focusBtn {
+    right: 20px;
+    top: 162px;
+    width: 112px;
+    height: 32px;
+    font-size: 13px !important;
+    justify-content: center !important;
+  }
+
+  #trackBtn {
+    margin-right: 124px;
+  }
+
+  #tools {
+    display: none !important;
+  }
+
+  #clipBtn {
+    display: none !important;
+  }
+
+  #track {
+    display: none;
+  }
+
+  #track.open {
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(150px + var(--sT));
+    bottom: calc(232px + var(--sB));
+    padding: 18px 16px 12px;
+    z-index: 6;
+  }
+
+  #track .phvol {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--vdim);
+    padding: 4px 6px 10px;
+  }
+
+  #queue {
+    flex-direction: column;
+    mask-image: none;
+  }
+
+  .qrow {
+    padding: 11px 8px;
+    font-size: 15px;
+  }
+}
+
+/* the last line: this file came, and came whole (index.html looks for it) */
+:root {
+  --in-phone: 1;
+}

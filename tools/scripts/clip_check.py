@@ -94,7 +94,7 @@ def button_twice():
 @t
 def tab_sound():
     """A clip with (a stand-in for) a shared tab: its sound is in it, once, evenly."""
-    from repros import FAKE_TAB
+    from found_check import FAKE_TAB
     beep = FAKE_TAB.replace("o.frequency.value=110;", "o.frequency.value=1000;const B=C.createBuffer(1,C.sampleRate/2,C.sampleRate),bd=B.getChannelData(0);for(let i=0;i<C.sampleRate*.03;i++)bd[i]=.9*Math.sin(2*Math.PI*1000*i/C.sampleRate);const q=C.createBufferSource();q.buffer=B;q.loop=true;q.start();").replace("o.connect(g);", "q.connect(g);")
     with rig() as (b, u):
         g = page(b, u, init=beep); g.click('#tab'); g.wait_for_timeout(1200); f, ran = clip(g, 'clip_tab.mp4', 7); s = bub(g); m = facts(f, 'tab'); m['said'] = s; return verdict(not ok(m, 7), **m)

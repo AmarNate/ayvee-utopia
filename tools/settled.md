@@ -157,4 +157,13 @@ that he kept are proven here too.
 | Look, don't take: all rights reserved | LICENSE | holds |
 | One bad song never stops the music | `found_check.py bad_song_stops_queue`, `review_check.py bad_behind_mic` | holds |
 | The queue is never emptied by Mic or Tab | `found_check.py mic_empties_queue` | holds |
-| Chat lines stay out of the public repo | this list, the changelog, the design rules and the code notes are in plain words | holds |
+| Chat lines stay out of the public repo | this list, the changelog, the design rules and the code notes are in plain words; the last ones in the code notes went on 23 Dec (α1.5.2a) | holds |
+
+## 23 Dec 2026 · α1.5.2a (the split)
+
+| what is settled | what proves it holds | result |
+|---|---|---|
+| The split comes before α1.6, alone, and changes nothing he sees or presses | `same_picture.mjs` against α1.5.2: 82 moments, PC and phone; the whole function list, line by line the same | holds |
+| It opens from disk as well as from Pages | `loading_check.mjs` opens both, PC and phone; `clip_from_file.mjs`: a clip made from disk | holds |
+| Every file is asked for by its version | `files_check.mjs` | holds |
+| Nothing half-built is ever seen or pressed | `loading_check.mjs every`: files late, files lost, files that come as something else | holds |

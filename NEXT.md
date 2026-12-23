@@ -55,8 +55,8 @@ movement does not mean someone is away: they may be on another screen.
 - Remembered per browser.
 
 ## From the health check
-- **The split:** index.html into files that make sense, as its own pass under the identity proof. On the way out: leftovers
-  nothing uses (the glass and bend styles, eight unused names the linter lists).
+- **The styles, folded:** the HUD was drawn three times (1.3, the Eclipse, the studio) and each still lies over the one
+  before, in `css/hud.css` and `css/computer.css`. Fold them into one while the finish is made (REAL LUX), not before.
 - **The address for reports:** put it in `AV.TELL`; Send it appears by itself in Tell Nate.
 - **Opening with no network:** a small helper file (a service worker). It changes how a new version reaches the phone, so it
   is its own pass.

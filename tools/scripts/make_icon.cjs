@@ -1,10 +1,10 @@
-// Ay-Vee · the app icons (C, the release), drawn by the app's own code (AVHome.icon in index.html)
-// node scripts/make_icon.cjs   (needs Playwright; writes icons/icon-1024.png, -512, -192, -180)
+// Ay-Vee · the app icons (C, the release), drawn by the app's own code (AVHome.icon in js/home.js)
+// node tools/scripts/make_icon.cjs   (needs Playwright; writes icons/icon-1024.png, -512, -192, -180)
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 (async () => {
-  const root = path.resolve(__dirname, '..');
+  const root = path.resolve(__dirname, '..', '..');
   const b = await chromium.launch();
   const p = await b.newPage();
   await p.goto('file://' + path.join(root, 'index.html'));

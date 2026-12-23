@@ -1,5 +1,49 @@
 # Ay-Vee changelog
 
+## α1.5.2a · 23 Dec 2026 · the split
+Base: α1.5.2. Asked: `index.html` into files, before α1.6 rewrites two whole characters. Nothing on the screen changes and
+no control does anything else, so it is a letter.
+
+**The files.** 10,417 lines in one file became the page (its markup and the list of files), 26 scripts and 7 stylesheets,
+cut along the contents that stood at the top of the script. Plain scripts in a fixed order, sharing one set of names: script
+modules would be refused when the page is opened from disk. Every file opens with what it is and what is in it. Every file is
+asked for by the version, so a browser never mixes two builds.
+- Bod-e is four files (body, ribbons, guard, bode); the values every embodiment reads each frame sit at the end of `song.js`.
+- The cut itself was proven before anything else was touched: all 600 statements of the script, the home, the MP4 writer, the
+  2,641 lines of style and the markup are the same as before.
+
+**Out on the way:** the styles of the glass, the bend, the fissure and a few parts nothing wears; two icons and a filter;
+eight names nothing read, and three more behind them; the home's own list of the four vessels and Pelvy's list of their
+colours (both read the db now); the old release notes at the top of the page (they are here); the last chat lines in the notes.
+`focus()` is `focusFire()`: in a shared set of names it would have replaced the browser's own.
+
+**New, because files can be late or lost** (one file could not):
+- The home's dark stands over the studio from the first moment, and no key gets through until the home is up.
+- A file that never comes, comes as something else or breaks while loading: "Part of Ay-Vee did not arrive. load it again".
+
+**Checked**
+- `same_picture.mjs` (new): the same seed, clock and sound on both builds. Four embodiments at rest, on three stacks and after,
+  Calm, the home, the first visit and its tour, every panel and card, the queue, the HUD away. 82 moments on PC and phone: the
+  stage the same to the last bit, the screens too (the browser's own drawing wobbles by 2 of 255 on some twenty pixels).
+- `loading_check.mjs` (new): from the site and from disk; the last six files late, or only the last; each of the 33 files lost
+  three ways.
+- The whole function list on α1.5.2 and on this one, on the same machine: 172 lines, not one different (156 pass, 15 need his
+  hands, one fails on both: Wren's coals are too faint for the test to see).
+- `time_check.py`, `found_check.py`, `review_check.py`, `clip_check.py`, `strangers_check.py`, veil, ink, holograms and home:
+  as before. A clip made from disk: 9.97 s of picture, 9.86 s of sound.
+- Frames, on the test machine without a graphics card: the same (17 and 17 loud, 15 and 15 in a Focus on three stacks).
+- Four tools that could not run were mended: the tab clip's stand-in, the clip from disk (it stopped at the home), the home
+  check against a build that has a home, and the icon maker's folder.
+- The three linters run clean for the first time, and their rules are in the repo (`tools/lint/`).
+- A cold reviewer read the split against the old file: four findings and five small ones. All four were in the moments
+  while files are still coming; they are fixed and each has its line in `loading_check.mjs`.
+
+**Costs:** on a phone line (60 ms away, 10 Mbit, nothing packed) the home is up about a tenth of a second later, 0.63 s where it
+was 0.53: many files are asked for, not one. After that the browser has them.
+**Not touched, named:** a stylesheet that is very slow leaves the page empty until it comes (before, there was nothing to
+wait for). The HUD's three layers of style still lie over each other (NEXT.md).
+**Web guides checked:** script priority. Not used: every script is needed before the first press, so none goes first.
+
 ## α1.5.2 · 23 Dec 2026 · the health check
 Base: α1.5.1. Asked: the 26 findings of the health check of 22 December, fixed before the redesign (α1.6). Rulings: reports
 go to a new email made just for the apps (the button is ready; it shows once the address is in `AV.TELL`); look, don't take

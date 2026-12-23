@@ -4,7 +4,7 @@
 
    The first one lived in an old session's folder and never reached the repo, so from α1.5c to α1.5.1 the
    function check could not run. Rebuilt for the health check of 22 Dec 2026, in the repo since α1.5.2.
-   Needs: node, playwright with Chrome, ffmpeg. AVBUILD checks another file, AVPORT moves the port,
+   Needs: node, playwright with Chrome, ffmpeg. AVBUILD checks another build's index.html (in files or in one), AVPORT moves the port,
    AVPLAYWRIGHT says where playwright is installed.
    ====================================================================== */
 import { createRequire } from 'node:module';
@@ -19,7 +19,7 @@ export const SONGS = process.env.AVSONGS || path.join(HERE, 'songs');
 export const BUILD = path.resolve(process.env.AVBUILD || path.join(HERE, '..', 'index.html'));
 export const OUT = path.join(HERE, 'out');
 export const song = (n) => path.join(SONGS, n);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.txt': 'text/plain', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.txt': 'text/plain', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 
 export async function startBrowser(extra = []) {
   return chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--auto-select-tab-capture-source-by-title=NOPE', ...extra] });

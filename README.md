@@ -24,11 +24,26 @@ Designed by me, built by directing Claude. I set the vision, the look and the ru
 
 The look is my own design language, **Frequency Realism**: a dark field, bevelled plates, circuit traces, and light that behaves like real light.
 
-**Status:** alpha (α1.5.2), in active development. Added to an iPhone's home screen it is its own app, Ay-Vee, and every open starts on its home.
+**Status:** alpha (α1.5.2a), in active development. Added to an iPhone's home screen it is its own app, Ay-Vee, and every open starts on its home.
+
+## Where things are
+
+```
+index.html      the page, and the list of the files in the order they are read
+js/             one file per part: db, ears, focus, bode, pelvy, hingez, wren, gali, hud, studio, clip, home ...
+css/            the look: base, parts, cards, hud, computer, phone, home
+tools/          every check, its helpers, its list and its last results
+```
+
+It opens from the site and straight from disk: plain scripts, nothing to build, nothing to install.
 
 ## Checks
 
 ```
+node tools/scripts/files_check.mjs               # every file named, in order, by this version; one colour per embodiment
+node tools/scripts/loading_check.mjs every       # half loaded, and with each file lost in turn
+AVLINT=/tmp/lint node tools/lint/run.mjs         # the linters (tools/lint/README.md)
+node tools/scripts/same_picture.mjs old new      # two builds, pixel for pixel (after moving code around)
 python3 tools/make_test_songs.py                 # stand-in songs, made here
 node tools/run_functions.mjs                     # every function, one line each (about an hour without a graphics card)
 python3 tools/scripts/found_check.py             # what the health check found

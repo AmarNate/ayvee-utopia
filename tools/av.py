@@ -8,17 +8,22 @@ SONGS = os.environ.get('AVSONGS', os.path.join(HERE, 'songs')); EV = os.path.joi
 os.makedirs(EV + '/files', exist_ok=True)
 IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1'
 def song(n): return SONGS + '/' + n
-# the probe: the build with one line added at its end that lets a check read what is inside (positions, lengths, counts).
+# the probe: the build with one line added where it starts that lets a check read what is inside (positions, lengths, counts).
 # nothing else in it is changed, and it is never shipped.
 INSIDE = '''window.__AVX={P,PV,HZ,cyn,tyde,TH,GOV,onsets,band,get hostFade(){return hostFade},get I(){return I},get pulse(){return [pulsePeriod,pulsePerMin,pulseRead]},
  get immersed(){return immersed},get MO(){return MO},get clk(){return clk},get queue(){return queue},setCharges:(n)=>{you.charges=n;echoUI()}};
-  requestAnimationFrame(frame);
-  earsStart();
-})();'''
+'''
 def probe(src=None, name='probe'):
-    t = open(src or COPY + '/index.html', encoding='utf-8').read(); end = '  requestAnimationFrame(frame);\n  earsStart();\n})();'
-    assert t.count(end) == 1, 'the end of the script moved: fix INSIDE'
-    os.makedirs(f'{EV}/{name}', exist_ok=True); open(f'{EV}/{name}/index.html', 'w', encoding='utf-8').write(t.replace(end, '  ' + INSIDE))
+    src = src or COPY + '/index.html'; here = os.path.dirname(os.path.abspath(src)); to = f'{EV}/{name}'
+    shutil.rmtree(to, ignore_errors=True); os.makedirs(to)
+    if os.path.isdir(here + '/js'):  # in files (since α1.5.2a): the line goes into the last one, start.js
+        for d in ('js', 'css'): shutil.copytree(f'{here}/{d}', f'{to}/{d}')
+        shutil.copy(src, to + '/index.html'); f, end = to + '/js/start.js', 'requestAnimationFrame(frame);\n'
+    else:  # one file (α1.5.2 and before)
+        f, end = to + '/index.html', '  requestAnimationFrame(frame);\n  earsStart();\n})();'
+    t = open(src if f.endswith('.html') else f, encoding='utf-8').read()
+    assert t.count(end) == 1, 'the end of the script moved: fix probe()'
+    open(f, 'w', encoding='utf-8').write(t.replace(end, INSIDE + end))
 class H(http.server.SimpleHTTPRequestHandler):
     root = COPY
     def translate_path(self, p):

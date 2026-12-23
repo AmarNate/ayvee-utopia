@@ -1,4 +1,4 @@
-# Ay-Vee α1.5.2 · every function
+# Ay-Vee α1.5.2a · every function
 
 Made by tools/list_functions.mjs from tools/functions.mjs and the results of the run. Do not write in it.
 

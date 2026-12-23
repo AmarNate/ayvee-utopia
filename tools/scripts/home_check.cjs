@@ -40,7 +40,8 @@ const lit = () => { const c = document.querySelector('#avHome canvas'), d = c.ge
     if (OLD) {
       const op = await ctx.newPage(); await op.goto('file://' + OLD); await op.waitForTimeout(1200);
       await op.evaluate(() => localStorage.removeItem('ayvee.seen')); await op.reload(); await op.waitForTimeout(1200);
-      await op.click('#start'); await op.waitForTimeout(700);
+      await op.click((await op.$('#avStart')) ? '#avStart' : '#start'); // a build with a home, or one from before it
+      await op.waitForTimeout(700);
       const was = await op.evaluate(controls);
       // the same controls, each within 2 px of where it was (the version in the title, α1.5.1 for α1.5d, is one
       // character longer, so what sits after it on that line can move by a pixel); anything that moved is named
@@ -64,9 +65,10 @@ const lit = () => { const c = document.querySelector('#avHome canvas'), d = c.ge
     line(`${tag}: zero page errors`, errs.length === 0, errs.join(' | ') || 'none');
     await ctx.close();
   }
+  const vp = await b.newPage(); await vp.goto('file://' + BUILD); const V = await vp.evaluate(() => AV.version);
   await b.close();
   const pass = R.filter(r => r[1] === 'PASS').length;
   console.log(`\n${pass} PASS / ${R.length - pass} FAIL`);
-  require('fs').writeFileSync(require('path').join(__dirname, '..', 'results', 'home-check-a1_5_1.md'),
-    '# Ay-Vee · the home check (α1.5.1)\n\n| line | result | proof |\n|---|---|---|\n' + R.map(r => `| ${r[0]} | ${r[1]} | ${String(r[2]).replace(/\|/g, '/')} |`).join('\n') + `\n\n${pass} PASS / ${R.length - pass} FAIL\n`);
+  require('fs').writeFileSync(require('path').join(__dirname, '..', 'results', 'home-check-' + V.replace('α', 'a').replace(/\./g, '_') + '.md'),
+    '# Ay-Vee · the home check (' + V + ')\n\n| line | result | proof |\n|---|---|---|\n' + R.map(r => `| ${r[0]} | ${r[1]} | ${String(r[2]).replace(/\|/g, '/')} |`).join('\n') + `\n\n${pass} PASS / ${R.length - pass} FAIL\n`);
 })();
