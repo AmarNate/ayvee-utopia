@@ -94,7 +94,7 @@ old session's folder). `scripts/home_check.cjs` checks the home, the start and t
 start is the old build's studio after Just start, control for control. Rebuilding lib.mjs is in NEXT.md.
 
 ## α1.5d · 24 Nov 2026 · the clip's picture on a 60 fps grid
-Base: α1.5c. Nate: "am I tripping or is it lagging occasionally?" His 22hrs clip: sound fixed (169.92 s against
+Base: α1.5c. Reported: a clip lags now and then. The 22hrs clip: sound fixed (169.92 s against
 169.93 s of picture), but 1382 skipped frames in 170 s, mostly every 4th or 5th frame, 53 fps on average.
 - Owner: Clip took a picture when 14.7 ms had passed since the last one, checked once per screen refresh. His screen
   is 144 Hz (confirmed): two refreshes (13.9 ms) came too early, the third (20.8 ms) too late, so it recorded about
@@ -106,7 +106,7 @@ Base: α1.5c. Nate: "am I tripping or is it lagging occasionally?" His 22hrs cli
   picture on a grid slot). Not run: the whole function check, the frame check. Only Clip code changed.
 
 ## α1.5c · 24 Nov 2026 · the clip's sound, from a file on disk
-Base: α1.5b. Nate's probe, opened from the file on his PC: "worklet module refused ... blob:null", the old reader:
+Base: α1.5b. A probe, opened from the file on disk: "worklet module refused ... blob:null", the old reader:
 1104 holes, 11.3 s lost in a 44 s clip.
 - A page opened from disk has no origin of its own and refuses its own blob: address, so α1.5b's audio-thread reader
   never started there. The worker now loads from a data: address (blob: as the second try). Tested opened from disk:
@@ -117,7 +117,7 @@ Base: α1.5b. Nate's probe, opened from the file on his PC: "worklet module refu
   the version changed against α1.5b, which passed them.
 
 ## α1.5b · 23 Nov 2026 · the clip's sound
-Base: α1.5a. Nate: "I hear scratching and it speeds up when it scratches ... I hear it at the beginning".
+Base: α1.5a. Reported: a clip's sound scratches, and speeds up when it does, most at the beginning.
 - **Owner, measured:** the clip's sound was read on the page's own thread, the one that draws her. Whenever a frame
   ran long (the clip starting up, a hit, a Focus), the browser dropped the sound that piled up meanwhile, and the
   encoder glued the rest together: a click at every seam, and the song running ahead of the picture. His 22hrs clip:
@@ -133,7 +133,7 @@ Base: α1.5a. Nate: "I hear scratching and it speeds up when it scratches ... I 
   2-core test machine (as in α1.5a). Every Clip line as in α1.5a: 4 PASS, 3 his hands.
 
 ## α1.5a · 23 Nov 2026 · the studio HUD (computer)
-Base: α1.5a round 4 (the tilted crescent). Concept agreed in a fresh chat ("that's exactly it"), sketched on the real
+Base: α1.5a round 4 (the tilted crescent). Concept agreed, sketched on the real
 build at his window (1904×901) with a clip, his yes on the card, then built in one pass.
 - **The veils are hardware, bolted to the window's own corners** at any size: the title and the embodiments top left,
   Ears top right, the screen tools bottom right. No more dead bands at the sides (at 1904×901 they were ~150 px each).
@@ -220,7 +220,7 @@ Base: α1.3.1 as mended on 8-9 Oct (the build in this folder before tonight). Th
 those mends: GitHub held the build from before 8 Oct, so the Clip button, dead links and Wren's floor light
 were broken live until this folder goes up.
 
-- Tab clips carry the tab's sound (his 9 Oct "Go"). A recorder keeps one sound track, so a clip has the tab's
+- Tab clips carry the tab's sound (ruled 9 Oct). A recorder keeps one sound track, so a clip has the tab's
   sound or the song's, never both. Mic clips stay silent, as ruled.
 - A frozen stage refuses to start a clip ("Unfreeze first") instead of saving an empty file.
 - The version reads α1.3.1b on the title, the meta tag, the top bar and in reports.

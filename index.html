@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Ay-Vee · α1.5.2 · 23 Dec 2026: the fixes of the health check. Everything that counted frames counts seconds, set to what his 120 Hz screen showed; Pelvy's water back; the queue, the mic, the tab, links and Lab Record; the keyboard; Calm; what's new inside the app -->
-<!-- Ay-Vee · α1.5.1 · 7 Dec 2026: the icon (C, the release) and the home: the studio powers up, the four awake vessels wake, Pelvy comes in, "start" (which also wakes the sound); the first-visit words moved onto it word for word -->
+<!-- Ay-Vee · α1.5.2 · 23 Dec 2026: the health check (CHANGELOG.md). α1.5.1: the icon (C, the release) and the home: the studio powers up, the four awake vessels wake, Pelvy comes in, "start" (which also wakes the sound); the first-visit words moved onto it word for word -->
 <!-- Ay-Vee · α1.5d (alpha 1.5d, the studio HUD + the clip sound and picture) · 23 Nov 2026 · VeilAcute CurVessels, Patch 1.5: They Come Alive.
      Bod-e's body moves with the song and carries her reactions (the brace, the crumple-then-burst drop, the held
      breath, letting go on a held note and snapping back), Pelvy fills with excitement instead of trembling and goes
@@ -1563,8 +1563,7 @@ body.clipping #msg { top: calc(58px + var(--sT)); }
   #meter .erow:has(#mic) { max-width: 200px; margin-left: auto; }
 
   /* ---------------------------------------------------------------------
-     THE CIRCUIT (α1.5a, round 3, Nate: "make it feel alive ... a board in that room: light hits it and it reflects;
-     you stop using a button and it goes dark and shrinks"). every control is a bulb on a circuit:
+     THE CIRCUIT (α1.5a, round 3: the HUD feels alive, like a board in that room: light hits it and it reflects, unused it goes dark and shrinks). every control is a bulb on a circuit:
        unlit    at rest: a little smaller, its label the colour of a bulb that is off (muted, the colour still in it)
        lit      under the hand, or for a while after it was used: full size, its ink bright, its rim catching light
        on       the thing that is running: the live colour, glowing
@@ -1633,8 +1632,7 @@ body.clipping #msg { top: calc(58px + var(--sT)); }
   #pips s.f { filter: drop-shadow(0 0 4px var(--live)); }
 
   /* ---------------------------------------------------------------------
-     α1.5a round 4 · THE TILTED CRESCENT (Nate, 23 Nov: "return to the original crescent shape, make it tad bigger
-     and then tilt it, so elements can fit. Scale the elements to fit and use the shrinking method until clicked")
+     α1.5a round 4 · THE TILTED CRESCENT (23 Nov)
        the veils     α1.4's crescent, about 15% bigger, tilted toward its stack (leanFit); never bent into a box
        the controls  built small inside a veil, so the layout spends room on their small size; a hand on one, or using
                      it, grows it (a transform, so nothing around it moves); the thing that is running stays grown
@@ -1692,7 +1690,7 @@ body.clipping #msg { top: calc(58px + var(--sT)); }
   #hud #shapes button.on { transform: none; }
 
   /* ---------------------------------------------------------------------
-     α1.5a round 5 · THE STUDIO (Nate, 23 Nov: "that's exactly it"). DESIGN.md is the rulebook.
+     α1.5a round 5 · THE STUDIO (23 Nov). DESIGN.md is the rulebook.
        the room is the room   the stage keeps the embodiment, the disc and the floating bottom
        the veils are hardware bolted to the window's own corners (--ax, --ay: how far the window runs past
                               the stage on each side, in stage pixels), built from shadow: only the lit edge
@@ -2307,8 +2305,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     LIGHTS: 7,
     /* α1.3.2 · Bod-e's wall lights (carried from Fable's α1.3.2): size as a share of the window's short side
        (smallest, largest), and how far from her middle they sit as a share of the long side (nearest, farthest).
-       big / bigEvery: every third lamp is a real one, this big (Nate, 22 Nov: "enlarge the wall lights a tad bit,
-       and not even all of them"), so the room has a few lamps up close and the small ones far off. */
+       big / bigEvery: every third lamp is a real one, this big (22 Nov), so the room has a few lamps up close and the small ones far off. */
     BODE: Object.freeze({ wallLight: Object.freeze({ small: 0.11, large: 0.17, near: 0.3, far: 0.47, big: 0.26, bigEvery: 3 }) }),
     /* α1.3.2 · Auto follows the song's own arc (ruled 16 Nov 2026 on the chart; carried from Fable's α1.3.2).
        weights: how much each band counts in "how loud is the song right now" (bass, synths, voice, highs).

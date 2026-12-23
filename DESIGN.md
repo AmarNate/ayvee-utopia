@@ -4,8 +4,8 @@ Ay-Vee's own design system for the computer, written 23 Nov 2026. Its rules come
 textbook. It replaces the Eclipse doc. The layout underneath is still the Eclipse (α1.4): balance in
 disproportion. What changed is what each piece *is*.
 
-Nate, on the concept: "that's exactly it". On why there was a round 5: rounds 1 to 4 solved numbers (curve fits,
-gaps, a check that passed) instead of the picture he described. A passing check is not a picture.
+The concept was approved in round 5. Why there was one: rounds 1 to 4 solved numbers (curve fits,
+gaps, a check that passed) instead of the picture that was described. A passing check is not a picture.
 
 ## The concept: a sci-fi studio
 
