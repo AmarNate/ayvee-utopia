@@ -1,5 +1,5 @@
 // frames a second and ear listens a second, both builds, same scene, run alone. headless software: ratios only.
-import { startBrowser, startServer, open, song } from '/home/claude/w/base/tools/lib.mjs';
+import { startBrowser, startServer, open, song } from '../lib.mjs';
 import path from 'node:path';
 const builds = process.argv.slice(2);
 const browser = await startBrowser();

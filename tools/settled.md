@@ -148,3 +148,18 @@ that he kept are proven here too.
 | Live: https://amarnate.github.io/ayvee-utopia/ — after every upload, hard refresh (Ctrl+Shift+R) | standing |
 | Its own icon, C (the release), home-screen name Ay-Vee; a home on every open: veils, title, the four vessels, Pelvy, start (also wakes the sound); first-visit words word for word with take the tour; a quiet loop on the homes only (7 Dec) | `AVHome`, scripts/home_check.cjs |
 | No saver yet: when it comes, his spec in NEXT.md (off by default; sleep = when the queue ends, or after 5 / 10 / 15 / 30 min; the clock starts at the queue's end, never on mouse movement; one touch wakes it straight into the studio) (7 Dec) | NEXT.md |
+
+## 23 Dec 2026 · α1.5.2, and lines above that time has passed
+
+| what is settled | what proves it holds | result |
+|---|---|---|
+| The function list exists and is run before anything else | `tools/functions.md` and `tools/lib.mjs` are in the repo; a fresh clone runs every line | holds again (α1.5c, α1.5d and α1.5.1 shipped without it) |
+| Pelvy as lantern and water | `time_check.py water_120`: the water is there at 60 and at 120 | holds again |
+| Start also wakes the sound | `found_check.py start_sound`: the sound engine is running after start | holds again; the iPhone needs his hands |
+| Gali and Wren back to 1.3.1 until their redesign | α1.5 ruled additions on both; the redesign is α1.6 | replaced |
+| A fresh UI, no house style (α1.4) | the studio HUD of α1.5a took its place | replaced |
+| Everything is matched to what he sees at 120 frames a second | `time_check.py same_at_120`: at most 0.002 of 255 from the build before | holds |
+| Reports go to an email made just for the apps | `AV.TELL`; empty hides Send it | waits for his address |
+| Look, don't take: all rights reserved | LICENSE | holds |
+| One bad song never stops the music | `found_check.py bad_song_stops_queue`, `review_check.py bad_behind_mic` | holds |
+| The queue is never emptied by Mic or Tab | `found_check.py mic_empties_queue` | holds |

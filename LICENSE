@@ -1,0 +1,18 @@
+Ay-Vee Utopia
+Copyright (c) 2026 Nenad "Nate" Trubarac. All rights reserved.
+
+You are welcome to open this app, use it, make clips with it for yourself, and read how it is made.
+
+No permission is given to copy, change, publish, distribute, sell or reuse any part of it (the code, the look, the
+words, the names, the characters or the icons), in whole or in part, without written permission from Nate.
+
+Provided as it is, with no warranty of any kind.
+
+One part is someone else's work and keeps its own licence:
+- mp4-muxer 5.2.2 by Vanilagy (in index.html), MIT: https://github.com/Vanilagy/mp4-muxer
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of that software and associated
+  documentation files, to deal in it without restriction, including without limitation the rights to use, copy, modify,
+  merge, publish, distribute, sublicense, and/or sell copies of it, subject to the above copyright notice and this
+  permission notice being included in all copies or substantial portions of it. It is provided "as is", without
+  warranty of any kind.

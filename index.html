@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Ay-Vee · α1.5.2 · 23 Dec 2026: the fixes of the health check. Everything that counted frames counts seconds, set to what his 120 Hz screen showed; Pelvy's water back; the queue, the mic, the tab, links and Lab Record; the keyboard; Calm; what's new inside the app -->
 <!-- Ay-Vee · α1.5.1 · 7 Dec 2026: the icon (C, the release) and the home: the studio powers up, the four awake vessels wake, Pelvy comes in, "start" (which also wakes the sound); the first-visit words moved onto it word for word -->
 <!-- Ay-Vee · α1.5d (alpha 1.5d, the studio HUD + the clip sound and picture) · 23 Nov 2026 · VeilAcute CurVessels, Patch 1.5: They Come Alive.
      Bod-e's body moves with the song and carries her reactions (the brace, the crumple-then-burst drop, the held
@@ -20,8 +21,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Ay-Vee Utopia α1.5.1</title>
-<meta name="version" content="α1.5.1">
+<title>Ay-Vee Utopia α1.5.2</title>
+<meta name="version" content="α1.5.2">
 <!-- α1.5.1: the home-screen app, its own icon (C, the release) and its label Ay-Vee -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -108,6 +109,11 @@ canvas {
   width: 100%;
   height: 100%;
   touch-action: none;
+}
+/* α1.5.2: in Calm the stage's own light is turned down (cheap: the card only mixes it with the black behind) */
+body.calm #c,
+body.calm #echo {
+  opacity: 0.6;
 }
 /* α1.3: Pelvy's layer, added over the stage like light */
 #echo {
@@ -249,7 +255,7 @@ canvas {
   -webkit-backdrop-filter: blur(1px) brightness(1.45) saturate(1.8);
   backdrop-filter: blur(1px) brightness(1.45) saturate(1.8);
 }
-/* the bend. the script puts .bend on the body only where it can be drawn (Chrome on a computer),
+/* (α1.5.2: nothing puts .bend on the body any more, there are no glass panes left; these styles go in the split) the bend. the script put .bend on the body only where it can be drawn (Chrome on a computer),
    and the guard takes it off first when frames run short */
 body.bend .glass::after {
   backdrop-filter: url(#bend) brightness(1.45) saturate(1.8);
@@ -703,7 +709,7 @@ label.ly input {
   position: fixed;
   inset: 0;
   background: rgba(2, 4, 8, 0.8);
-  z-index: 40;
+  z-index: 105; /* α1.5.2: over the home, where what's new opens too */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1115,7 +1121,7 @@ body.drop::after {
   content: "drop the songs";
   position: fixed;
   inset: 14px;
-  z-index: 90;
+  z-index: 110; /* α1.5.2: over the home too */
   display: grid;
   place-items: center;
   border-radius: 10px 28px 10px 28px;
@@ -1461,9 +1467,36 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
   #pelvy.full .cressvg { animation: none; }
 }
 /* the message bubble */
-#msg { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); z-index: 9; padding: 10px 22px; background: rgba(9, 4, 12, 0.92) !important; border: 0 !important; box-shadow: 0 0 0 1px rgba(234, 216, 242, 0.25), 0 8px 24px #000 !important; border-radius: 2px !important; font: 500 13.5px/1.35 system-ui; color: var(--vink); clip-path: polygon(0 50%, 14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%); max-width: 80vw; }
+#msg { position: fixed; left: 50%; top: calc(24px + var(--sT)); transform: translateX(-50%); z-index: 108; padding: 10px 22px; background: rgba(9, 4, 12, 0.92) !important; border: 0 !important; box-shadow: 0 0 0 1px rgba(234, 216, 242, 0.25), 0 8px 24px #000 !important; border-radius: 2px !important; font: 500 13.5px/1.35 system-ui; color: var(--vink); clip-path: polygon(0 50%, 14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%); max-width: 80vw; }
 
 
+/* α1.5.2: while a clip records, the bubble waits under the red plate instead of on it (AV14) */
+body.clipping #msg { top: calc(58px + var(--sT)); }
+#msg:empty { display: none; }
+#tut { z-index: 40; } /* the old first-visit card: the home stands over it and lends its words */
+/* heard, not seen: the bubble's words for a screen reader */
+.heard { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* where the keyboard is, in light: a round of the thing's own colour, never a box */
+.qrow [tabindex]:focus, #miniSeek:focus, #hudTab:focus, .card:focus { outline: none; }
+.qrow [tabindex]:focus-visible { text-shadow: 0 0 2px var(--live), 0 0 9px var(--live), 0 0 18px var(--live) !important; color: color-mix(in oklab, var(--live) 45%, #fff) !important; }
+#transport:has(#miniSeek:focus-visible) .head { filter: drop-shadow(0 0 5px var(--live)) drop-shadow(0 0 12px var(--live)); }
+#transport:has(#miniSeek:focus-visible) .track0 { stroke-opacity: 0.9; }
+#hud button:focus-visible { filter: brightness(1.7) drop-shadow(0 0 5px var(--live)) drop-shadow(0 0 12px var(--live)); }
+#transport:has(#miniSeek:focus-visible) .head { r: 8px; }
+#hudTab:focus-visible { opacity: 1; text-shadow: 0 0 10px var(--blue); }
+/* a song that could not be played: its ink goes out */
+.qrow.bad .qt, .qrow.bad .qn { opacity: 0.55; }
+.qrow.bad .qt small { color: #ff6b86; }
+#layersPanel .calmrow { font-family: var(--mono); margin: 10px 0 4px; }
+#legend .card .lbl { letter-spacing: 0.08em; line-height: 1.35; }
+.card .kept { font-size: 12.5px; color: var(--dim); margin-top: 14px; }
+#patchList details { margin: 6px 0; }
+#patchList summary { cursor: pointer; padding: 7px 0; color: var(--ink); font-size: 14px; }
+#patchList summary b { color: var(--grn); font-weight: 600; margin-right: 6px; }
+#patchList summary small { color: var(--dim); margin-left: 8px; font-size: 12px; }
+#patchList summary:focus-visible { outline: none; text-shadow: 0 0 10px var(--blue); }
+#patchList ul { margin: 0 0 10px; padding: 0 0 0 18px; }
+#patchList li { margin: 5px 0; font-size: 13.5px; line-height: 1.45; color: var(--soft); }
 /* α1.4 fixes after the first look */
 #pelvy { position: absolute; }
 .strings path { fill: none; stroke-width: 1.8; stroke-linecap: round; }
@@ -1797,8 +1830,8 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
   #layersPanel .well, #lab .well, #layerList { background: none; border: 0; box-shadow: none; }
   #layersPanel .in *, #lab .in *, #wipNote, #wipNote * { text-shadow: 0 0 3px #000, 0 0 9px #000, 0 0 18px rgba(0, 0, 0, 0.9); }
   #layersPanel .head .lbl, #lab .head .lbl { color: color-mix(in oklab, var(--c) 55%, #4a4552); }
-  #layerList label.ly { color: color-mix(in oklab, var(--c) 80%, #fff); background: none; }
-  #layerList label.ly:has(input:not(:checked)) { color: color-mix(in oklab, var(--c) 40%, #2a2630); }
+  #layerList label.ly, #layersPanel .calmrow { color: color-mix(in oklab, var(--c) 80%, #fff); background: none; }
+  #layerList label.ly:has(input:not(:checked)), #layersPanel .calmrow.off { color: color-mix(in oklab, var(--c) 40%, #2a2630); }
   #lab .well { color: color-mix(in oklab, var(--c) 45%, #8a8494); }
   #lab .head .note, #layersLit { color: color-mix(in oklab, var(--c) 60%, #8a8494); }
   #lab i.trace, #layersPanel i.trace {
@@ -1992,13 +2025,14 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
 <canvas id="c"></canvas>
 <canvas id="echo" aria-hidden="true"></canvas>
 <div id="read" class="well mono hide"></div>
-<div id="msg" class="plate"></div>
+<div id="msg" class="plate" aria-hidden="true"></div>
+<p id="msgHeard" class="heard" role="status"></p>
 <div id="clipDot" class="plate"><i class="rec-dot"></i> clip</div>
 
 <div id="hud">
 <div id="title" class="blade" data-blade="tl">
   <svg class="rune" aria-hidden="true"><use href="#rune" /></svg>
-  <span class="wm"><b>Ay-Vee</b><span class="room">in <i>Utopia</i> · <span id="titleSub">α1.5.1 · BOD-E</span></span></span>
+  <span class="wm"><b>Ay-Vee</b><span class="room">in <i>Utopia</i> · <span id="titleSub">α1.5.2 · BOD-E</span></span></span>
   <span class="tdots"><button id="legendBtn" class="dotb" title="Tour and guide" aria-label="Tour and guide">?</button><button id="tellBtn" class="dotb" title="Tell Nate: report something" aria-label="Tell Nate">&#9993;</button><button id="immerseP" class="dotb phone-only" title="Immerse" aria-label="Immerse">&#9974;</button></span>
 </div>
 
@@ -2042,6 +2076,7 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
 <div id="layersPanel" class="blade pan" data-blade="l" data-fit="h"><div class="in">
   <div class="head"><p class="lbl">Layers</p><span id="layersTitle"></span><i class="trace"></i><span class="note" id="layersLit"></span></div>
   <div id="layerList" class="well mono"></div>
+  <label class="ly calmrow" title="Softer hits, slower light. For eyes that don't like flashes."><input type="checkbox" id="calmBox"> Calm light</label>
   <button id="closeLayers">Close</button>
 </div></div>
 
@@ -2053,8 +2088,8 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
     <button id="stopTrack">Clear queue</button>
     <button id="closeTrack" class="phone-only">Close</button>
   </div>
-  <div class="urlrow"><input type="url" id="url" placeholder="direct link to an .mp3 / .m4a"><button id="loadUrl">Load</button></div>
-  <div class="phvol phone-only" id="volPhone"><span class="vol-tag">vol</span><input type="range" id="volP" min="0" max="100" value="70"><span id="volPV">70%</span><button id="repeatP"><svg class="ic ic-repeat" aria-hidden="true"><use href="#i-repeat" /></svg> repeat off</button></div>
+  <div class="urlrow"><input type="url" id="url" aria-label="Direct link to a song" placeholder="direct link to an .mp3 / .m4a"><button id="loadUrl">Load</button></div>
+  <div class="phvol phone-only" id="volPhone"><span class="vol-tag">vol</span><input type="range" id="volP" aria-label="Volume" min="0" max="100" value="70"><span id="volPV">70%</span><button id="repeatP"><svg class="ic ic-repeat" aria-hidden="true"><use href="#i-repeat" /></svg> repeat off</button></div>
   <span id="toolsNow" class="phone-only lbl" style="padding:0 6px 8px">Nothing playing</span>
   <div id="queue"><p class="qempty">Queue empty</p></div>
   <p class="now" id="now">Nothing loaded</p>
@@ -2062,7 +2097,7 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
 
 <div id="transport" class="blade">
   <svg class="discsvg" aria-hidden="true"><circle class="disc" /><path class="cres" /><path class="track0" /><path class="played" /><circle class="head" r="5" /></svg>
-  <div class="seek" id="miniSeek" title="Seek"><i id="miniFill"></i></div>
+  <div class="seek" id="miniSeek" title="Seek" role="slider" tabindex="0" aria-label="Where in the song" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i id="miniFill"></i></div>
   <span id="nowBar">Nothing playing</span>
   <span id="nowBy"></span>
   <span id="nowTime">0:00 / 0:00</span>
@@ -2072,7 +2107,7 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
     <button id="nextBtn" title="Next" aria-label="Next"><svg class="ic ic-next" aria-hidden="true"><use href="#i-next" /></svg></button>
   </div>
   <button id="repeatBtn" title="Repeat"><svg class="ic ic-repeat" aria-hidden="true"><use href="#i-repeat" /></svg> off</button>
-  <div class="vol inbar desk"><span class="vol-tag">vol</span><input type="range" id="vol" min="0" max="100" value="70"><span id="volV">70%</span></div>
+  <div class="vol inbar desk"><span class="vol-tag">vol</span><input type="range" id="vol" aria-label="Volume" min="0" max="100" value="70"><span id="volV">70%</span></div>
   <button id="trackBtn" aria-label="Songs">Queue &#8963;</button>
 </div>
 
@@ -2090,7 +2125,7 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
   <button id="immerseBtn" title="Immerse: fullscreen, no HUD, screen stays awake (I)">Immerse</button>
 </div>
 </div>
-<div id="hudTab" class="plate"><svg class="ic ic-up" aria-hidden="true"><use href="#i-up" /></svg> HUD</div>
+<div id="hudTab" class="plate" role="button" tabindex="0" aria-label="HUD: bring the controls back"><svg class="ic ic-up" aria-hidden="true"><use href="#i-up" /></svg> HUD</div>
 
 
 <div id="tut" class="overlay">
@@ -2107,15 +2142,16 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
 </div>
 
 <div id="legend" class="overlay hide">
-  <div class="card plate cr">
+  <div class="card plate cr" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="legendTitle">
     <p class="sub" id="legendTitle">index - Bod-e</p>
     <button class="big go" data-tourgo>Take the tour</button>
+    <button class="big" id="patchBtn">What's new</button>
     <p class="lbl">Tour index · tap a line to see where it is</p>
     <div class="tindex" id="tindex"></div>
     <div class="row2"><div class="sw sw-lime"></div><div><b>You and Pelvy.</b> <span id="youLine"></span></div></div>
     <div id="legPelvy">
       <div class="row2"><div class="sw sw-pelvy"></div><div><b>Pelvy.</b> A small lantern at the embodiment's side. He gathers the Echoes: motes drift from her into him, and his three rings are his stacks. Under her he gives back what she just did, a beat late, on dark water, and the deepest bass (the part you feel more than hear) ripples it.</div></div>
-      <div class="row2"><div class="sw sw-lime"></div><div><b>His stacks.</b> Every hundred Echoes is one stack. He holds three at most; past that he trembles, full and wanting to give it away. Focus is you letting him: he turns what he gathered into the Focused Frequency and catches it again on the way down.</div></div>
+      <div class="row2"><div class="sw sw-lime"></div><div><b>His stacks.</b> Every hundred Echoes is one stack. He holds three at most; full, he can't sit still and hops at whoever is on stage. Focus is you letting him: he turns what he gathered into the Focused Frequency and catches it again on the way down.</div></div>
     </div>
     <div id="legHinge" class="hide">
       <div class="row2"><div class="sw sw-hingez"></div><div><b>Him.</b> A slab of something old and wrong: dark glass with veins of dull metal, cracked and fused back together. It never shines. Light only scrapes its edges.</div></div>
@@ -2144,19 +2180,25 @@ body.release #pelvy .cressvg .cr { fill: rgba(var(--live-rgb), 0.3); stroke: #ea
     <div class="row2"><div class="sw sw-spark"></div><div><b>The grit.</b> White-hot sparks where the body presses against its own edge. Trenje.</div></div>
     <div class="row2"><div class="sw sw-violet"></div><div><b>The lights.</b> Drifting patches that flicker on their own, faster with the highs. At least one is always lit.</div></div>
     <div class="row2"><div class="sw sw-orange"></div><div><b>The bursts.</b> Pops of colour on bass hits, or wherever you tap.</div></div>
-    <div class="row2"><div class="sw sw-red"></div><div><b>The meter.</b> Four bars, top right: bass, synths, voice, highs, each read against its own floor - a quiet layer still counts once it rises above its floor, and Sensitivity is how far above the floor it has to rise. Bass kicks the edge and its pulse sets the swirl speed (eighths swirl faster than quarters), synths rock the twin vortex, voice swells the body, highs flicker the lights. The Lab (on a computer, bottom right; on a phone, in More) shows it in numbers and Record writes it to a file.</div></div>
+    <div class="row2"><div class="sw sw-red"></div><div><b>Ears.</b> Four strings, top right: bass, synths, voice, highs, each read against its own floor - a quiet layer still counts once it rises above its floor, and Sensitivity is how far above the floor it has to rise. Bass kicks the edge and its pulse sets the swirl speed (eighths swirl faster than quarters), synths rock the twin vortex, voice swells the body, highs flicker the lights. The Lab (under Ears; on a phone, tap Ears first) shows it in numbers and Record writes it to a file.</div></div>
     </div>
     
+    <p class="note kept">Your songs never leave this device. Echoes, threads and settings live in this browser only.</p>
     <button id="closeLegend" class="big">Back to it</button>
   </div>
 </div>
-<div id="tell" class="overlay hide"><div class="card plate cr">
-  <p class="sub">tell Nate</p><h1>Something <span>odd?</span></h1>
+<div id="tell" class="overlay hide"><div class="card plate cr" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="tellTitle">
+  <p class="sub">tell Nate</p><h1 id="tellTitle">Something <span>odd?</span></h1>
   <p>Broken, strange or brilliant: say what you did and what you expected. The version, your device and what was playing go with it.</p>
-  <textarea id="tellWhat" placeholder="I pressed Focus on Hingez and the light never came back…"></textarea>
-  <div class="tell-row"><button data-tell="copy" class="on">Copy it</button><button data-tell="share">Share…</button><button data-tell="save">Save</button></div>
+  <textarea id="tellWhat" aria-label="What happened" placeholder="I pressed Focus on Hingez and the light never came back…"></textarea>
+  <p id="tellTo" class="hide"></p>
+  <div class="tell-row"><button data-tell="send" id="tellSend" class="on hide">Send it</button><button data-tell="copy" class="on">Copy it</button><button data-tell="share">Share…</button><button data-tell="save">Save</button></div>
   <button data-tell="close" class="big">Close</button></div></div>
-<div id="helpCard" class="overlay hide"><div class="card plate"><p id="helpText"></p><button class="big" id="helpClose">Got it</button></div></div>
+<div id="patches" class="overlay hide"><div class="card plate cr" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="patchTitle">
+  <p class="sub">versions</p><h1 id="patchTitle">What's <span>new</span></h1>
+  <div id="patchList"></div>
+  <button class="big" id="closePatches">Back to it</button></div></div>
+<div id="helpCard" class="overlay hide"><div class="card plate" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="helpText"><p id="helpText"></p><button class="big" id="helpClose">Got it</button></div></div>
 
 <script>
 /* mp4-muxer 5.2.2 by Vanilagy (MIT License, github.com/Vanilagy/mp4-muxer): puts the clip's H.264 picture and AAC sound together into an MP4. Kept here as it ships, minified; nothing in it reaches the network. */
@@ -2202,8 +2244,46 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
   /* the metadata db (statute, article 2): what must not drift between builds */
   const AV = Object.freeze({
-    version: 'α1.5.1',
+    version: 'α1.5.2',
     patch: 'VeilAcute CurVessels, Patch 1.5: They Come Alive',
+    /* what each version brought, in plain words: shown under "What's new" on the home and in the guide (his ruling,
+       20 Dec 2026: the versions live in the app). the full record is CHANGELOG.md. */
+    PATCHES: Object.freeze([
+      { v: 'α1.5.2', name: 'the health check', day: '23 Dec 2026', what: [
+        'Pelvy\u2019s water is back under her on slow songs, on fast screens too.',
+        'Trails, sparks and bubbles last the same time on every screen.',
+        'A song that can\u2019t be played is named and skipped. The queue goes on.',
+        'Mic and Tab let your queue rest instead of emptying it, and let go of everything when they are off.',
+        'A song from a link has its own row in the queue.',
+        'Lab Record keeps every step when you move the song or the next one starts.',
+        'The whole studio works from the keyboard.',
+        'Calm light, in Layers: softer hits, slower light.',
+        'Volume and sensitivity are remembered.',
+        'What\u2019s new, right here.',
+      ] },
+      { v: 'α1.5.1', name: 'the icon and the home', day: '7 Dec 2026', what: [
+        'Its own icon, and Ay-Vee as an app on the home screen.',
+        'A home on every open: the veils power up, the four awake vessels take shape, Pelvy comes in, and start wakes the sound.',
+      ] },
+      { v: 'α1.5a to α1.5d', name: 'the studio', day: '23 to 24 Nov 2026', what: [
+        'The HUD became hardware bolted to the window\u2019s corners, and everything you touch became light.',
+        'Every control has its own colour. Layers and the Lab are holograms.',
+        'A clip\u2019s sound no longer scratches or runs ahead, and its picture sits on an even 60 frames a second.',
+      ] },
+      { v: 'α1.5', name: 'They Come Alive', day: '23 Nov 2026', what: [
+        'Bod-e\u2019s whole body moves with the song: she braces, crumples and bursts on the drop, and lets go on a held note.',
+        'Pelvy fills with excitement and goes inside on Focus. Wren goes all around the room. Gali cannonballs.',
+        'Thread: hold it while the element woven through a song plays, and they feel it every time it comes back.',
+      ] },
+      { v: 'α1.4', name: 'the Eclipse', day: '23 Nov 2026', what: [
+        'Veils that curve with the song, and one home for the song: the disc, its crescent and the queue beside it.',
+        'Clips of one, two or three minutes.',
+      ] },
+      { v: 'α1.3.2', name: '', day: '22 Nov 2026', what: [
+        'Bod-e\u2019s Focus unspools instead of snapping. Pelvy became a lantern, with her reflection on the water.',
+        'Clips are 1920\u00d71080. Auto follows the song\u2019s own arc.',
+      ] },
+    ]),
     EMB: Object.freeze([
       Object.freeze({ id: 'bode', name: 'Bod-e', awake: true }),
       Object.freeze({ id: 'tyde', name: 'Gali', awake: true }),
@@ -2220,6 +2300,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
       [3200, 11000, 'highs'],
     ]),
     PELVY: Object.freeze({ companion: true, maxStacks: 3, band: [20, 60], echoPerStack: 100, throwEvery: 3, echoLife: 2.6, catchWorth: 0.2 }),
+    /* α1.5.2 · where a report goes: the email Nate makes for his apps (his pick, 23 Dec 2026). while it is empty the
+       card copies, shares and saves as before; with an address in it, Send it opens a mail to him, filled in. */
+    TELL: '',
     POINTS: 900,
     LIGHTS: 7,
     /* α1.3.2 · Bod-e's wall lights (carried from Fable's α1.3.2): size as a share of the window's short side
@@ -2340,6 +2423,45 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function fade(m) {
     return Math.pow(m, dt * 60);
   }
+  /* α1.5.2: the same three for what never got them in α1.3.1 (Wren, Gali, Hingez, Bod-e's ribbons). Those numbers
+     were still "a little every frame", and Nate judged them on his own screen, 120 frames a second. So here the
+     number given is the one meant at 120, not at 60: his screen shows exactly what it showed before, and every
+     other screen now shows the same thing in the same time. (AV3 of the health check: Wren's trail was 1.0 s at
+     60 and 0.5 s at 120, her three-stack Focus threw twice the sparks.) */
+  const SEEN_AT = 120;
+  // a step toward something: k of the way there per frame at 120
+  function ease120(k) {
+    return 1 - Math.pow(1 - k, dt * SEEN_AT);
+  }
+  // a fade: multiplied by m per frame at 120
+  function fade120(m) {
+    return Math.pow(m, dt * SEEN_AT);
+  }
+  // how many happen in this frame, for something that happens with chance p per frame at 120
+  function howMany(p) {
+    /* below 40 frames a second a frame makes no more than at 40: otherwise a slow frame made more sparks, and more
+       sparks made the next frame slower still (Wren's Focus, three times the work on the test machine) */
+    const n = clamp(p, 0, 1) * Math.min(dt, 1 / 40) * SEEN_AT,
+      whole = Math.floor(n + 1e-9);
+    return whole + (Math.random() < n - whole ? 1 : 0);
+  }
+  // how long a trail of n points was at 120 frames a second (half a frame of slack, so a screen's own jitter cuts nothing)
+  function trailSecs(n) {
+    return (n - 0.5) / SEEN_AT;
+  }
+  /* the wipe for Wren, Gali and Hingez: k of the last frame goes per frame at 120. what is laid on additively (light
+     on light) piles up against that wipe, so where a slower screen wipes more per frame, that light has to be laid on
+     as much stronger or it would sit darker there: lit(a) is the opacity a, set right for this frame. at 120 it is a. */
+  let litBy = 1;
+  function wipe120(k) {
+    hostFade = ease120(k);
+    litBy = k > 0 ? hostFade / k : 1;
+    x.fillStyle = 'rgba(0,0,0,' + hostFade + ')';
+    x.fillRect(0, 0, W, H);
+  }
+  function lit(a) {
+    return Math.min(1, a * litBy);
+  }
 
   // camera
   let yaw = 0,
@@ -2392,6 +2514,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
   let mood = 0; // 0 auto (sound decides), 1 verse, 2 chorus (forced)
   let immersed = false,
     wakeLock = null;
+  /* α1.5.2 · Calm (AV22: the system asked for less motion and the stage moved just as much). hits land at a third, the
+     highs flicker at a third, the four bands swell instead of jumping, the blast of a Focus opens without its flash, and she moves at half her pace. the
+     embodiments, their colours and their Focus stay. */
+  let calm = false;
+  const CALM = { pace: 0.5, hit: 0.33, highs: 0.33, blast: 0.3, climb: 0.05, most: 0.75 };
   // which embodiment is on the stage
   let shape = 'bode';
   // I: the intensity everything follows (0 quiet .. 1 chorus, up to 1.8 with sound). targetI: where it is heading.
@@ -2489,23 +2616,29 @@ If you want to offset all timestamps of a track such that the first one is zero,
   const ECHO_MAX = AV.PELVY.echoPerStack,
     TRICKLE_CAP = 30;
   // what this browser remembers of you (read once, at the start)
-  const save = (() => {
+  /* α1.5.2: anything this browser kept is read through here. what is missing, damaged or of the wrong kind gives the
+     empty one instead: a stored "null" used to leave the whole studio dead behind a working home. */
+  function kept(key, empty) {
     try {
-      return JSON.parse(localStorage.getItem('ayvee.utopia') || '{}');
+      const v = JSON.parse(localStorage.getItem(key));
+      return v && typeof v === 'object' && Array.isArray(v) === Array.isArray(empty) ? v : empty;
     } catch (e) {
-      return {};
+      return empty;
     }
-  })();
+  }
+  const save = kept('ayvee.utopia', {}),
+    count = (v, least = 0) => (Number.isFinite(v) && v > least ? v : least);
   const you = {
-    echo: save.echo || 0,
-    total: save.total || 0,
-    level: save.level || 1,
-    charges: Math.min(AV.PELVY.maxStacks, save.charges || 0),
-    songs: save.songs || 0,
-    seconds: save.seconds || 0,
-    per: save.per || { bode: 0, tyde: 0, cyn: 0, hinge: 0 },
-    focusFired: save.focusFired || 0,
+    echo: count(save.echo) % ECHO_MAX,
+    total: count(save.total),
+    level: count(save.level, 1),
+    charges: Math.min(AV.PELVY.maxStacks, Math.floor(count(save.charges))),
+    songs: count(save.songs),
+    seconds: count(save.seconds),
+    per: { bode: 0, tyde: 0, cyn: 0, hinge: 0 },
+    focusFired: count(save.focusFired),
   };
+  for (const k in you.per) you.per[k] = count((save.per || {})[k]);
   let trickle = 0,
     secAcc = 0,
     ff = { on: false, t: 0, shape: null, dur: 20 };
@@ -2962,7 +3095,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       const knee = floorB[i] + (ceilB[i] - floorB[i]) * gate;
       lvl[i] = Math.pow(clamp((raw[i] - knee) / Math.max(0.02, ceilB[i] - knee), 0, 1), 0.7);
       const nrm = lvl[i] * BAND_GAIN;
-      band[i] += (nrm - band[i]) * (nrm > band[i] ? 0.5 : 0.12);
+      band[i] += (nrm - band[i]) * (nrm > band[i] ? (calm ? 0.03 : 0.5) : calm ? 0.015 : 0.12);
       bandAvg[i] += (raw[i] - bandAvg[i]) * 0.05;
       sum += raw[i];
     }
@@ -2971,10 +3104,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // a beat landed: the punch, and what each embodiment does with it
   function onBeat(flux, thresh) {
     beatCool = 0.15;
-    const p = clamp(((flux - thresh) / (thresh + 0.02)) * 0.6 + 0.35, 0.3, 1);
+    const full = clamp(((flux - thresh) / (thresh + 0.02)) * 0.6 + 0.35, 0.3, 1); // how hard the song hit
+    momentsBeat(full);
+    if (full > 0.5) pelvyThrow(full); // in Calm too: Echoes are worth catching there as well
+    const p = full * (calm ? CALM.hit : 1); // what it does to the light
     punch = Math.max(punch, p);
-    momentsBeat(p);
-    if (p > 0.5) pelvyThrow(p);
     if (shape === 'hinge' && HZ.s) {
       for (const sl of HZ.s) {
         if (sl.band === 0) hzKick(sl, (0.5 + p * 1.5) * (0.3 + clamp(I, 0, 1) * 0.7));
@@ -2999,7 +3133,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function onVoice(raw) {
     if (raw[2] > bandAvg[2] * 1.2 && raw[2] > 0.08 && voxCool <= 0) {
       voxCool = 0.12;
-      vox = Math.max(vox, clamp((raw[2] - bandAvg[2]) * 4 * BAND_GAIN, 0.2, 1));
+      vox = Math.max(vox, clamp((raw[2] - bandAvg[2]) * 4 * BAND_GAIN, 0.2, 1) * (calm ? CALM.hit : 1));
       if (shape === 'hinge' && HZ.s) {
         for (const sl of HZ.s) {
           if (sl.band === 2) hzKick(sl, 0.8 + vox * 1.6);
@@ -3115,7 +3249,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     // after a build, or a jump well over the last few seconds (that one once the song's own level has settled: 12 s)
     const jump = arcWaited > 12 && M.loudS - M.loudL > 0.06;
     if (arcWaited > 6 && M.slamCool <= 0 && p > 0.6 && (M.riseHeld > 0.35 || jump)) {
-      MO.slam = 1;
+      MO.slam = calm ? CALM.hit : 1;
       M.slamCool = 4;
       M.riseHeld = 0;
     }
@@ -3186,9 +3320,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
     MO.adlib = Math.max(0, MO.adlib - dt / 0.6);
     MO.slide = Math.max(0, MO.slide - dt / 0.6);
     if (!listening) {
-      MO.rise *= 0.9;
-      MO.hush *= 0.9;
-      MO.still *= 0.98;
+      MO.rise *= fade120(0.9);
+      MO.hush *= fade120(0.9);
+      MO.still *= fade120(0.98);
     }
   }
 
@@ -3219,18 +3353,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
     TH.now = new Float32Array(n);
     TH.smooth = new Float32Array(n);
   }
+  // the song that is on right now (null while the mic or a tab is heard, or nothing is loaded)
+  const songOn = () => (track && queue[qi]) || null;
   // the name a thread is kept under: the song's name, or the tab, or the mic
   function threadKey() {
     if (track && qi >= 0 && queue[qi]) return 'song:' + (queue[qi].name || '');
     return tabbing ? 'tab' : mic ? 'mic' : '';
   }
-  const threadStore = () => {
-    try {
-      return JSON.parse(localStorage.getItem('ayvee.threads') || '{}');
-    } catch (e) {
-      return {};
-    }
-  };
+  const threadStore = () => kept('ayvee.threads', {});
   // a new song: forget the song's recent sound, and look up whether he marked a thread in it
   function threadNewSong() {
     TH.avg = null;
@@ -3352,12 +3482,15 @@ If you want to offset all timestamps of a track such that the first one is zero,
     fp.ref = Math.max(1, threadScore({ notes: fp.notes, ref: 1 }, mean));
     const all = threadStore();
     all[TH.key] = fp;
+    let kept = true;
     try {
       localStorage.setItem('ayvee.threads', JSON.stringify(all));
-    } catch (e) {}
+    } catch (e) {
+      kept = false;
+    }
     TH.fp = fp;
     const name = TH.key.startsWith('song:') ? cleanName(TH.key.slice(5)).t : TH.key === 'tab' ? 'this tab' : 'the mic';
-    say(fp.at ? 'Got your thread in ' + name + ', ' + fmtClock(fp.at[0]) + ' to ' + fmtClock(fp.at[1]) + '. Every time it plays, they will feel it.' : 'Got your thread in ' + name + '. When it comes back, they will feel it.', 4500);
+    say((fp.at ? 'Got your thread in ' + name + ', ' + fmtClock(fp.at[0]) + ' to ' + fmtClock(fp.at[1]) + '. Every time it plays, they will feel it.' : 'Got your thread in ' + name + '. When it comes back, they will feel it.') + (kept ? '' : ' This browser would not store it, so it is gone when you close the page.'), kept ? 4500 : 6500);
   }
   // the Thread button: lit while it plays, marked while he holds, a small dot when a thread is known for this song
   function threadUI() {
@@ -3379,6 +3512,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   //   synth, highs: those two bands (or a stand-in made from Ii when nothing is playing).
   //   speed: how fast her own clock (t) runs this frame.
   let dt = 0,
+    realDt = 0, // the same, before Calm slows her down
     listening = false,
     Ii = 0,
     Ix = 0,
@@ -3652,7 +3786,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       x.globalAlpha = [0.95, 0.62, 0.3][s.db];
       sliver(s.ax, s.ay, s.bx, s.by, s.w * 0.275, s.w * 0.5);
     }
-    if (GOV.q < 3)
+    if (GOV.q < 2)
       for (let i = 0; i < streakN; i++) {
         const s = STREAKS[i];
         if (s.db) continue;
@@ -3740,7 +3874,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       x.strokeStyle = COLS[ci];
       ribbonBuckets(ci, 3, ribbonCore);
     }
-    if (GOV.q < 3)
+    if (GOV.q < 2)
       for (let ci = 0; ci < COLS.length; ci++) {
         x.strokeStyle = COLS[ci];
         ribbonBuckets(ci, 1, ribbonGlow);
@@ -3754,30 +3888,16 @@ If you want to offset all timestamps of a track such that the first one is zero,
      28 on the phone) for 1.5 s does Bod-e step down one notch, and she steps back up once frames are fast
      again for 3 s. what steps down, in order: 1 tails 30% shorter, 2 + the glow pass on the nearest ribbons,
      3 + the long trails on the streak points. the 900 points are never touched.
-     α1.3.1: one notch comes before all of those: the rims of the glass panes stop bending the stage behind
-     them. the HUD gives first, and only then does she. */
+     */
+  /* α1.5.2: the first step used to flatten the glass panes, and there have been none since α1.4: a slow machine
+     waited three and a half seconds for help that did nothing (AV19). every step lightens the picture now. */
   const GOV = { q: 0, low: 0, high: 0, hold: 0 },
-    GOV_TAIL = [1, 1, 0.7, 0.7, 0.55],
-    GOV_NAME = [
-      'full',
-      'glass flat',
-      'glass flat, tails shorter',
-      'glass flat, tails shorter, no glow',
-      'glass flat, tails shorter, no glow, no streak trails',
-    ];
-  /* the bend is drawn by Chrome on a computer only; nothing else is asked for it (a phone, Safari and
-     Firefox get the same glass with a plain rim) */
-  const CAN_BEND = /Chrome\//.test(navigator.userAgent) && !/Mobile|Android/.test(navigator.userAgent);
-  // puts the bend on the glass, or takes it off (the guard's first notch)
-  function glassBend() {
-    document.body.classList.toggle('bend', CAN_BEND && GOV.q < 1);
-  }
-  glassBend();
+    GOV_TAIL = [1, 0.7, 0.7, 0.55],
+    GOV_NAME = ['full', 'tails shorter', 'tails shorter, no glow', 'tails shorter, no glow, no streak trails'];
   // the guard: watches the frame rate and steps her quality down or back up, one notch at a time
   function govStep(dt) {
     if (window.__noGuard) {
       GOV.q = 0;
-      glassBend();
       return;
     }
     const bud = isDesk() ? 50 : 28;
@@ -3792,17 +3912,15 @@ If you want to offset all timestamps of a track such that the first one is zero,
       GOV.low = 0;
       GOV.high = 0;
     }
-    if (GOV.low > 1.5 && GOV.hold <= 0 && GOV.q < 4) {
+    if (GOV.low > 1.5 && GOV.hold <= 0 && GOV.q < 3) {
       GOV.q++;
       GOV.low = 0;
       GOV.hold = 2;
-      glassBend();
     }
     if (GOV.high > 3 && GOV.hold <= 0 && GOV.q > 0) {
       GOV.q--;
       GOV.high = 0;
       GOV.hold = 2;
-      glassBend();
     }
   }
 
@@ -3867,7 +3985,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
   // Bod-e, one frame, start to end
   function renderBode() {
-    govStep(dt);
+    govStep(realDt);
     bodeBody();
     bodeCamera();
     bodeWipe();
@@ -3911,7 +4029,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
     x.globalCompositeOperation = 'source-over';
     /* α1.3: the wipe is set per second, not per frame. at 60 fps it is exactly α1.2's; on a slower
        frame it wipes more per frame, so trails last the same time instead of growing longer */
-    hostFade = 1 - Math.pow(1 - lerp(0.28, 0.14, Ix / 1.6), dt * 60);
+    /* α1.5.2: her lights land once a picture, so in Calm the wipe keeps real time; at half pace they piled up */
+    hostFade = 1 - Math.pow(1 - lerp(0.28, 0.14, Ix / 1.6), realDt * 60);
     x.fillStyle = 'rgba(0,0,0,' + hostFade + ')';
     cshift += dt * (0.4 + highs * 3 + Ii * 1.5);
     x.fillRect(0, 0, W, H);
@@ -4450,7 +4569,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       }
     }
     if (nd > lim * 0.975) {
-      if (Math.random() < chance(gritP) && grit.length < 90 && gritSpawn < 5) {
+      if (Math.random() < chance(gritP) && grit.length < 90 && gritSpawn < Math.ceil(5 * dt * SEEN_AT - 0.01)) {
         gritSpawn++;
         const v = view(p.px, p.py, p.pz),
           s = proj(v[0], v[1], v[2]);
@@ -4487,9 +4606,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
          when the machine is struggling */
     p.tl.push([s1[0], s1[1], clk]);
     const tlen = Math.round(lerp(4, 10, Ix / 1.6) * (bodeFF ? 1 + FF.w * 0.8 : 1));
-    const tspan = ((tlen - 1) / 60) * GOV_TAIL[GOV.q] + 0.004;
+    /* α1.5.2: the length is seconds only. it used to be capped at tlen points as well, so at 120 a ribbon was
+       half as long as at 60. what stands is the length Nate sees on his 120 Hz screen. */
+    const tspan = trailSecs(tlen) * GOV_TAIL[GOV.q];
     while (p.tl.length > 2 && clk - p.tl[0][2] > tspan) p.tl.shift();
-    while (p.tl.length > tlen) p.tl.shift();
     if (p.tl.length >= 2) ribbon(p.tl, depth, ci, p.sz * lw * s1[2] * 0.9);
     /* α1.3.2: every point in the near two thirds of her gets a crisp head: a pin of pale light in its own
        colour at the front of its ribbon, so each one reads as a thing that moves, not a smear. kept to a point
@@ -4500,12 +4620,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // one point: about one in eight also leaves a long trail
   function pointStreak(p) {
     const col = COLS[ci];
-    if (p.st && LY.swirl && GOV.q < 4) {
+    if (p.st && LY.swirl && GOV.q < 3) {
       p.h.push([s1[0], s1[1], clk]);
       const hl = Math.round(lerp(4, 16, Ix / 1.6));
-      const hspan = ((hl - 1) / 60) * GOV_TAIL[GOV.q] + 0.004;
+      const hspan = trailSecs(hl) * GOV_TAIL[GOV.q]; // α1.5.2: seconds only, as the ribbon above
       while (p.h.length > 2 && clk - p.h[0][2] > hspan) p.h.shift();
-      while (p.h.length > hl) p.h.shift();
       if (
         p.h.length > 2 &&
         Math.hypot(p.h[p.h.length - 2][0] - s1[0], p.h[p.h.length - 2][1] - s1[1]) > R * 1.2
@@ -4747,7 +4866,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function pelvyHost() {
     return shape === 'bode' ? [bx, by] : [cx, cy];
   }
-  // catches her (a box around her, not the whole stage) into a small buffer; he keeps the last 40 catches
+  /* catches her (a box around her, not the whole stage) into a small buffer. α1.5.2: he keeps them by age. he used to
+     keep the last 40, and at 120 frames a second 40 catches are 0.67 s, while on a slow song he looks 0.8 s back or
+     more: there was nothing that old, so her reflection was never there (AV2). */
+  const PV_KEEP = 1.2, // seconds of her he remembers (he never looks further back than 1.13 s)
+    PV_EVERY = 1 / 80; // and never more than about 75 catches a second, however fast the screen is
   function pelvyGrab() {
     const hb = pelvyHost(),
       half = R * PV_CATCH;
@@ -4763,7 +4886,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
       PV.scratch.height = h;
       PV.sx = PV.scratch.getContext('2d');
     }
-    let cv = PV.buf.length >= 40 ? PV.buf.shift().cv : PV.pool.pop() || null;
+    const now = performance.now() / 1000;
+    while (PV.buf.length && now - PV.buf[0].t > PV_KEEP) PV.pool.push(PV.buf.shift().cv);
+    let cv = PV.pool.pop() || null;
     if (!cv) {
       cv = document.createElement('canvas');
       cv.width = w;
@@ -4772,7 +4897,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
     const g = cv.getContext('2d');
     g.globalCompositeOperation = 'copy';
     g.drawImage(c, (hb[0] - half) * DPR, (hb[1] - half) * DPR, half * 2 * DPR, half * 2 * DPR, 0, 0, w, h);
-    PV.buf.push({ cv: cv, t: performance.now() / 1000, x: hb[0], y: hb[1] });
+    PV.buf.push({ cv: cv, t: now, x: hb[0], y: hb[1] });
+    PV.caughtAt = now;
   }
   // the water: lays a catch back under her, mirrored at her floor, fading downward, rippling with the bass
   function pelvyWater(pick, alpha, squash, wide, drop, now) {
@@ -4987,7 +5113,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function pelvyRoam(hb, now, k, near, fill) {
     const pull = (near ? 0.1 : 0.03) * (1 + fill * 2.5);
     PV.lx += (PV.roamX - PV.lx) * ease(pull);
-    PV.ly += (PV.roamY - PV.ly) * ease(pull) + Math.sin(now * (1.3 + fill * 4)) * (0.25 + fill * 1.6) * k;
+    PV.ly += (PV.roamY - PV.ly) * ease(pull) + Math.sin(now * (1.3 + fill * 4)) * (0.25 + fill * 1.6) * k * dt * SEEN_AT; // α1.5.2: his bob, per second
     if (you.charges >= 3) {
       PV.hopT -= dt;
       if (PV.hopT <= 0) {
@@ -5156,7 +5282,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       }
     }
     /* α1.3: he gives it back a beat late, so catching every second frame loses nothing */
-    if ((PV.tick = (PV.tick | 0) + 1) & 1) pelvyGrab();
+    if ((PV.tick = (PV.tick | 0) + 1) & 1 && !(now - PV.caughtAt < PV_EVERY)) pelvyGrab();
     let floorY = 0;
     if (pick) {
       const wide = hostFF ? 1 + Math.min(1, FF.b + FF.w) * 0.6 : 1;
@@ -5486,9 +5612,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function hingeRoom() {
     // the room: dark, a faint floor, one cold light far off
     x.globalCompositeOperation = 'source-over';
-    hostFade = lerp(0.34, 0.2, Ii);
-    x.fillStyle = 'rgba(0,0,0,' + hostFade + ')';
-    x.fillRect(0, 0, W, H);
+    wipe120(lerp(0.34, 0.2, Ii));
     x.globalCompositeOperation = 'lighter';
     {
       const L = lights[1];
@@ -5497,7 +5621,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
         ly = H * 0.18;
       const rr = Math.min(W, H) * 0.4;
       const gr = x.createRadialGradient(lx, ly, 0, lx, ly, rr);
-      gr.addColorStop(0, 'rgba(70,60,120,' + (0.08 + Ii * 0.05) + ')');
+      gr.addColorStop(0, 'rgba(70,60,120,' + lit(0.08 + Ii * 0.05) + ')');
       gr.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = gr;
       x.beginPath();
@@ -5527,8 +5651,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
       x.globalCompositeOperation = 'lighter';
       const rr = S0 * (0.75 + inside * 0.35);
       const gr = x.createRadialGradient(cxh, cyh, 0, cxh, cyh, rr);
-      gr.addColorStop(0, 'rgba(255,244,214,' + Math.min(0.9, 0.2 * inside) + ')');
-      gr.addColorStop(0.35, 'rgba(214,160,255,' + Math.min(0.5, 0.12 * inside) + ')');
+      gr.addColorStop(0, 'rgba(255,244,214,' + lit(Math.min(0.9, 0.2 * inside)) + ')');
+      gr.addColorStop(0.35, 'rgba(214,160,255,' + lit(Math.min(0.5, 0.12 * inside)) + ')');
       gr.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = gr;
       x.beginPath();
@@ -5537,8 +5661,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if (hzFF && (FF.b > 0.02 || FF.w > 0.02)) {
         const k = Math.min(1, FF.b * 1.4 + FF.w * 0.7);
         const gr2 = x.createRadialGradient(cxh, cyh, 0, cxh, cyh, Math.max(W, H) * 0.8);
-        gr2.addColorStop(0, 'rgba(255,240,220,' + 0.28 * k + ')');
-        gr2.addColorStop(0.4, 'rgba(180,120,255,' + 0.12 * k + ')');
+        gr2.addColorStop(0, 'rgba(255,240,220,' + lit(0.28 * k) + ')');
+        gr2.addColorStop(0.4, 'rgba(180,120,255,' + lit(0.12 * k) + ')');
         gr2.addColorStop(1, 'rgba(0,0,0,0)');
         x.fillStyle = gr2;
         x.fillRect(0, 0, W, H);
@@ -5693,10 +5817,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
     const path = new Path2D();
     path.moveTo(pts[0][0], pts[0][1]);
     for (let i = 1; i < pts.length; i++) path.lineTo(pts[i][0], pts[i][1]);
-    x.strokeStyle = rgba(col, 0.1 * bright);
+    x.strokeStyle = rgba(col, lit(0.1 * bright));
     x.lineWidth = 7 + lv * 6;
     x.stroke(path);
-    x.strokeStyle = rgba(col, 0.35 * bright);
+    x.strokeStyle = rgba(col, lit(0.35 * bright));
     x.lineWidth = 2.6;
     x.stroke(path);
     const core = [
@@ -5704,7 +5828,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       Math.round(lerp(col[1], 255, 0.7)),
       Math.round(lerp(col[2], 255, 0.7)),
     ];
-    x.strokeStyle = rgba(core, Math.min(0.95, 0.55 * bright));
+    x.strokeStyle = rgba(core, lit(Math.min(0.95, 0.55 * bright)));
     x.lineWidth = 1.1;
     x.stroke(path);
     // pins at both ends of the seam: studs of the same dull metal
@@ -5727,7 +5851,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       x.stroke(path);
     }
     // motes: what leaks out of an open seam
-    if (LY.hmotes && gap > 0.01 && Math.random() < gap * 9 + (hzFF ? FF.b * 0.6 : 0)) {
+    for (let m = LY.hmotes && gap > 0.01 ? howMany(gap * 9 + (hzFF ? FF.b * 0.6 : 0)) : 0; m > 0; m--) {
       const q = pts[Math.floor(Math.random() * pts.length)];
       HZ.motes.push({
         x: q[0],
@@ -5776,7 +5900,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // in the blast of a Focus, motes pour out of his centre
   function hingeFocusMotes() {
     if (hzFF && FF.b > 0.02 && LY.hmotes) {
-      for (let k = 0; k < 8; k++) {
+      HZ.pour = (HZ.pour || 0) + 8 * dt * SEEN_AT; // α1.5.2: eight a frame at 120, the same pour on any screen
+      for (; HZ.pour >= 1 - 1e-6; HZ.pour--) {
         const a = Math.random() * Math.PI * 2,
           v = 80 + Math.random() * 260;
         HZ.motes.push({
@@ -5803,9 +5928,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
       }
       m.x += m.vx * dt;
       m.y += m.vy * dt;
-      m.vx *= 0.985;
-      m.vy = m.vy * 0.985 - 4 * dt;
-      x.fillStyle = rgba(m.c, Math.min(1, m.l) * 0.7);
+      m.vx *= fade120(0.985);
+      m.vy = m.vy * fade120(0.985) - 4 * dt;
+      x.fillStyle = rgba(m.c, lit(Math.min(1, m.l) * 0.7));
       x.beginPath();
       x.arc(m.x, m.y, 0.8 + m.l * 1.2, 0, Math.PI * 2);
       x.fill();
@@ -6025,9 +6150,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
     wrenWander = lerp(0.25, 1.2, clamp(synth, 0, 1.6)); // synths: how restless she is
     const temp = clamp(vox * 1.3 + band[2] * 0.9 + (listening ? 0 : Ii * 0.7), 0, 1.3); // voice: how hot she burns
     wrenJitter = lerp(0, 1, clamp(highs, 0, 1.4)); // highs: flicker
-    cyn.flare += (0 - cyn.flare) * 0.1;
-    cyn.dim += (0 - cyn.dim) * 0.06;
-    cyn.heat += (temp - cyn.heat) * 0.08;
+    cyn.flare += (0 - cyn.flare) * ease120(0.1);
+    cyn.dim += (0 - cyn.dim) * ease120(0.06);
+    cyn.heat += (temp - cyn.heat) * ease120(0.08);
   }
 
   function wrenAim() {
@@ -6104,8 +6229,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     w.v += (W * (home ? 0.9 : 0.42) * surge - w.v) * ease(0.05);
     w.x += Math.cos(w.a) * w.v * dt;
     w.y += Math.sin(w.a) * w.v * dt;
-    w.trail.push([w.x, w.y]);
-    if (w.trail.length > 10) w.trail.shift();
+    trailAdd(w.trail, [w.x, w.y, clk], 2, 10);
   }
   function wrenStorm() {
     if (!cyn.storm || !cyn.storm.length) return;
@@ -6236,13 +6360,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if (FF.b > 0.02) {
         cyn.flare = Math.max(cyn.flare, FF.b * 1.5);
         cyn.heat = Math.max(cyn.heat, 1);
-        if (Math.random() < 0.85) wrenFirework(0.9 + Math.random() * 0.6);
-        if (Math.random() < 0.6) wrenCinders(10, 1);
+        for (let n = howMany(0.85); n > 0; n--) wrenFirework(0.9 + Math.random() * 0.6);
+        for (let n = howMany(0.6); n > 0; n--) wrenCinders(10, 1);
         if (!cyn.kin.length) wrenWildfire(1.2);
       }
       if (FF.w > 0.02) {
         for (const c of cyn.coals) c.lit = Math.max(c.lit, 0.8);
-        if (Math.random() < 0.06 + FF.w * 0.1) wrenFirework(0.5 + Math.random() * 0.6);
+        for (let n = howMany(0.06 + FF.w * 0.1); n > 0; n--) wrenFirework(0.5 + Math.random() * 0.6);
         if (!cyn.kin.length) wrenWildfire(0.8);
         cyn.wild = Math.max(cyn.wild, 1);
       }
@@ -6251,9 +6375,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
   // moves her toward where she is heading, and adds this position to her trail
   function wrenMove() {
-    cyn.vx += ((aimX - cyn.x) * aimPull - cyn.vx) * 0.08;
-    cyn.vy += ((aimY - cyn.y) * aimPull - cyn.vy) * 0.08;
-    cyn.vz += ((aimZ - cyn.z) * aimPull - cyn.vz) * 0.08;
+    const turn = ease120(0.08);
+    cyn.vx += ((aimX - cyn.x) * aimPull - cyn.vx) * turn;
+    cyn.vy += ((aimY - cyn.y) * aimPull - cyn.vy) * turn;
+    cyn.vz += ((aimZ - cyn.z) * aimPull - cyn.vz) * turn;
     cyn.wild = Math.max(0, cyn.wild - dt);
     if (cyn.wild <= 0 && cyn.kin.length) {
       cyn.kin.length = 0;
@@ -6264,17 +6389,19 @@ If you want to offset all timestamps of a track such that the first one is zero,
     cyn.z += cyn.vz * dt;
     const jx = (Math.random() - 0.5) * 0.012 * wrenJitter,
       jy = (Math.random() - 0.5) * 0.012 * wrenJitter;
-    cyn.trail.push([cyn.x + jx, cyn.y + jy, cyn.z]);
-    const tl = Math.round(lerp(18, 60, Ix / 1.6));
-    while (cyn.trail.length > tl) cyn.trail.shift();
+    trailAdd(cyn.trail, [cyn.x + jx, cyn.y + jy, cyn.z, clk], 3, Math.round(lerp(18, 60, Ix / 1.6)));
+  }
+  /* α1.5.2: a trail kept in time. adds a point and lets go of what is older than n points were at 120 frames a second.
+     at: where in a point its time is written */
+  function trailAdd(tr, point, at, n) {
+    tr.push(point);
+    while (tr.length > 1 && clk - tr[0][at] > trailSecs(n)) tr.shift();
   }
 
   // wipes part of the last frame away
   function wrenWipe() {
     x.globalCompositeOperation = 'source-over';
-    hostFade = lerp(0.2, 0.12, Ii);
-    x.fillStyle = 'rgba(0,0,0,' + hostFade + ')';
-    x.fillRect(0, 0, W, H);
+    wipe120(lerp(0.2, 0.12, Ii));
   }
 
   function wrenRoomLight() {
@@ -6286,7 +6413,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       const lx = cx + Math.cos(L.ang) * W * 0.42,
         ly = H * 0.2;
       const gr = x.createRadialGradient(lx, ly, 0, lx, ly, Math.min(W, H) * 0.35);
-      gr.addColorStop(0, 'rgba(55,65,110,' + (0.09 + Ii * 0.04) + ')');
+      gr.addColorStop(0, 'rgba(55,65,110,' + lit(0.09 + Ii * 0.04) + ')');
       gr.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = gr;
       x.beginPath();
@@ -6328,15 +6455,15 @@ If you want to offset all timestamps of a track such that the first one is zero,
         d.x += Math.sin(t * 0.3 + d.ph) * dt * 0.004;
         if (d.y > 0.95) d.y = 0;
         const dist = Math.hypot(d.x - cyn.x, (d.y - cyn.y) * 1.2, (d.z - cyn.z) * 0.8);
-        const lit = clamp(1 - dist / 0.28, 0, 1) * (1 - cyn.dim) * (0.3 + cyn.heat * 0.7);
+        const near = clamp(1 - dist / 0.28, 0, 1) * (1 - cyn.dim) * (0.3 + cyn.heat * 0.7);
         const P = cynProj(d.x, d.y, d.z);
         x.fillStyle =
           'rgba(255,' +
-          Math.round(150 + lit * 60) +
+          Math.round(150 + near * 60) +
           ',' +
-          Math.round(90 + lit * 40) +
+          Math.round(90 + near * 40) +
           ',' +
-          (0.05 + lit * 0.6) +
+          lit(0.05 + near * 0.6) +
           ')';
         x.beginPath();
         x.arc(P[0], P[1], lerp(0.5, 1.4, P[2]), 0, Math.PI * 2);
@@ -6353,7 +6480,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
          to about a third of its height, and the glow's centre was not squashed with it, so the shape was
          filled with nothing: 0 pixels of 840,000 changed with the switch. now 15,051 do. */
       const gr = x.createRadialGradient(P0[0], P0[3] / 0.35, 0, P0[0], P0[3] / 0.35, rr);
-      gr.addColorStop(0, 'rgba(255,120,40,' + (0.1 + cyn.heat * 0.18) * (1 - cyn.dim) + ')');
+      gr.addColorStop(0, 'rgba(255,120,40,' + lit((0.1 + cyn.heat * 0.18) * (1 - cyn.dim)) + ')');
       gr.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = gr;
       x.save();
@@ -6372,10 +6499,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
         const d = Math.hypot(c.x - cyn.x, (c.z - cyn.z) * 0.8);
         const near = clamp(1 - d / 0.16, 0, 1) * (1 - cyn.dim);
         if (near > 0.85 && c.lit < 0.5 && cyn.y < 0.25) wrenCinders(6, 0.5);
-        c.lit += (near - c.lit) * (near > c.lit ? 0.3 : 0.03);
+        c.lit += (near - c.lit) * ease120(near > c.lit ? 0.3 : 0.03);
         const P1 = cynProj(c.x, 0.01, c.z);
         const a = 0.08 + c.lit * 0.9;
-        x.fillStyle = 'rgba(255,' + Math.round(60 + c.lit * 120) + ',15,' + a * lerp(0.5, 1, c.z) + ')';
+        x.fillStyle = 'rgba(255,' + Math.round(60 + c.lit * 120) + ',15,' + lit(a * lerp(0.5, 1, c.z)) + ')';
         x.beginPath();
         x.arc(P1[0], P1[1], lerp(0.8, 2.2, c.z) * (0.6 + c.lit), 0, Math.PI * 2);
         x.fill();
@@ -6398,7 +6525,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
           ',' +
           Math.round(f * 40 + heatK * 120) +
           ',' +
-          f * f * 0.9 * (1 - cyn.dim) +
+          lit(f * f * 0.9 * (1 - cyn.dim)) +
           ')';
         x.lineWidth = lerp(0.6, 2.2, P2[2]) * (0.4 + f * 0.8) * (0.7 + cyn.heat * 0.5);
         x.beginPath();
@@ -6453,14 +6580,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
       const wx = cyn.x + Math.cos(w.a) * w.r * 1.4,
         wy = cyn.y + Math.sin(w.a * 1.3 + w.ph) * w.r * 0.8 + 0.02,
         wz = cyn.z + Math.sin(w.a) * w.r;
-      w.trail.push([wx, wy, wz]);
-      while (w.trail.length > 14) w.trail.shift();
+      trailAdd(w.trail, [wx, wy, wz, clk], 3, 14);
       for (let k = 1; k < w.trail.length; k++) {
         const f = k / w.trail.length;
         const P1 = cynProj(w.trail[k - 1][0], w.trail[k - 1][1], w.trail[k - 1][2]),
           P2 = cynProj(w.trail[k][0], w.trail[k][1], w.trail[k][2]);
         x.strokeStyle =
-          'rgba(255,' + Math.round(60 + f * 150) + ',' + Math.round(f * 90) + ',' + f * f * 0.8 + ')';
+          'rgba(255,' + Math.round(60 + f * 150) + ',' + Math.round(f * 90) + ',' + lit(f * f * 0.8) + ')';
         x.lineWidth = lerp(0.5, 1.6, P2[2]) * (0.3 + f * 0.7);
         x.beginPath();
         x.moveTo(P1[0], P1[1]);
@@ -6723,7 +6849,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     galiLater();
     if (galiBreath > 0.33 && tyde.lastBreath <= 0.33 && tyde.fish.length < 40) galiFish();
     tyde.lastBreath = galiBreath;
-    if (ff.on && ff.shape === 'tyde' && Math.random() < 0.35 && tyde.fish.length < 90) {
+    for (let n = ff.on && ff.shape === 'tyde' ? howMany(0.35) : 0; n > 0 && tyde.fish.length < 90; n--) {
       tyde.fish.push({
         u: 0.5 + (Math.random() - 0.5) * 0.34,
         v: clamp(0.5 + (Math.random() - 0.5) * 0.3, 0.12, 0.97),
@@ -6742,9 +6868,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // wipes part of the last frame away
   function galiWipe() {
     x.globalCompositeOperation = 'source-over';
-    hostFade = lerp(0.32, 0.18, Ii);
-    x.fillStyle = 'rgba(0,0,0,' + hostFade + ')';
-    x.fillRect(0, 0, W, H);
+    wipe120(lerp(0.32, 0.18, Ii));
   }
 
   function galiLights() {
@@ -6759,7 +6883,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
         const rad = Math.min(W, H) * 0.45;
         const lc = TCOLS[(i + Math.floor(cshift * 0.3)) % TCOLS.length];
         const gr = x.createRadialGradient(lx, ly, 0, lx, ly, rad);
-        gr.addColorStop(0, rgba(lc, 0.16 + Ii * 0.08));
+        gr.addColorStop(0, rgba(lc, lit(0.16 + Ii * 0.08)));
         gr.addColorStop(1, 'rgba(0,0,0,0)');
         x.fillStyle = gr;
         x.beginPath();
@@ -6909,7 +7033,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
           tyde.fish.splice(k, 1);
           continue;
         }
-        if (startle > 0.35 && Math.random() < 0.35) f.dart = Math.max(f.dart, 0.45 + startle * 0.9);
+        if (startle > 0.35 && howMany(0.35)) f.dart = Math.max(f.dart, 0.45 + startle * 0.9);
         f.dart = Math.max(0, f.dart - dt * 1.7);
         let turn = (Math.sin(t * 1.9 + f.ph) + Math.sin(t * 0.71 + f.ph * 2.7)) * 0.85;
         turn += Math.sin(ca - f.ang) * (focusing ? 1.5 : 0.8);
@@ -6967,7 +7091,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       x.globalCompositeOperation = 'lighter';
       const g2 = x.createLinearGradient(0, y0 - H * 0.06, 0, y0 + H * 0.08);
       g2.addColorStop(0, 'rgba(0,0,0,0)');
-      g2.addColorStop(0.5, 'rgba(120,240,255,' + 0.28 * k + ')');
+      g2.addColorStop(0.5, 'rgba(120,240,255,' + lit(0.28 * k) + ')');
       g2.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = g2;
       x.fillRect(0, y0 - H * 0.06, W, H * 0.14);
@@ -7020,7 +7144,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       tyde.foam.length = 0;
       tyde.drops.length = 0;
     }
-    if (Math.random() < galiGlint * 4) {
+    for (let n = howMany(galiGlint * 4); n > 0; n--) {
       tyde.foam.push({
         u: Math.random(),
         v: 0.3 + Math.random() * 0.7,
@@ -7038,7 +7162,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
         continue;
       }
       f.y += f.vy * dt;
-      f.vy *= 0.97;
+      f.vy *= fade120(0.97);
       const ii = Math.floor(f.u * (TX - 1)),
         jj = Math.floor(f.v * (TZ - 1));
       const sc = galiDepth(f.v);
@@ -7097,7 +7221,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
   function galiGlints() {
     // glints: light on the crests, brighter near
-    if (LY.glints && Math.random() < galiGlint * 3) {
+    for (let n = LY.glints ? howMany(galiGlint * 3) : 0; n > 0; n--) {
       tyde.glints.push({ i: Math.floor(Math.random() * TX), j: Math.floor(Math.random() * TZ), l: 1 });
     }
     for (let k = tyde.glints.length - 1; k >= 0; k--) {
@@ -7141,12 +7265,16 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if (now > last) fps += (1000 / Math.max(1, now - last) - fps) * 0.05;
     last = now;
     if (window.__fixedDt) dt = window.__fixedDt;
-    if (paused) return;
+    /* α1.5.2: while the home is up the studio behind it is not drawn (it ran at full cost under an opaque home) */
+    if (paused || (window.AVHome && window.AVHome.isOpen())) return;
     clk += dt;
     listening = isListening();
     stayEarns(dt, listening);
     focusClock(dt);
+    realDt = dt;
+    if (calm) dt *= CALM.pace; // from here on everything she does takes twice as long; the song, the Echoes and the Focus keep real time
     FF = ffPhases();
+    if (calm) FF.b *= CALM.blast;
     frameIntensity();
     if (shape === 'bode') renderBode();
     else if (shape === 'tyde') renderTyde();
@@ -7159,14 +7287,16 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if (mood === 1) targetI = 0;
     else if (mood === 2) targetI = Math.max(targetI, 1);
     else if (!listening) targetI = 0;
-    I += (targetI - I) * ease(targetI > I ? 0.22 : 0.06);
+    if (calm) targetI = Math.min(targetI, CALM.most);
+    I += (targetI - I) * ease(targetI > I ? (calm ? CALM.climb : 0.22) : calm ? 0.03 : 0.06);
     punch += (0 - punch) * ease(0.11);
     vox += (0 - vox) * ease(0.08);
     momentsFade(dt);
     Ii = clamp(I, 0, 1);
     Ix = clamp(I, 0, 1.6);
     synth = listening ? band[1] : Ii;
-    highs = listening ? band[3] : Ii * 0.5;
+    highs = (listening ? band[3] : Ii * 0.5) * (calm ? CALM.highs : 1);
+    if (calm) MO.slam = 0;
     speed = lerp(1, 2.0, Ix);
     if (shape === 'bode' && !(ff.on && ff.shape === 'bode')) speed *= 1 - MO.hush * 0.9; // α1.5: her held breath
     t += dt * speed;
@@ -7227,10 +7357,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if (clipCx) clipFrame();
     if (!listening) {
       for (let i = 0; i < 4; i++) {
-        band[i] *= 0.9;
-        lvl[i] *= 0.9;
+        band[i] *= fade120(0.9);
+        lvl[i] *= fade120(0.9);
       }
-      sub *= 0.9;
+      sub *= fade120(0.9);
     }
     for (let i = 0; i < 4; i++) mB[i].style.height = Math.round(clamp(band[i] / 1.6, 0, 1) * 100) + '%';
     hudMotion(dt);
@@ -7270,17 +7400,26 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function showMeter(on) {
     if (on) readout();
   }
+  /* α1.5.2: a press while the browser is still answering the last one is ignored. two quick presses opened two
+     microphones and only the second was ever closed again (AV6). the same for Tab. */
+  let asking = false;
+  function stillAsking() {
+    if (asking) say('The browser is still asking. Answer its question first.', 3000);
+    return asking;
+  }
   async function micOn() {
+    if (stillAsking()) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      say('Mic is not available here - use Track instead.', 5000);
+      say('The mic is not available here. Add songs instead.', 5000);
       return;
     }
+    asking = true;
     try {
       micStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
       await ensureAudio();
-      if (track) trackOff(true);
+      const kept = trackRest();
       if (tabbing) tabOff();
       micSrc = actx.createMediaStreamSource(micStream);
       micSrc.connect(analyser);
@@ -7289,15 +7428,20 @@ If you want to offset all timestamps of a track such that the first one is zero,
       micBtn.textContent = 'Mic on';
       micBtn.classList.add('live');
       showMeter(true);
-      say('Listening. Play it loud.', 2200);
+      say(kept ? 'Listening. Play it loud. Your queue waits: Play picks it up again.' : 'Listening. Play it loud.', kept ? 3400 : 2200);
     } catch (err) {
+      if (micStream && !mic) {
+        micStream.getTracks().forEach((tr) => tr.stop());
+        micStream = null;
+      }
       say(
         'Mic blocked: ' +
           (err && err.name === 'NotAllowedError' ? 'permission denied.' : 'not available here.') +
-          ' Use Track instead.',
+          ' Add songs instead.',
         5000,
       );
     }
+    asking = false;
   }
   function micOff() {
     mic = false;
@@ -7319,23 +7463,26 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
   const tabBtn = document.getElementById('tab');
   async function tabOn() {
+    if (stillAsking()) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
-      say('Reading another tab needs desktop Chrome. Use Songs or Mic here.', 5000);
+      say('Reading another tab needs Chrome on a computer. Add songs or use Mic here.', 5000);
       return;
     }
+    asking = true;
     try {
       tabStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
       const at = tabStream.getAudioTracks();
       if (!at.length) {
         tabStream.getTracks().forEach((tr) => tr.stop());
         tabStream = null;
+        asking = false;
         say('No sound came through. Pick a TAB, then tick "Also share tab audio".', 6500);
         return;
       }
       tabStream.getVideoTracks().forEach((tr) => tr.stop());
       await ensureAudio();
       if (mic) micOff();
-      if (track) trackOff(true);
+      trackRest();
       tabSrc = actx.createMediaStreamSource(tabStream);
       tabSrc.connect(analyser);
       arcReset(false);
@@ -7344,15 +7491,24 @@ If you want to offset all timestamps of a track such that the first one is zero,
       tabBtn.classList.add('live');
       showMeter(true);
       at[0].addEventListener('ended', () => {
-        if (tabbing) tabOff();
+        if (!tabbing) return;
+        tabOff();
+        say('That tab stopped sharing, so there is nothing to hear.', 3200);
       });
       say('Reading that tab. Load a playlist and leave it running - it never stops.', 3800);
     } catch (err) {
       say(err && err.name === 'NotAllowedError' ? 'Tab share cancelled.' : 'Could not read that tab.', 3500);
+      if (tabStream && !tabbing) {
+        tabStream.getTracks().forEach((tr) => tr.stop());
+        tabStream = null;
+      }
     }
+    asking = false;
   }
   function tabOff() {
     tabbing = false;
+    if (clipCopy) clipCopy.stop(); // the copy a clip was reading, too, or the browser goes on saying the tab is shared
+    clipCopy = null;
     tabBtn.textContent = 'Tab off';
     tabBtn.classList.remove('live');
     if (tabSrc) {
@@ -7376,9 +7532,19 @@ If you want to offset all timestamps of a track such that the first one is zero,
     nowEl = document.getElementById('now'),
     playBtn = document.getElementById('playTrack');
   /* α1.4: the status line under the queue was a debug readout shown to everyone; it is gone (Tell Nate still packs the same facts) */
-  async function trackLoad(src, name) {
+  /* α1.5.2: item is the queue's own row (a file, or a link). every load has a number, so an answer that comes late,
+     for a song that has already been passed over, says nothing (AV11: Next pressed twice reported a refusal while
+     the right song played). play false: the song is put on and waits. */
+  let loadNo = 0,
+    loadPlays = true;
+  async function trackLoad(src, item, play = true) {
+    const no = ++loadNo,
+      name = item.name;
+    threadHold(false); // α1.5.2: a held Thread ends with the song it was held in (AV20)
     await ensureAudio();
-    if (mic) micOff();
+    if (no !== loadNo) return;
+    if (play && mic) micOff();
+    if (play && tabbing) tabOff();
     if (!trackSrc) {
       /* α1.1: the song goes to the speakers and to the ear side by side. it used to go
          song > ear > speakers, so once a song had played, the mic or a shared tab was
@@ -7398,22 +7564,32 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if (/^https?:/i.test(src)) audio.crossOrigin = 'anonymous';
     else audio.removeAttribute('crossorigin');
     lastErr = '';
-    arcReset(true);
+    if (play) arcReset(true);
     audio.src = src;
-    nowEl.innerHTML = '<b>Loaded:</b> ' + name;
-    track = true;
+    loadPlays = play;
+    /* α1.5.2: a name is only ever text. it was written into this line as page code, so a song whose file name held
+       code ran it (AV5) */
+    nowEl.textContent = 'Loaded: ' + name;
+    track = !(mic || tabbing);
+    item.bad = false;
     nowName(name);
+    renderQueue(); // before the wait: while a slow link loads, every row already does what it says
+    if (!play) {
+      playBtn.innerHTML = icon('play') + ' Play';
+      return;
+    }
     try {
       await audio.play();
+      if (no !== loadNo) return;
       playBtn.innerHTML = icon('pause') + ' Pause';
       showMeter(true);
     } catch (e) {
+      if (no !== loadNo || e.name === 'AbortError') return;
       lastErr = e.name + ': ' + e.message;
       /* α1.3.1 fix (9 Oct 2026): a link that is not a song is refused too, and this line used to land on top
          of "Could not play that link...". when the song itself failed, that line is the one that stays. */
       if (!audio.error) say('Loaded but playback was refused: ' + e.name + '. Press Play.', 4000);
     }
-    renderQueue();
   }
   /* α1.4: a file name becomes a song name: no extension, no underscores, "Artist - Title" split, and the words
      uploads tack on (Official Audio, Visualizer, 128k) left off. what the file is called is not touched. */
@@ -7435,8 +7611,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
   }
   /* α1.4: every song in the queue is a row: tap it to play it, x drops it, the grip drags it to a new place.
      the whole queue is there and scrolls. on a computer it curves away from the disc in an acute arc. */
+  const asText = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   function renderQueue() {
     const q = document.getElementById('queue');
+    const held = q.contains(document.activeElement) ? document.activeElement : null; // the keyboard's place in the list
+    const at = held && held.closest('.qrow') ? [+held.closest('.qrow').dataset.qi, held.classList[0]] : null;
+    if (queue.length) q.setAttribute('role', 'list');
+    else q.removeAttribute('role');
     if (!queue.length) {
       q.innerHTML = '<p class="qempty">Queue empty</p>';
       return;
@@ -7444,17 +7625,28 @@ If you want to offset all timestamps of a track such that the first one is zero,
     q.innerHTML = queue
       .map((f, i) => {
         const nm = cleanName(f.name);
+        /* α1.5.2: the song, its grip and its x are each reached with Tab and named for a screen reader (AV9). a row
+           that could not be played says so. */
+        const t = asText(nm.t),
+          key = ' role="button" tabindex="0" ';
         return (
-          '<div class="qrow' + (i === qi ? ' cur' : '') + '" data-qi="' + i + '" role="button" title="' + f.name.replace(/"/g, '&quot;') + '">' +
-          '<span class="qg" aria-label="Drag to move">&#8942;&#8942;</span><span class="qn">' + (i + 1) + '</span>' +
-          '<span class="qt">' + nm.t.replace(/</g, '&lt;') + (nm.a ? '<small>' + nm.a.replace(/</g, '&lt;') + '</small>' : '') + '</span>' +
-          '<span class="qx" role="button" aria-label="Remove from the queue">&#215;</span></div>'
+          '<div class="qrow' + (i === qi ? ' cur' : '') + (f.bad ? ' bad' : '') + '" data-qi="' + i + '" role="listitem" title="' + asText(f.name) + '">' +
+          '<span class="qg"' + key + 'aria-label="Move ' + t + ': arrow up or down">&#8942;&#8942;</span><span class="qn">' + (i + 1) + '</span>' +
+          '<span class="qt"' + key + (i === qi ? 'aria-current="true"' : '') + '>' + t + (nm.a ? '<small>' + asText(nm.a) + '</small>' : '') +
+          (f.bad ? '<small>could not be played</small>' : '') + '</span>' +
+          '<span class="qx"' + key + 'aria-label="Remove ' + t + ' from the queue">&#215;</span></div>'
         );
       })
       .join('');
     queueArc();
     const cur = q.querySelector('.qrow.cur');
     if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+    if (at) queueFocus(at[0], at[1], true);
+  }
+  // puts the keyboard on a part of a row (qt the song, qg its grip, qx its x); still: the list stays where it is
+  function queueFocus(i, part, still) {
+    const el = document.querySelector('.qrow[data-qi="' + clamp(i, 0, queue.length - 1) + '"] .' + part);
+    if (el) el.focus({ preventScroll: !!still });
   }
   // the acute arc: each row slides right the further it is from the disc
   function queueArc() {
@@ -7473,7 +7665,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // drops one song from the queue; the one playing keeps playing unless it was the one dropped
   function queueDrop(i) {
     if (i < 0 || i >= queue.length) return;
-    const was = i === qi;
+    const was = i === qi,
+      resting = audio.paused || !track;
     queue.splice(i, 1);
     if (!queue.length) {
       trackOff(false);
@@ -7482,7 +7675,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if (i < qi) qi--;
     if (was) {
       qi = Math.min(i, queue.length - 1);
-      playIndex(qi);
+      playIndex(qi, !resting); // α1.5.2: what was paused stays paused (AV17)
       return;
     }
     renderQueue();
@@ -7496,17 +7689,44 @@ If you want to offset all timestamps of a track such that the first one is zero,
     qi = queue.indexOf(playing);
     renderQueue();
   }
-  function playIndex(i) {
+  /* α1.5.2: what is in the queue: { name, file } for a song from the computer, { name, url } for a link. a link used to
+     play beside the queue and was taken for the song the queue stood on (AV15); now it has its own row. */
+  const songRow = (file) => ({ name: file.name, file });
+  function playIndex(i, play = true) {
     if (!queue.length) return;
     qi = (i + queue.length) % queue.length;
+    const it = queue[qi];
     if (objUrl) {
       URL.revokeObjectURL(objUrl);
       objUrl = null;
     }
-    objUrl = URL.createObjectURL(queue[qi]);
-    trackLoad(objUrl, queue[qi].name);
+    if (it.file) objUrl = URL.createObjectURL(it.file);
+    trackLoad(it.file ? objUrl : it.url, it, play);
+  }
+  // the next row that can be played, dir 1 forward or -1 back, from where it stands (-1: there is none)
+  function nextGood(dir, round) {
+    for (let k = 1; k <= queue.length; k++) {
+      const i = qi + dir * k;
+      if (!round && (i < 0 || i >= queue.length)) return -1;
+      const j = (i + queue.length * 2) % queue.length;
+      if (!queue[j].bad) return j;
+    }
+    return -1;
+  }
+  /* α1.5.2: the mic or a tab takes over: the song rests and the queue stays. it used to be emptied, without a word.
+     returns true when there was a song to rest. */
+  function trackRest() {
+    threadHold(false); // a Thread being held belongs to the song that was on
+    loadNo++;
+    audio.pause();
+    playBtn.innerHTML = icon('play') + ' Play';
+    if (track) nowEl.textContent = 'Resting: ' + queue[qi].name;
+    track = false;
+    return queue.length > 0;
   }
   function trackOff(silent) {
+    threadHold(false);
+    loadNo++;
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
@@ -7525,44 +7745,75 @@ If you want to offset all timestamps of a track such that the first one is zero,
     const fs = Array.from(e.target.files || []);
     if (!fs.length) return;
     const wasEmpty = !queue.length;
-    for (const f of fs) queue.push(f);
+    for (const f of fs) queue.push(songRow(f));
     renderQueue();
     if (wasEmpty) playIndex(0);
     else say(fs.length + ' added to queue.', 1800);
     e.target.value = '';
   });
   document.getElementById('nextBtn').addEventListener('click', () => {
-    if (queue.length) playIndex(qi + 1);
+    const n = nextGood(1, true);
+    if (n >= 0) playIndex(n);
   });
   document.getElementById('prevBtn').addEventListener('click', () => {
     if (!queue.length) return;
     if (audio.currentTime > 4) {
       audio.currentTime = 0;
-    } else playIndex(qi - 1);
+    } else {
+      const n = nextGood(-1, true);
+      if (n >= 0) playIndex(n);
+    }
   });
   const volEl = document.getElementById('vol'),
     volV = document.getElementById('volV');
   volEl.addEventListener('input', () => {
     volV.textContent = volEl.value + '%';
     if (gain) gain.gain.value = parseInt(volEl.value) / 100;
+    keepSet();
   });
   document.getElementById('loadUrl').addEventListener('click', () => {
     const u = document.getElementById('url').value.trim();
     if (!u) return;
-    trackLoad(u, u.split('/').pop() || u);
+    let name = u.split(/[?#]/)[0].split('/').pop() || u;
+    try {
+      name = decodeURIComponent(name);
+    } catch (e) {}
+    // its own row, right after the song that is on, and it plays at once
+    queue.splice(qi + 1, 0, { name, url: u });
+    playIndex(qi + 1);
   });
   audio.addEventListener('error', () => {
     lastErr = audio.error ? 'media error ' + audio.error.code : 'media error';
-    if (track) {
-      say(
-        'Could not play that link. Streaming and share links do not work - it needs a direct audio file, or use Pick an audio file.',
-        6000,
-      );
+    if (!track) {
+      // it waits behind the mic or a tab: marked, and Play goes on to the next good one
+      if (queue[qi]) queue[qi].bad = true;
+      renderQueue();
+      return;
+    }
+    /* α1.5.2: one song that cannot be played no longer stops the queue (AV4): its row is marked, the bubble names it,
+       and the next one plays. a file and a link have their own words. */
+    const it = queue[qi] || { name: '' },
+      link = !!it.url;
+    it.bad = true;
+    const next = nextGood(1, repeat === 1);
+    say(
+      (link ? 'Could not play that link. It needs a direct link to an audio file; streaming and share pages do not work.' : 'Could not play "' + cleanName(it.name).t + '". The file is damaged, or it is not a song.') +
+        (next >= 0 ? ' On to the next one.' : ''),
+      6000,
+    );
+    if (next >= 0) {
+      playIndex(next, loadPlays);
+      return;
+    }
+    {
       track = false;
+      loadNo++;
+      audio.removeAttribute('src');
       /* α1.3.1 fix (9 Oct 2026): nothing is loaded, so nothing says "Loaded"; and Play keeps its drawn icon */
       playBtn.innerHTML = icon('play') + ' Play';
       nowEl.textContent = 'Nothing loaded';
       nowName('Nothing playing');
+      renderQueue();
     }
   });
   audio.addEventListener('timeupdate', () => {
@@ -7575,12 +7826,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
       audio.play();
       return;
     }
-    if (qi < queue.length - 1) {
-      playIndex(qi + 1);
-      return;
-    }
-    if (repeat === 1 && queue.length) {
-      playIndex(0);
+    const n = nextGood(1, repeat === 1);
+    if (n >= 0) {
+      playIndex(n);
       return;
     }
     playBtn.innerHTML = icon('play') + ' Play';
@@ -7590,10 +7838,23 @@ If you want to offset all timestamps of a track such that the first one is zero,
      13 · THE LAB
      ====================================================================== */
 
+  /* α1.5.2: a record is made of parts. each part is one unbroken stretch of one song: its name, where it starts, and
+     its steps. moving the song, or the next song starting, begins a new part; before, everything after a jump back was
+     dropped until the song passed the old time again (AV12: 17 steps for 4.5 s of listening). */
+  function recPart() {
+    const st = songTime(),
+      p = { t0: +st.toFixed(3), name: songOn() ? songOn().name : mic ? 'mic' : tabbing ? 'tab' : rec.src, low: [], synth: [], voice: [], highs: [], onsets: [], markers: [] };
+    if (rec.parts.length && !rec.low.length && !rec.markers.length) rec.parts.pop(); // a stretch with nothing in it
+    rec.parts.push(p);
+    Object.assign(rec, { next: st, song: songOn(), moved: false, low: p.low, synth: p.synth, voice: p.voice, highs: p.highs, onsets: p.onsets, markers: p.markers });
+  }
+  audio.addEventListener('seeking', () => rec && (rec.moved = true));
   // while recording: writes the four layers to the record, ten times a second of song time
   function recStep() {
     if (!rec) return;
+    if (audio.seeking) return void (rec.moved = true); // between two places in the song there is nothing to hear
     const st = songTime();
+    if (rec.moved || rec.song !== songOn() || st < rec.next - rec.step * 2) recPart();
     while (st >= rec.next - 1e-6) {
       rec.low.push(+lvl[0].toFixed(3));
       rec.synth.push(+lvl[1].toFixed(3));
@@ -7612,19 +7873,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
       return;
     }
     const src = track && audio.src ? 'track' : mic ? 'mic' : 'tab';
-    rec = {
-      t0: +songTime().toFixed(3),
-      step: 0.1,
-      next: songTime(),
-      src: src,
-      name: src === 'track' ? (queue[qi] ? queue[qi].name : 'track') : src,
-      low: [],
-      synth: [],
-      voice: [],
-      highs: [],
-      onsets: [],
-      markers: [],
-    };
+    rec = { step: 0.1, src: src, parts: [] };
+    recPart();
     recBtn.textContent = 'Stop rec';
     recBtn.classList.add('live');
     say('Recording what it hears. M drops a mark. Press Record again to save.', 2600);
@@ -7632,22 +7882,23 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function recStop() {
     if (!rec) return;
     const r = rec;
+    r.parts = r.parts.filter((q, i) => !i || q.low.length || q.markers.length);
+    const one = r.parts[0],
+      sum = (k) => r.parts.reduce((s, q) => s + q[k].length, 0);
     rec = null;
     recBtn.textContent = 'Record';
     recBtn.classList.remove('live');
     const out = {
       app: 'Ay-Vee Utopia ' + AV.version,
       source: r.src,
-      name: r.name,
-      t0: r.t0,
+      name: one.name,
+      t0: one.t0,
       step: r.step,
-      n: r.low.length,
-      low: r.low,
-      synth: r.synth,
-      voice: r.voice,
-      highs: r.highs,
-      onsets: r.onsets,
-      markers: r.markers,
+      n: sum('low'),
+      // one stretch: written as it always was. more than one: each part has its own name, start and steps
+      ...(r.parts.length > 1
+        ? { parts: r.parts.map((q) => ({ name: q.name, t0: q.t0, n: q.low.length, low: q.low, synth: q.synth, voice: q.voice, highs: q.highs, onsets: q.onsets, markers: q.markers })) }
+        : { low: one.low, synth: one.synth, voice: one.voice, highs: one.highs, onsets: one.onsets, markers: one.markers }),
       pulse:
         pulsePeriod > 0
           ? {
@@ -7664,7 +7915,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     a.href = u;
     a.download =
       'ayvee-hears-' +
-      String(r.name)
+      String(one.name)
         .replace(/[^\w.-]+/g, '_')
         .slice(0, 40) +
       '.json';
@@ -7674,12 +7925,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
     setTimeout(() => URL.revokeObjectURL(u), 4000);
     say(
       'Saved: ' +
-        r.low.length +
+        sum('low') +
         ' steps, ' +
-        r.onsets.length +
+        sum('onsets') +
         ' bass onsets, ' +
-        r.markers.length +
-        ' marks.',
+        sum('markers') +
+        ' marks' +
+        (r.parts.length > 1 ? ', in ' + r.parts.length + ' parts' : '') +
+        '.',
       3200,
     );
   }
@@ -7689,7 +7942,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       return;
     }
     rec.markers.push(+songTime().toFixed(3));
-    say('mark ' + rec.markers.length + ' at ' + songTime().toFixed(2) + 's', 900);
+    say('mark ' + rec.parts.reduce((s, q) => s + q.markers.length, 0) + ' at ' + songTime().toFixed(2) + 's', 900);
   }
   recBtn.addEventListener('click', () => {
     rec ? recStop() : recStart();
@@ -7706,6 +7959,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // the message bubble: shows a line for a few seconds
   function say(s, ms) {
     msg.textContent = s;
+    document.getElementById('msgHeard').textContent = s; // α1.5.2: the same words, for a screen reader (AV9)
     msg.style.display = 'block';
     clearTimeout(say.t);
     say.t = setTimeout(() => (msg.style.display = 'none'), ms || 3200);
@@ -7763,11 +8017,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
       '</span>' +
       (rec
         ? '<br><span class="rec"><i class="rec-dot"></i> recording</span> <i>' +
-          rec.low.length +
+          rec.parts.reduce((s, q) => s + q.low.length, 0) +
           ' steps &middot; ' +
-          rec.onsets.length +
+          rec.parts.reduce((s, q) => s + q.onsets.length, 0) +
           ' onsets &middot; ' +
-          rec.markers.length +
+          rec.parts.reduce((s, q) => s + q.markers.length, 0) +
           ' marks</i>'
         : '');
   }
@@ -7798,6 +8052,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if (on && !document.fullscreenElement) await document.documentElement.requestFullscreen();
       else if (!on && document.fullscreenElement) await document.exitFullscreen();
     } catch (e) {}
+    if (on && !immersed) {
+      // he was out again before the browser answered: the window goes back too
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      return;
+    }
     if (on) {
       if ('wakeLock' in navigator) {
         try {
@@ -7923,6 +8182,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   });
   function hud(on) {
     document.body.classList.toggle('hud-off', !on);
+    if (on) hudMotion(0, true);
   }
   /* α1.3: slide-away. every plate has a small arrow; it slides the plate off to its edge and leaves a small tab
      there that slides it back. remembered in this browser only. on the phone: the title, the meter and the row
@@ -7943,13 +8203,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     ['rail', 'l'],
   ];
   const ARW = { l: ['left', 'right'], r: ['right', 'left'], b: ['down', 'up'] };
-  const slid = (() => {
-    try {
-      return JSON.parse(localStorage.getItem('ayvee.slid') || '[]');
-    } catch (e) {
-      return [];
-    }
-  })();
+  const slid = kept('ayvee.slid', []);
   const slideList = () =>
     window.matchMedia('(min-width:960px) and (min-aspect-ratio:5/4)').matches ? SLIDE_PC : SLIDE_PH;
   function slideRect(el) {
@@ -8026,7 +8280,17 @@ If you want to offset all timestamps of a track such that the first one is zero,
     slideApply.t = setTimeout(slideApply, 120);
   });
   slideApply();
-  document.getElementById('hudTab').addEventListener('click', () => hud(true));
+  /* α1.5.2: the HUD tab, H and Esc all leave Immerse whole (the tab and H used to bring the HUD back and leave the
+     window fullscreen and the screen held awake, AV13) */
+  const hudBack = () => (immersed ? immerse(false) : hud(true));
+  const hudTabEl = document.getElementById('hudTab');
+  hudTabEl.addEventListener('click', hudBack);
+  hudTabEl.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    e.stopPropagation();
+    hudBack();
+  });
   /* α1.5 · Thread: hold the button or T while his element plays; let go, and Ay-Vee keeps it */
   const threadBtnEl = document.getElementById('threadBtn');
   threadBtnEl.addEventListener('pointerdown', (e) => {
@@ -8037,6 +8301,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
   window.addEventListener('keyup', (e) => {
     if (e.key === 't' || e.key === 'T') threadHold(false);
   });
+  window.addEventListener('blur', () => threadHold(false)); // α1.5.2: Alt+Tab with T held left it listening (AV20)
+  // is he moving with the keyboard or with a hand? the last of the two decides
+  let byKeys = true;
+  window.addEventListener('pointerdown', () => (byKeys = false), true);
+  window.addEventListener('keydown', (e) => e.key === 'Tab' && (byKeys = true), true);
   window.addEventListener('keydown', (e) => {
     const tn = (e.target && e.target.tagName) || '',
       ty = (e.target && e.target.type) || '';
@@ -8047,21 +8316,34 @@ If you want to offset all timestamps of a track such that the first one is zero,
       e.metaKey ||
       e.ctrlKey ||
       e.altKey
-    )
-      return;
-    if ((e.key === 't' || e.key === 'T') && !e.repeat) threadHold(true);
-    if (e.key === 'Escape') {
-      if (tour.on) endTour(false);
-      closeSheets();
-      document.querySelectorAll('.overlay:not(#tut)').forEach((o) => o.classList.add('hide'));
+    ) {
+      if (e.key === 'Escape' && cardUp()) cardsClose(); // Esc closes a card from inside its text box as well
       return;
     }
-    if (tour.on || !document.getElementById('tut').classList.contains('hide')) return;
+    if (e.key === 'Escape') {
+      if (tour.on) endTour(false);
+      if (cardUp()) {
+        cardsClose();
+        return;
+      }
+      closeSheets();
+      if (immersed) immerse(false);
+      return;
+    }
+    // α1.5.2: while a card is open, the studio behind it hears nothing (AV18: F spent a stack nobody saw)
+    if (tour.on || cardUp() || !document.getElementById('tut').classList.contains('hide')) return;
+    if ((e.key === 't' || e.key === 'T') && !e.repeat) threadHold(true);
     if (e.key === 'c' || e.key === 'C') {
       clipToggle();
       return;
     }
-    if (e.key === ' ' && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    /* α1.5.2: Space works the thing the keyboard is on; it plays the song when nothing is (AV8: a layer could not be
+       switched without a mouse). a button that was only clicked does not count as "on". */
+    if (e.key === ' ') {
+      const on = document.activeElement;
+      if (byKeys && on && on !== document.body && on.closest('button, input, label, [role="button"], [role="slider"]')) return;
+      if (on && on.blur) on.blur();
+    }
     if (e.key === 'f' || e.key === 'F') {
       focus(false);
     }
@@ -8074,7 +8356,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if (e.key === 'd' || e.key === 'D') {
       openSheet('layersPanel');
     }
-    if (e.key === 'h' || e.key === 'H') hud(document.body.classList.contains('hud-off'));
+    if (e.key === 'h' || e.key === 'H') {
+      if (document.body.classList.contains('hud-off')) hudBack();
+      else hud(false);
+    }
     if (e.key === 'r' || e.key === 'R') {
       rec ? recStop() : recStart();
     }
@@ -8086,6 +8371,29 @@ If you want to offset all timestamps of a track such that the first one is zero,
       playBtn.click();
     }
   });
+  /* α1.5.2: volume, sensitivity and Calm are remembered in this browser (they were forgotten at every reload).
+     Calm is on by itself where the system asks for less motion, until he sets it himself. */
+  const setup = kept('ayvee.set', {});
+  function keepSet() {
+    setup.vol = +volEl.value;
+    setup.sens = sens;
+    try {
+      localStorage.setItem('ayvee.set', JSON.stringify(setup));
+    } catch (e) {}
+  }
+  const calmBox = document.getElementById('calmBox');
+  calmBox.checked = calm = typeof setup.calm === 'boolean' ? setup.calm : lessMotionStage();
+  const calmShow = () => {
+    calmBox.parentNode.classList.toggle('off', !calm);
+    document.body.classList.toggle('calm', calm);
+  };
+  calmShow();
+  calmBox.addEventListener('change', () => {
+    calm = setup.calm = calmBox.checked;
+    calmShow();
+    keepSet();
+    say(calm ? 'Calm: softer hits, slower light.' : 'Calm is off: everything she has.', 2200);
+  });
   const repeatBtn = document.getElementById('repeatBtn');
   repeatBtn.addEventListener('click', () => {
     repeat = (repeat + 1) % 3;
@@ -8093,9 +8401,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
     repeatBtn.classList.toggle('on', repeat > 0);
   });
   playBtn.addEventListener('click', async () => {
-    if (!audio.src) {
+    if (!audio.getAttribute('src')) {
       if (queue.length) {
-        playIndex(0);
+        // where it stood; if that one could not be played, the next that can; if none can, the first is tried again
+        const n = queue[qi] && !queue[qi].bad ? qi : nextGood(1, true);
+        playIndex(n >= 0 ? n : 0);
         return;
       }
       openSheet('track', true);
@@ -8104,7 +8414,18 @@ If you want to offset all timestamps of a track such that the first one is zero,
     }
     await ensureAudio();
     if (audio.paused) {
-      await audio.play();
+      // α1.5.2: the queue that waited while the mic or a tab was on is picked up again
+      if (mic) micOff();
+      if (tabbing) tabOff();
+      if (!track) arcReset(true);
+      track = true;
+      if (audio.error) return void playIndex(qi); // it could not be opened while it waited: said now, and on to the next
+      try {
+        await audio.play();
+      } catch (e) {
+        if (e.name !== 'AbortError' && !audio.error) say('The browser would not play it: ' + e.name + '. Press Play again.', 4000);
+        return;
+      }
       playBtn.innerHTML = icon('pause') + ' Pause';
       showMeter(true);
     } else {
@@ -8121,6 +8442,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
     n.classList.toggle('show', on);
     if (on) wipTimer = setTimeout(() => n.classList.remove('show'), 5000);
   }
+  // the picked one, lit and named as picked
+  function shapeMark() {
+    document.querySelectorAll('#shapes button:not(.soon)').forEach((o) => {
+      o.classList.toggle('on', o.dataset.shape === shape);
+      o.setAttribute('aria-pressed', o.dataset.shape === shape);
+    });
+  }
+  shapeMark();
   document.querySelectorAll('#shapes button').forEach((b) =>
     b.addEventListener('click', () => {
       if (b.classList.contains('soon')) {
@@ -8132,7 +8461,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
         return;
       }
       shape = b.dataset.shape;
-      document.querySelectorAll('#shapes button').forEach((o) => o.classList.toggle('on', o === b));
+      shapeMark();
       trickleEarn(1);
       x.fillStyle = '#000';
       x.fillRect(0, 0, W, H);
@@ -8167,6 +8496,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   sensEl.addEventListener('input', () => {
     sens = parseFloat(sensEl.value);
     sensV.textContent = sens.toFixed(1);
+    keepSet();
   });
 
   micBtn.addEventListener('click', () => {
@@ -8189,6 +8519,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   const tut = document.getElementById('tut'),
     legend = document.getElementById('legend');
   const startNow = () => {
+    ensureAudio().catch(() => {}); // α1.5.2: start really wakes the sound now, on the tap itself (his ruling of 7 Dec)
     tut.classList.add('hide');
     paused = false;
     last = performance.now();
@@ -8207,9 +8538,42 @@ If you want to offset all timestamps of a track such that the first one is zero,
       paused = false;
     }
   } catch (e) {}
+  /* α1.5.2 · the cards (the guide, Tell Nate, the ? card, what's new). one open at a time; while one is, nothing behind
+     it can be reached, the keyboard starts inside it, and closing gives the keyboard back to where it was. */
+  const CARDS = ['legend', 'tell', 'helpCard', 'patches'];
+  const cardUp = () => CARDS.find((id) => !document.getElementById(id).classList.contains('hide')) || '';
+  let cardFrom = null;
+  function cardOpen(id, first) {
+    if (!cardUp()) cardFrom = document.activeElement;
+    msg.style.display = 'none'; // an older message doesn't stand over the card
+    for (const o of CARDS) document.getElementById(o).classList.toggle('hide', o !== id);
+    for (const o of ['hud', 'hudTab', 'avHome']) document.getElementById(o).inert = true;
+    const card = document.getElementById(id).querySelector('.card');
+    card.scrollTop = 0;
+    (first || card).focus({ preventScroll: true });
+  }
+  function cardsClose() {
+    for (const o of CARDS) document.getElementById(o).classList.add('hide');
+    for (const o of ['hud', 'hudTab', 'avHome']) document.getElementById(o).inert = false;
+    if (cardFrom && cardFrom.focus && cardFrom !== document.body) cardFrom.focus({ preventScroll: true });
+    cardFrom = null;
+    last = performance.now();
+  }
+  window.AVCards = { up: cardUp, patches: () => cardOpen('patches') }; // for the home, which lives in its own script
+  // what's new: this version and the ones before it
+  function patchesFill() {
+    document.getElementById('patchList').innerHTML = AV.PATCHES.map(
+      (q, i) =>
+        '<details' + (i ? '' : ' open') + '><summary><b>' + q.v + '</b> ' + q.name + '<small>' + q.day + '</small></summary><ul>' + q.what.map((w) => '<li>' + asText(w) + '</li>').join('') + '</ul></details>',
+    ).join('');
+    document.getElementById('patchBtn').textContent = 'What\u2019s new in ' + AV.version;
+  }
+  patchesFill();
+  document.getElementById('patchBtn').addEventListener('click', () => cardOpen('patches'));
+  document.getElementById('closePatches').addEventListener('click', cardsClose);
   function openGuide() {
     closeSheets();
-    legend.classList.remove('hide');
+    cardOpen('legend');
     document.getElementById('youLine').textContent =
       'Level ' +
       you.level +
@@ -8229,10 +8593,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       .join('');
   }
   document.getElementById('legendBtn').addEventListener('click', openGuide);
-  document.getElementById('closeLegend').addEventListener('click', () => {
-    legend.classList.add('hide');
-    last = performance.now();
-  });
+  document.getElementById('closeLegend').addEventListener('click', cardsClose);
   legend.addEventListener('click', (e) => {
     const b = e.target.closest('[data-tstep]');
     if (b) {
@@ -8240,7 +8601,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       return;
     }
     if (e.target.closest('[data-tourgo]')) {
-      legend.classList.add('hide');
+      cardsClose();
       startTour(0);
     }
   });
@@ -8506,6 +8867,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
     const want = ff.on ? 1 : 0;
     HUDV.acute += (want - HUDV.acute) * Math.min(1, dt * (want ? 5 : 1.2));
     document.body.classList.toggle('release', !!ff.on);
+    // α1.5.2: a hidden HUD is not drawn (the disc at no size wrote an error for every frame, AV26)
+    if (document.body.classList.contains('hud-off')) return;
     if (!force && (HUDV.tick = (HUDV.tick + 1) % 2)) return;
     HUDV.dash -= dt * 2 * (60 + HUDV.vox * 260);
     const now = performance.now() / 1000;
@@ -8585,7 +8948,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function discDraw() {
     const G = discGeom();
     const sv = G.el.querySelector('.discsvg');
-    if (!sv) return;
+    if (!sv || G.R <= 10) return;
     const R = G.R * (1 + HUDV.bass * 0.012);
     const f = audio.duration ? clamp(audio.currentTime / audio.duration, 0, 1) : 0;
     const ang = Math.PI * (1 - f);
@@ -8634,8 +8997,32 @@ If you want to offset all timestamps of a track such that the first one is zero,
       return;
     }
     if (e.target.closest('.qg')) return;
-    if (i === qi && audio.src) playBtn.click();
+    if (i === qi && audio.getAttribute('src')) playBtn.click();
     else playIndex(i);
+  });
+  /* α1.5.2: the queue by keyboard: Enter or Space on a song plays it, on its x drops it; the arrows walk the songs,
+     and on a grip they carry the song along */
+  qEl.addEventListener('keydown', (e) => {
+    const row = e.target.closest('.qrow');
+    if (!row) return;
+    const i = +row.dataset.qi,
+      part = e.target.classList[0],
+      step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+    if (step) {
+      e.preventDefault();
+      const to = i + step;
+      if (to < 0 || to >= queue.length) return;
+      if (part === 'qg') {
+        const nm = cleanName(queue[i].name).t;
+        queueMove(i, to);
+        say(nm + ' is number ' + (to + 1) + ' now.', 1400);
+      }
+      queueFocus(to, part);
+    } else if ((e.key === 'Enter' || e.key === ' ') && part !== 'qg') {
+      e.preventDefault();
+      e.stopPropagation();
+      e.target.click();
+    }
   });
   qEl.addEventListener('pointerdown', (e) => {
     const g = e.target.closest('.qg');
@@ -8695,6 +9082,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
   clipLenShow();
   window.addEventListener('resize', hudFit);
   hudFit();
+  // what was remembered goes back onto the sliders, through the sliders themselves
+  for (const [id, v] of [['vol', setup.vol], ['sens', setup.sens]]) {
+    const el = document.getElementById(id);
+    if (!Number.isFinite(v) || v < +el.min || v > +el.max || v === +el.value) continue;
+    el.value = v;
+    el.dispatchEvent(new Event('input'));
+  }
   /* for the function check only: a read-only look at what the check cannot see from outside (Pelvy's catches,
      where on the disc a part of the song is). nothing here changes anything. */
   window.AVpeek = {
@@ -8801,6 +9195,22 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if (!audio.duration) return;
     audio.currentTime = discFraction(e.clientX, e.clientY) * audio.duration;
   });
+  // α1.5.2: the crescent is a slider for the keyboard and a screen reader too: arrows five seconds, Home and End the ends
+  const seekEl = document.getElementById('miniSeek');
+  seekEl.addEventListener('keydown', (e) => {
+    const by = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 30, PageDown: -30 }[e.key];
+    if (!audio.duration || (!by && e.key !== 'Home' && e.key !== 'End')) return;
+    e.preventDefault();
+    audio.currentTime = e.key === 'Home' ? 0 : e.key === 'End' ? Math.max(0, audio.duration - 1) : clamp(audio.currentTime + by, 0, audio.duration - 0.2);
+    seekSays();
+  });
+  function seekSays() {
+    const d = isFinite(audio.duration) ? audio.duration : 0;
+    seekEl.setAttribute('aria-valuemax', Math.round(d));
+    seekEl.setAttribute('aria-valuenow', Math.round(audio.currentTime || 0));
+    seekEl.setAttribute('aria-valuetext', fmtClock(audio.currentTime || 0) + ' of ' + fmtClock(d));
+  }
+  for (const ev of ['timeupdate', 'durationchange', 'emptied']) audio.addEventListener(ev, seekSays);
   // drop songs anywhere on a computer
   document.addEventListener('dragover', (e) => {
     if (e.dataTransfer && [...(e.dataTransfer.items || [])].some((q) => q.kind === 'file')) {
@@ -8813,16 +9223,25 @@ If you want to offset all timestamps of a track such that the first one is zero,
   });
   document.addEventListener('drop', (e) => {
     document.body.classList.remove('drop');
-    const fs = [...((e.dataTransfer && e.dataTransfer.files) || [])].filter(
+    const all = (e.dataTransfer && e.dataTransfer.files) || [];
+    /* α1.5.2: a dropped file always stays here. a picture used to be opened by the browser, in a new tab, and Ay-Vee
+       said nothing (AV16) */
+    if (all.length) e.preventDefault();
+    const fs = [...all].filter(
       (f) => /^audio\//.test(f.type) || /\.(mp3|m4a|wav|flac|ogg|aac)$/i.test(f.name),
     );
-    if (!fs.length) return;
-    e.preventDefault();
-    const wasEmpty = !queue.length;
-    for (const f of fs) queue.push(f);
+    if (!fs.length) {
+      if (all.length) say('That is not a song. Ay-Vee takes audio files: mp3, m4a, wav, flac, ogg.', 3600);
+      return;
+    }
+    // α1.5.2: songs dropped on the home are a start (AV21: they used to play behind it)
+    if (window.AVHome && window.AVHome.isOpen()) window.AVHome.start();
+    const wasEmpty = !queue.length,
+      left = all.length - fs.length;
+    for (const f of fs) queue.push(songRow(f));
     renderQueue();
     if (wasEmpty) playIndex(0);
-    else say(fs.length + ' added to the queue.', 1800);
+    if (!wasEmpty || left) say((wasEmpty ? '' : fs.length + ' added to the queue.') + (left ? ' ' + left + (left === 1 ? ' was' : ' were') + ' not a song.' : ''), left ? 3200 : 1800);
   });
 
   /* ======================================================================
@@ -8832,17 +9251,15 @@ If you want to offset all timestamps of a track such that the first one is zero,
   /* ---- ? next to a control ---- */
   const HELP = {
     sens: 'Every layer (bass, synths, voice, highs) is read against its own quiet floor, so a soft verse still moves things. Sensitivity is how far above that floor a layer has to rise to count. Low: only the loud parts. High: even a whisper under the chorus registers.',
-    lab: 'The Lab is for measuring, not for watching. Record writes the four layers ten times a second, every bass hit and your marks (M) to a small file, no audio in it. "numbers" shows what it hears as numbers under the meter.',
+    lab: 'The Lab is for measuring, not for watching. Record writes the four layers ten times a second, every bass hit and your marks (M) to a small file, no audio in it. "numbers" shows what it hears as numbers.',
   };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-help]');
     if (!b) return;
     document.getElementById('helpText').textContent = HELP[b.dataset.help] || '';
-    document.getElementById('helpCard').classList.remove('hide');
+    cardOpen('helpCard');
   });
-  document
-    .getElementById('helpClose')
-    .addEventListener('click', () => document.getElementById('helpCard').classList.add('hide'));
+  document.getElementById('helpClose').addEventListener('click', cardsClose);
 
   /* ======================================================================
      16 · CLIP
@@ -8861,6 +9278,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
      The bubble says what was made. The sound rule is the same: a Tab clip carries the tab's sound, a song
      clip the song, a Mic clip stays silent. */
   const CLIP = { w: 1920, h: 1080, fps: 60, bits: 30e6, max: 60000 };
+  let clipCopy = null; // the clip's own copy of a shared tab's sound: let go when the clip ends (AV7: it kept the tab shared)
   let clipRec = null, // the old recorder, when it is the one recording
     clipEnc = null, // the encoder session, when the graphics card is recording
     clipStarting = false,
@@ -8882,11 +9300,16 @@ If you want to offset all timestamps of a track such that the first one is zero,
     clipCx.globalCompositeOperation = 'lighter';
     clipCx.drawImage(ec, dx, dy, dw, dh);
     clipCx.globalCompositeOperation = 'source-over';
+    if (calm) {
+      // the page turns Calm's light down over the canvas (body.calm in the styles); the clip gets the same
+      clipCx.fillStyle = 'rgba(0,0,0,0.4)';
+      clipCx.fillRect(0, 0, CLIP.w, CLIP.h);
+    }
     if (clipEnc) clipEnc.frame();
   }
   // the sound for a clip: the tab's, or the song's; none for the microphone
   function clipAudioTrack() {
-    if (tabbing && tabStream && tabStream.getAudioTracks().length) return tabStream.getAudioTracks()[0].clone();
+    if (tabbing && tabStream && tabStream.getAudioTracks().length) return (clipCopy = tabStream.getAudioTracks()[0].clone());
     if (actx && gain && !mic) {
       try {
         if (!clipDest) {
@@ -9022,7 +9445,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
      the sound 4.6 s long against 9.9 s of picture). The sound is now read on the audio thread (an AudioWorklet), which
      drops nothing, and every piece is stamped by its own sample count, so the sound is always as long as the song. */
   const CLIP_TAP = "registerProcessor('clip-tap', class extends AudioWorkletProcessor {" +
-    'process(ins) { const i = ins[0]; if (i && i.length) this.port.postMessage([i[0].slice(0), (i[1] || i[0]).slice(0)]); return true; } });';
+    'process(ins) { const i = ins[0], l = i && i.length ? i[0].slice(0) : new Float32Array(128);' + // nothing playing is silence, and silence takes time
+    'this.port.postMessage([l, i && i[1] ? i[1].slice(0) : l.slice(0)]); return true; } });';
   const CLIP_PIECE = 1024; // frames per piece handed to the encoder
   let clipTapModule = null;
   // the clip's sound, read where it is made: the tab's, or the song's (null for the mic, or where the browser can't)
@@ -9174,6 +9598,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
     else if (acfg) clipSound(S, acfg, reader, first, muxer);
     // stops, empties both encoders and gives the finished MP4
     S.finish = async () => {
+      /* α1.5.2: the last picture is laid in once more where the clip stops, so a clip stopped while frozen holds it to
+         the end (AV23: 2.8 s of picture under 5.8 s of sound) */
+      const end = Math.round(((performance.now() - S.t0) * CLIP.fps) / 1000);
+      if (S.n && end > S.slot && S.venc.state === 'configured') {
+        const f = new VideoFrame(clipCv, { timestamp: Math.round((end * 1e6) / CLIP.fps), duration: Math.round(1e6 / CLIP.fps) });
+        S.venc.encode(f, { keyFrame: false });
+        f.close();
+      }
       if (S.untap) S.untap();
       S.stopping = true;
       try {
@@ -9212,6 +9644,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
       say('This browser cannot record the stage.', 2600);
       return;
     }
+    /* α1.5.2: the sound engine is woken for every clip but the mic's, so a song that is put on halfway is in the clip too
+       (a clip started before any song came out silent, and said so only when it was saved) */
+    if (!mic) ensureAudio().catch(() => {});
     clipCv = document.createElement('canvas');
     clipCv.width = CLIP.w;
     clipCv.height = CLIP.h;
@@ -9219,7 +9654,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     clipFrame();
     // the plate and the button answer at once; the encoder is set up behind them (it can take a moment)
     clipLive(true);
-    say('Recording the stage (up to ' + (clipLen === 1 ? 'a minute' : clipLen + ' minutes') + '). C or Stop clip to finish.', 2600);
+    say('Recording the stage (up to ' + (clipLen === 1 ? 'a minute' : clipLen + ' minutes') + '). C or Stop clip to finish.' + (mic ? ' The mic is not in it: this one is silent.' : ''), mic ? 4200 : 2600);
     closeSheets();
     const track = clipAudioTrack();
     clipStarting = true;
@@ -9303,7 +9738,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   }
   // the clip has stopped: saves the video file and puts the button back
   function clipSaved(blob, ext, what) {
-    const nm = (queue[qi] ? queue[qi].name.replace(/\.[^.]+$/, '') : 'ayvee')
+    const nm = (songOn() ? songOn().name.replace(/\.[^.]+$/, '') : 'ayvee')
       .replace(/[^\w.-]+/g, '_')
       .slice(0, 40);
     const u = URL.createObjectURL(blob),
@@ -9319,6 +9754,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
   }
   // the button and the plate back to resting
   function clipReset() {
+    if (clipCopy) clipCopy.stop();
+    clipCopy = null;
     clipRec = null;
     clipCv = null;
     clipCx = null;
@@ -9352,7 +9789,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       shape +
       ' · source ' +
       (mic ? 'mic' : tabbing ? 'tab' : track ? 'song' : 'none') +
-      (queue[qi] ? ' (' + queue[qi].name + ')' : '') +
+      (songOn() ? ' (' + songOn().name + ')' : '') +
       ' · frame ' +
       Math.round(fps) +
       ' fps · sensitivity ' +
@@ -9368,22 +9805,33 @@ If you want to offset all timestamps of a track such that the first one is zero,
   }
   document.getElementById('tellBtn').addEventListener('click', () => {
     closeSheets();
-    document.getElementById('tell').classList.remove('hide');
+    cardOpen('tell', isDesk() ? document.getElementById('tellWhat') : null); // on a phone the keyboard waits to be asked
   });
   document.getElementById('tell').addEventListener('click', (e) => {
     const b = e.target.closest('[data-tell]');
     if (!b) return;
     const txt = report(document.getElementById('tellWhat').value);
-    if (b.dataset.tell === 'copy') {
+    if (b.dataset.tell === 'send') {
+      // a mail link carries about two thousand characters safely, so a very long note is cut there, and says so
+      const body = txt.length > 1800 ? txt.slice(0, 1800) + '\n(cut here: the rest did not fit in the mail)' : txt;
+      location.href = 'mailto:' + AV.TELL + '?subject=' + encodeURIComponent('Ay-Vee ' + AV.version + ': report') + '&body=' + encodeURIComponent(body);
+    } else if (b.dataset.tell === 'copy') {
       (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
-        .then(() => say('Report copied. Paste it to Nate.', 2200))
+        .then(() => say(AV.TELL ? 'Report copied. Paste it in a mail to ' + AV.TELL + '.' : 'Report copied. Paste it to Nate.', AV.TELL ? 4500 : 2200))
         .catch(() => saveTxt(txt));
     } else if (b.dataset.tell === 'share') {
       if (navigator.share) navigator.share({ title: 'Ay-Vee report', text: txt }).catch(() => {});
       else saveTxt(txt);
     } else if (b.dataset.tell === 'save') saveTxt(txt);
-    else document.getElementById('tell').classList.add('hide');
+    else cardsClose();
   });
+  if (AV.TELL) {
+    document.getElementById('tellSend').classList.remove('hide');
+    document.querySelector('[data-tell="copy"]').classList.remove('on');
+    const to = document.getElementById('tellTo');
+    to.classList.remove('hide');
+    to.textContent = 'It goes to ' + AV.TELL + '.';
+  }
   function saveTxt(txt) {
     const u = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })),
       a = document.createElement('a');
@@ -9586,10 +10034,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function tourPoint(i) {
     const st = tourSteps()[i];
     if (!st) return;
-    legend.classList.add('hide');
+    cardsClose();
     const el = tourEl(st);
     if (!el) {
-      say('That one lives in More on this screen.', 2000);
+      say('That one is on the computer.', 2000);
       return;
     }
     el.classList.remove('pulse');
@@ -9647,7 +10095,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   text-shadow: 0 0 12px rgba(182, 255, 60, 0.55); background: none; border: 0; padding: 10px 26px; cursor: pointer;
 }
 #avHome .av-go:hover, #avHome .av-go:focus-visible { outline: none; text-shadow: 0 0 16px rgba(182, 255, 60, 0.85); transform: translateX(-50%) scale(1.08); }
-#avHome .av-first { top: var(--first-y); width: min(560px, 88vw); font-size: 14px; line-height: 1.55; color: #7f9db3; }
+#avHome .av-first { top: var(--first-y); width: min(560px, 88vw); font-size: var(--first-size, 14px); line-height: 1.55; color: #7f9db3; }
 #avHome .av-first p { margin: 0 0 8px; }
 #avHome .av-first b { color: #a9cde3; font-weight: 600; }
 #avHome .av-tour {
@@ -9655,6 +10103,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
   text-shadow: 0 0 10px rgba(255, 214, 74, 0.45); background: none; border: 0; padding: 8px 16px; cursor: pointer;
 }
 #avHome .av-tour:hover, #avHome .av-tour:focus-visible { outline: none; text-shadow: 0 0 14px rgba(255, 214, 74, 0.8); }
+/* α1.5.2: the version and what it brought, on every open; and a word for eyes that don't like flashes */
+#avHome .av-new {
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px)); font: 500 12.5px var(--sans, system-ui, sans-serif); letter-spacing: 0.04em; color: #6fa9cc;
+  padding: 6px 14px; cursor: pointer; white-space: nowrap;
+}
+#avHome .av-new:hover, #avHome .av-new:focus-visible { outline: none; color: #a9dcfa; text-shadow: 0 0 10px rgba(143, 214, 255, 0.6); }
+#avHome .av-first { max-height: var(--first-max, none); overflow-y: auto; scrollbar-width: none; }
+#avHome .av-first p.av-calm { font-size: 0.93em; color: #6d8ba1; }
 @media (prefers-reduced-motion: reduce) { #avHome { transition: none; } }
 </style>
 <div id="avHome" aria-label="Ay-Vee Utopia">
@@ -9664,6 +10120,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     <div class="av-first-text"></div>
     <button class="av-tour" id="avTour">take the tour</button>
   </div>
+  <button class="av-words av-new" id="avNew">what's new</button>
 </div>
 <script>
 /* α1.5.1 · the home. Contents:
@@ -9776,17 +10233,48 @@ window.AVHome = (function () {
   /* ---------- 3. the home ---------- */
   const H = { el: null, cv: null, raf: 0, t0: 0, L: null, still: false, open: false, back: null };
 
-  /* the vessels in a row on the PC, a 2 x 2 on the phone; the title above, start under them */
+  /* the vessels in a row on the PC, a 2 x 2 on the phone; the title above, start under them.
+     α1.5.2: laid out from the bottom up. the words of a first visit are measured, start sits over them, and the
+     vessels close up under the title by as much as is needed: on a small screen "take the tour" used to be below the
+     window (AV10). where even that is not enough, the words scroll. a screen with room looks as it did. */
   function layout() {
     const w = window.innerWidth, h = window.innerHeight, k = Math.min(window.devicePixelRatio || 1, 2), phone = w < h;
-    const s = phone ? Math.min(34, w * 0.08) : Math.min(46, h * 0.05);
-    const spots = phone
-      ? EMB.map((_, i) => [w / 2 + (i % 2 ? 1 : -1) * w * 0.2, h * (i < 2 ? 0.27 : 0.42)])
-      : EMB.map((_, i) => [w / 2 + (i - 1.5) * Math.min(w * 0.13, s * 5.6), h * 0.4]);
-    H.L = { w, h, k, phone, cx: w / 2, s, spots, titleSize: phone ? 30 : 40, titleY: h * (phone ? 0.15 : 0.22), pelvyY: h * (phone ? 0.345 : 0.29) };
+    const first = document.getElementById('avFirst'), news = document.getElementById('avNew'), GO = 47, AIR = 8;
+    const s0 = phone ? Math.min(34, w * 0.08) : Math.min(46, h * 0.05);
+    const floor = h - news.offsetHeight - 14; /* the words end over "what's new" */
+    let titleY = h * (phone ? 0.15 : 0.22), go = Math.round(h * (phone ? 0.53 : 0.6)), firstY = Math.round(h * (phone ? 0.61 : 0.7)), squeeze = 1, tight = false;
+    H.el.style.setProperty('--first-max', 'none');
+    H.el.style.setProperty('--first-size', '14px');
+    let need = first.hidden ? 0 : first.offsetHeight;
+    if (phone && need > floor - 200) { /* the smallest phones: the words a size smaller, so the tour is on the screen */
+      H.el.style.setProperty('--first-size', '12.5px');
+      need = first.offsetHeight;
+    }
+    if (firstY + need > floor) {
+      tight = phone && go - (floor - need - GO - AIR) > h * 0.08; /* a phone without the room: the four stand in one row, as on the PC */
+      const least = tight ? Math.max(40, h * 0.085) + 96 : titleY * 0.62 + s0 * 2.16 + 14; /* start never climbs higher than this */
+      firstY = Math.max(least + GO + AIR, floor - need);
+      const goWas = go, top = titleY;
+      go = Math.min(go, firstY - GO - AIR);
+      if (tight) titleY = Math.max(40, Math.min(titleY, h * 0.085 + (go - least) * 0.35));
+      else if (go < goWas) { titleY = Math.max(h * 0.09, titleY * (0.62 + 0.38 * clamp((go - least) / (goWas - least)))); squeeze = (go - titleY) / (goWas - top); }
+      H.el.style.setProperty('--first-max', Math.floor(floor - firstY) + 'px');
+    }
+    const s = tight ? Math.min(24, w * 0.06) : s0 * Math.min(1, Math.max(0.62, squeeze)), at0 = h * (phone ? 0.15 : 0.22);
+    const row = (y) => titleY + (y * h - at0) * squeeze; /* the same places as before, closed up toward the title */
+    const line = titleY + (go - titleY) * 0.5 - s * 0.1; /* the one row's height on a tight phone */
+    const spots = tight ? EMB.map((_, i) => [w / 2 + (i - 1.5) * w * 0.225, line]) : phone
+      ? EMB.map((_, i) => [w / 2 + (i % 2 ? 1 : -1) * w * 0.2, row(i < 2 ? 0.27 : 0.42)])
+      : EMB.map((_, i) => [w / 2 + (i - 1.5) * Math.min(w * 0.13, s0 * 5.6), row(0.4)]);
+    /* on the phone Pelvy roams the gap between the two rows, never over a name */
+    const gapTop = tight ? titleY + 6 : phone ? spots[0][1] + s * 1.75 + 5 : 0, gapEnd = tight ? line - s * 0.9 : phone ? spots[2][1] - s * 0.9 : 0;
+    H.L = {
+      w, h, k, phone, cx: w / 2, s, spots, titleSize: phone ? 30 : 40, titleY,
+      pelvyY: phone ? (gapTop + gapEnd) / 2 : row(0.29), pelvyUp: phone ? Math.max(1, (gapEnd - gapTop) / 2 - 7) : s * 0.45
+    };
     H.cv.width = Math.round(w * k); H.cv.height = Math.round(h * k);
-    H.el.style.setProperty('--go-y', Math.round(h * (phone ? 0.53 : 0.6)) + 'px');
-    H.el.style.setProperty('--first-y', Math.round(h * (phone ? 0.61 : 0.7)) + 'px');
+    H.el.style.setProperty('--go-y', Math.round(go) + 'px');
+    H.el.style.setProperty('--first-y', Math.round(firstY) + 'px');
     H.back = null;
   }
 
@@ -9794,7 +10282,7 @@ window.AVHome = (function () {
   function pelvy(g, L, s) {
     if (s.pelvy <= 0) return;
     const t = s.idle + 0.6, span = L.phone ? L.w * 0.26 : Math.min(L.w * 0.22, L.s * 8);
-    lamp(g, L.cx + Math.sin(t * 0.55) * span, L.pelvyY + Math.sin(t * 1.1) * L.s * 0.45, L.phone ? 3.5 : 4.5, LIME, s.pelvy);
+    lamp(g, L.cx + Math.sin(t * 0.55) * span, L.pelvyY + Math.sin(t * 1.1) * L.pelvyUp, L.phone ? 3.5 : 4.5, LIME, s.pelvy);
   }
 
   function vessels(g, L, s) {
@@ -9852,8 +10340,10 @@ window.AVHome = (function () {
     first.hidden = seen;
     if (!seen) { /* the card's own words, word for word */
       const ps = document.querySelectorAll('#tut .card > p');
-      first.querySelector('.av-first-text').innerHTML = Array.from(ps).map((p) => p.outerHTML).join('');
+      first.querySelector('.av-first-text').innerHTML = Array.from(ps).map((p) => p.outerHTML).join('') +
+        '<p class="av-calm">There is bright, fast light in here. If your eyes don\u2019t like that, Calm light is in Layers.</p>';
     }
+    document.getElementById('avNew').textContent = window.AV.version + ' \u00b7 what\u2019s new';
     H.el.hidden = false; H.el.classList.remove('gone'); H.open = true;
     layout(); stop(); H.t0 = performance.now();
     if (H.still) paint(at(0, true)); else H.raf = requestAnimationFrame(tick);
@@ -9876,18 +10366,24 @@ window.AVHome = (function () {
     H.still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     document.getElementById('avStart').addEventListener('click', () => leave('start'));
     document.getElementById('avTour').addEventListener('click', () => leave('tourGo'));
+    document.getElementById('avNew').addEventListener('click', () => window.AVCards.patches());
     /* while the home is up, nothing behind it hears a key; Enter or Space is start */
     window.addEventListener('keydown', (e) => {
-      if (!H.open) return;
+      if (!H.open || window.AVCards.up()) return; /* a card over the home has its own keys */
       const own = [...H.el.querySelectorAll('button')].filter((x) => x.offsetParent !== null);
       if (e.key === 'Enter' || e.key === ' ') { /* the focused word does its own thing; anywhere else it is start */
         e.preventDefault();
-        leave(document.activeElement && document.activeElement.id === 'avTour' ? 'tourGo' : 'start');
+        const on = document.activeElement && document.activeElement.id;
+        if (on === 'avNew') window.AVCards.patches();
+        else leave(on === 'avTour' ? 'tourGo' : 'start');
       } else if (e.key === 'Tab') { /* Tab moves between the home's own words only, never into the studio behind */
         e.preventDefault();
         const i = own.indexOf(document.activeElement);
         const n = own[(i + (e.shiftKey ? own.length - 1 : 1) + own.length) % own.length];
-        if (n) n.focus({ preventScroll: true });
+        if (n) {
+          n.focus({ preventScroll: true });
+          n.scrollIntoView({ block: 'nearest' }); /* a very small screen scrolls the words */
+        }
       }
       e.stopImmediatePropagation();
     }, true);
@@ -9916,7 +10412,7 @@ window.AVHome = (function () {
     return cv;
   }
 
-  return { init, show, hold, icon, timing: T, running: () => !!H.raf, isOpen: () => H.open };
+  return { init, show, hold, icon, start: () => leave('start'), timing: T, running: () => !!H.raf, isOpen: () => H.open };
 })();
 window.addEventListener('DOMContentLoaded', () => window.AVHome.init());
 </script>

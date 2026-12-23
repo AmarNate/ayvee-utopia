@@ -1,5 +1,5 @@
 // the colour probe: every visible piece of HUD ink and its colour; flags ink that is near-neutral (plain white or grey)
-import { startBrowser, startServer, open, song } from '/home/claude/w/base/tools/lib.mjs';
+import { startBrowser, startServer, open, song } from '../lib.mjs';
 import path from 'node:path';
 const [build, W = 1904, H = 901] = process.argv.slice(2);
 const browser = await startBrowser(); const server = await startServer(path.resolve(build));

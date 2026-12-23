@@ -1,8 +1,8 @@
 // the α1.5a picture sheets: round 4 against the build that ships, at his window, plus off/lit up close
-import { startBrowser, startServer, open, song } from '/home/claude/w/base/tools/lib.mjs';
+import { startBrowser, startServer, open, song, OUT } from '../lib.mjs';
 import path from 'node:path';
 const [before, after, W = 1904, H = 901] = process.argv.slice(2);
-const OUT = '/home/claude/w/sheets/';
+const SHEETS = OUT + '/sheets/';
 const browser = await startBrowser();
 const states = {
   default: async () => {},
@@ -17,7 +17,7 @@ async function shoot(build, tag, w, h, st, go, after) {
   await (await page.$('#track input[type=file]')).setInputFiles(['test one.wav', 'test two.wav', 'test three.wav', 'short a.wav', 'short b.wav'].map(song));
   await page.waitForTimeout(1500); await page.mouse.move(2, 450); await go(page); await page.waitForTimeout(1300);
   if (after) await after(page);
-  await page.screenshot({ path: `${OUT}${tag}_${st}_${w}.png` });
+  await page.screenshot({ path: `${SHEETS}${tag}_${st}_${w}.png` });
   await page.context().close(); server.close();
 }
 for (const [st, go] of Object.entries(states)) {

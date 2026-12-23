@@ -19,9 +19,14 @@ movement does not mean someone is away: they may be on another screen.
 - **One touch wakes it** (any click or key) straight back into the studio: no start, no re-entering the app.
 - Remembered per browser.
 
-## Also for the next chat
-- Rebuild `lib.mjs` (the helper the function check `functions.mjs` imports; it lived in an old session's folder and
-  never reached the repo), so the full function check runs again.
+## From the health check
+- **The split:** index.html into files that make sense, as its own pass under the identity proof. On the way out: leftovers
+  nothing uses (the glass and bend styles, eight unused names the linter lists).
+- **The address for reports:** put it in `AV.TELL`; Send it appears by itself in Tell Nate.
+- **Opening with no network:** a small helper file (a service worker). It changes how a new version reaches the phone, so it
+  is its own pass.
+- **Calm:** Gali's Focus is still the busiest (41 % of the screen on the loudest song).
+- **Gali's back light** can flare over a readout: look at it in the redesign.
 
 ## Ideas to simmer (his)
 - Room effects inside her existing room (a club, "feels like home"), toggled on there: a spotlight from above, blackout before a slam, a rare strobe, beams through haze, the floor catching the light; e.g. a drop-in disco-ball-like fixture that is Focused Light™. No new room (2 Dec).
@@ -31,5 +36,7 @@ movement does not mean someone is away: they may be on another screen.
 - A separate video-creation tool (sound isolation and clip editing moved out of Ay-Vee and the Scribe), with a niche, not "sloppy": cinematic shorts of one luminous being centred in a dark void, mirrored symmetry, chromatic split on hits, tunnel-dive camera, colour shifting by section, his handle as signature — after Ay-Vee and the Scribe.
 
 ## Open for his hands
-- His clip test of α1.5d (60 fps grid).
+- His clip test of α1.5d (60 fps grid), and a clip of a real shared tab.
+- Mic and Tab on his own machine: the queue rests, Play takes it up again.
+- On the iPhone: does start wake the sound; Calm by eye.
 - Thread on 22hrs, a real drop, frames on Wren's 3-stack Focus, Lab Record step count.

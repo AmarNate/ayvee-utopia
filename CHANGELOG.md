@@ -1,5 +1,74 @@
 # Ay-Vee changelog
 
+## α1.5.2 · 23 Dec 2026 · the health check
+Base: α1.5.1. Asked: the 26 findings of the health check of 22 December, fixed before the redesign (α1.6). Rulings: reports
+go to a new email made just for the apps (the button is ready; it shows once the address is in `AV.TELL`); look, don't take
+(LICENSE); matched to what is seen at 120 frames a second.
+
+**Time, not frames**
+- **Pelvy's water** (the reflection a beat late) is kept by age, so it is there at 120 frames a second on slow songs: 100 %
+  of the time at 60 and at 120, where at 120 it used to go missing.
+- **Trails, wipes, sparks, bubbles, glints and ribbons** last the same time and give the same light at 30, 60, 120 and 144.
+  At 120 the picture is α1.5.1's: four moments of each embodiment, at most 0.002 of 255 apart.
+- **Below 40 frames a second** a frame makes no more sparks than at 40, so a slow frame never makes the next one slower.
+- **The guard's** first step (glass flat) changed nothing and is gone; each of the three left lightens the picture.
+
+**Mic and Tab**
+- Two quick presses open one microphone, not two; a press while the browser is asking says so. Tab off lets go of every copy
+  of the tab's sound, a running clip's too. A tab that stops sharing by itself says so.
+- The queue rests while Mic or Tab is on, and Play takes it up again. It used to be emptied without a word.
+
+**The queue**
+- A song that cannot be played is named, marked and skipped; the queue goes on, also when it was found out behind the mic. A
+  file and a link have their own words.
+- A link has its own row. While it loads, every row already does what it says.
+- Next pressed fast, or as the very first thing, plays the right song. Dropping a paused song's row does not start the next.
+- A file name can no longer run as page code. A picture or video dropped on the window no longer opens in place of Ay-Vee.
+- The list follows the song that is on, wherever you last clicked.
+
+**Keyboard and screen readers**
+- Rows (song, grip, x), the crescent and the HUD tab are reached with Tab and named. Arrow up and down on a grip moves the
+  row. Space on a switch flips the switch. Where the keyboard is shows as light.
+- Cards (guide, Tell Nate, ?, What's new) take the keyboard: nothing behind them answers, Esc closes them (from the text box
+  too), and the place is given back.
+
+**Kept**
+- Broken or blocked browser storage no longer stops the page; numbers that cannot be read start clean, and a Thread that
+  could not be stored says so. Volume, sensitivity and Calm are remembered.
+
+**Calm light**, new: a switch in Layers, on by itself when the system asks for less motion. Lower light, half the pace, softer
+hits, no blasts; Echoes and Focus keep real time and Pelvy still catches. Flashing area on the loudest song here: Bod-e 41 % to
+10 %, Gali 57 % to 6 %, Wren's and Hingez's Focus under 3 %, Gali's Focus 92 % to 41 %. A rough measure, not the official test:
+it makes no promise of safety. A clip made in Calm is as dark as the screen.
+
+**The home**
+- Fits every window tried (his two, laptops from 1280 x 593, phones from 360 x 640 and 375 x 553): the words sit from the bottom up, the
+  vessels take what is left. The calm line and "α1.5.2 · what's new" are on it. Songs dropped on the home start.
+- Start wakes the sound (it only said so before).
+
+**What's new**, a card with this version and the ones before it, from the guide and from the home.
+
+**Clip:** a clip started before any song has the song at its own time; stopped while frozen, picture and sound are the same
+length; the mic says a clip of it is silent; the bubble sits under the clip plate.
+**Lab Record:** keeps every step when the song is moved or the next one starts; each part carries the name of what was on.
+**Immerse** is left whole by Esc, H and the HUD tab, also before the browser has answered. **Thread** lets go when the window
+loses the keyboard, the song changes, the mic takes over or the queue is cleared. **The hidden HUD** is no longer drawn (it
+wrote an error a frame), and the studio is not drawn behind the home.
+
+**Words changed:** "past that he trembles" is out; the Ears are "four strings, top right"; the Lab sits under Ears; no more
+"in More", "use Track", "Pick an audio file"; new: "Could not play “…”. The file is damaged, or it is not a song.", "Resting:
+…", "That tab stopped sharing, so there is nothing to hear.", "The browser is still asking. Answer its question first.", "Your
+songs never leave this device. Echoes, threads and settings live in this browser only.", "Report copied. Paste it to Nate."
+
+**Checked:** the function check is back in the repo and runs from a fresh clone (`tools/lib.mjs` rebuilt; test songs are
+made by `tools/make_test_songs.py`). 172 lines, all pass but one: Wren's coals are too faint for the test to see, on α1.5.1
+too. A cold reviewer read every changed line: 13 findings and 6 small ones, fixed, with nine new checks that fail on the
+version before it (`tools/scripts/review_check.py`).
+**Not touched, named:** the old recorder (browsers without the video encoder) still ends the picture early when stopped while
+frozen. Pelvy keeps about 73 small pictures of himself at 120 frames a second, where it was 40.
+**Web guides checked:** dialog, drag and drop, accessibility, background processing. The cards are not the browser's own
+`<dialog>`: the message bubble has to stand over them.
+
 ## α1.5.1 · 7 Dec 2026 · the icon and the home
 Base: α1.5d. Asked: "a round of app icons ... can you just also include Av here too? It's the one that we can start
 pushing to people for testing", and an idle home that animates with a little button to start. Icon C, the release (his

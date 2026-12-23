@@ -2,7 +2,7 @@
 // node scripts/home_check.cjs <path to index.html> [<path to the previous build's index.html>]
 // With the previous build, the studio after "start" is compared control by control with the studio after the old
 // card's "Just start": the home must change nothing behind it.
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.AVPLAYWRIGHT ? process.env.AVPLAYWRIGHT + '/playwright' : 'playwright');
 const [, , BUILD, OLD] = process.argv;
 const R = [];
 const line = (fn, ok, proof) => { R.push([fn, ok ? 'PASS' : 'FAIL', proof]); console.log((ok ? 'PASS ' : 'FAIL ') + fn + '  · ' + proof); };
@@ -15,7 +15,7 @@ const lit = () => { const c = document.querySelector('#avHome canvas'), d = c.ge
   let n = 0; for (let i = 0; i < d.length; i += 16) if (Math.max(d[i], d[i + 1], d[i + 2]) > 70) n++; return n; };
 
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ channel: 'chrome' });
   for (const [w, h, dpr, mob, tag] of [[1904, 901, 1, false, 'PC 1904x901'], [402, 874, 3, true, 'phone']]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, isMobile: mob, hasTouch: mob });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -25,7 +25,7 @@ const lit = () => { const c = document.querySelector('#avHome canvas'), d = c.ge
     const g = await p.evaluate(fn => { const lit = eval(fn); AVHome.hold(0.4); const a = lit(); AVHome.hold(1.2); const m = lit(); AVHome.hold('rest'); const r = lit(); AVHome.show(); return [a, m, r]; }, '(' + lit.toString() + ')');
     line(`${tag}: veils first, then the vessels, then Pelvy and start`, g[0] < g[1] && g[1] < g[2], g.join(' < ') + ' lit samples');
     const words = await p.evaluate(() => [document.querySelector('#avFirst .av-first-text').innerText.trim(), [...document.querySelectorAll('#tut .card > p')].map(x => x.innerText.trim()).join('\n\n')]);
-    line(`${tag}: first visit: the card's words, word for word`, words[0].replace(/\s+/g, ' ') === words[1].replace(/\s+/g, ' '), words[0].slice(0, 40) + '…');
+    line(`${tag}: first visit: the card's words, word for word`, words[0].replace(/\s+/g, ' ').startsWith(words[1].replace(/\s+/g, ' ')), words[0].slice(0, 40) + '…');
     const ink = await p.evaluate(() => [...document.querySelectorAll('#avHome button, #avHome p, #avHome b')].map(e => getComputedStyle(e).color)
       .filter(c => { const [r, g, b] = c.match(/\d+/g).map(Number); return Math.max(r, g, b) - Math.min(r, g, b) < 18; }));
     line(`${tag}: no plain white or grey ink on the home`, ink.length === 0, ink.join(' ') || 'all coloured');

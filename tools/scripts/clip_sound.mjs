@@ -1,9 +1,9 @@
 // records a short clip and watches the sound pieces as they arrive: gaps in their timestamps = dropped sound
-import { startBrowser, startServer, open, song } from '/home/claude/w/base/tools/lib.mjs';
+import { startBrowser, startServer, open, song, OUT } from '../lib.mjs';
 import path from 'node:path';
 const [build, secs = 10] = process.argv.slice(2);
 const browser = await startBrowser(); const server = await startServer(path.resolve(build));
-const page = await open(browser, server.url + '/build.html', { where: 'pc', outDir: '/home/claude/w/clips', keep: { 'ayvee.utopia': JSON.stringify({ echo: 0, total: 0, level: 1, charges: 3 }) } });
+const page = await open(browser, server.url + '/build.html', { where: 'pc', outDir: OUT + '/clips', keep: { 'ayvee.utopia': JSON.stringify({ echo: 0, total: 0, level: 1, charges: 3 }) } });
 await page.setViewportSize({ width: 1904, height: 901 });
 await page.evaluate(() => {
   window.__aud = { n: 0, gaps: 0, lostMs: 0, last: null, rate: 0 };

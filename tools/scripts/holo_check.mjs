@@ -2,7 +2,7 @@
    Layers, the Lab and the Hingez note are born out of what called them and, on close, pulled back into it.
    proves: opening sets the birth point at the source's centre; closing shuts the panel at once (no .open),
    the after-image (.holo-out) shows for 0.4 s with nothing to press on it, then is gone; no veil is drawn for them */
-import { startBrowser, startServer, open, song } from '/home/claude/w/base/tools/lib.mjs';
+import { startBrowser, startServer, open, song } from '../lib.mjs';
 import path from 'node:path';
 const [build] = process.argv.slice(2);
 const browser = await startBrowser(); const server = await startServer(path.resolve(build));

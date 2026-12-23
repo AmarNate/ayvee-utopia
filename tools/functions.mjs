@@ -137,6 +137,7 @@ const focusRun = (T, shape, stacks, how) =>
     const pic = await picture(page);
     // her clock is counted in frames here (a sixtieth of a second each), and the stepped clock draws a frame
     // every 16 thousandths: so how long it lasted is the frames drawn, over sixty
+    await page.evaluate(() => (window.__blind = true)); // health check: from here only the clock is read, so nothing needs painting
     let ms = 3000;
     while (ms < 45000 && !/and back/.test(await bubble(page))) {
       await pass(page, 240);
@@ -202,16 +203,17 @@ line({
   run: async (T, where) => {
     const c = checks();
     const page = await T.open({ where, firstVisit: true });
-    c.is('the card shows', await shown(page, '#tut'));
+    c.is('the card shows', await shown(page, '#avFirst'));
     await page.keyboard.press('c');
     await page.waitForTimeout(200);
     c.is('C does nothing behind the card', !(await has(page, 'body', 'clipping')));
-    await page.click('#start');
-    c.is('Just start puts it away', !(await shown(page, '#tut')));
+    await page.click('#avStart');
+    await page.waitForTimeout(600);
+    c.is('Just start puts it away', !(await shown(page, '#tut')) && !(await shown(page, '#avHome')));
     c.is('the browser remembers', (await stored(page, 'ayvee.seen')) === '1');
     await page.reload();
     await page.waitForFunction(() => window.AV, null, { polling: 50 });
-    c.is('it stays away after a reload', !(await shown(page, '#tut')));
+    c.is('it stays away after a reload', !(await shown(page, '#tut')) && !(await shown(page, '#avFirst')));
     return c.done();
   },
 });
@@ -226,7 +228,7 @@ line({
   run: async (T, where) => {
     const c = checks();
     const page = await T.open({ where, firstVisit: true });
-    await page.click('#tourGo');
+    await page.click('#avTour');
     await page.waitForTimeout(500);
     c.is('the card is gone', !(await shown(page, '#tut')));
     c.is('the tour is on its first step', /^1 of \d+/.test(await txt(page, '.tour-card .ts').catch(() => '')), await txt(page, '.tour-card').catch(() => 'no tour card'));
@@ -1133,8 +1135,8 @@ line({
   group: 'Mic, tab, the mood, freeze',
   where: ['pc', 'phone'],
   press: '**Mic**',
-  should: 'It listens to the room: the button lights, the meter reads MIC, a playing song is put away. Pressed again it stops.',
-  proof: "with the test browser's made-up microphone: the button reads Mic on, the meter reads MIC, the song is unloaded; pressed again it reads Mic off and the meter goes back to IDLE",
+  should: 'It listens to the room: the button lights, the meter reads MIC, a playing song rests and the queue stays. Pressed again it stops, and Play picks the queue up where it stood.',
+  proof: "with the test browser's made-up microphone: the button reads Mic on, the meter reads MIC, the song is paused and its row still there; pressed again it reads Mic off and the meter goes back; Play plays that song on from where it was; two quick presses never leave a microphone open",
   covers: ['#mic@click'],
   hands: 'a real microphone, the browser asking him for it, and what the room does to the picture',
   run: async (T, where) => {
@@ -1145,10 +1147,17 @@ line({
     await page.waitForFunction(() => document.getElementById('meterState').textContent === 'MIC', null, { polling: 100, timeout: 6000 }).catch(() => {});
     c.is('the button lights', (await txt(page, '#mic')) === 'Mic on' && (await has(page, '#mic', 'live')), await txt(page, '#mic'));
     c.is('the meter reads MIC', (await txt(page, '#meterState')) === 'MIC', await txt(page, '#meterState'));
-    c.is('the song is put away', (await txt(page, '#now')) === 'Nothing loaded' && (await player(page)).paused);
+    const rest = await player(page);
+    c.is('the song rests, the queue stays', rest.paused && (await qtxt(page)) === '1. test one.wav', await qtxt(page));
     await tool(page, '#mic');
-    await page.waitForFunction(() => document.getElementById('meterState').textContent === 'IDLE', null, { polling: 100, timeout: 5000 }).catch(() => {});
+    await page.waitForFunction(() => document.getElementById('meterState').textContent !== 'MIC', null, { polling: 100, timeout: 5000 }).catch(() => {});
     c.is('pressed again it stops', (await txt(page, '#mic')) === 'Mic off' && (await txt(page, '#meterState')) === 'IDLE', (await txt(page, '#mic')) + ' / ' + (await txt(page, '#meterState')));
+    if (where === 'pc') {
+      await page.click('#playTrack');
+      await page.waitForTimeout(500);
+      const on = await player(page);
+      c.is('Play picks the queue up where it stood', !on.paused && on.at >= rest.at, rest.at.toFixed(2) + ' s then ' + on.at.toFixed(2) + ' s');
+    }
     return c.done();
   },
 });
@@ -1398,6 +1407,7 @@ async function recordOnce(page, c, start, stop, markWith) {
   const before = page.files.length;
   const from = (await player(page)).at;
   await start();
+  const on = (await player(page)).at; // a press takes a moment on a slow machine: the record starts between the two
   c.is('the button says Stop rec', (await txt(page, '#recBtn')) === 'Stop rec' && (await has(page, '#recBtn', 'live')));
   c.is('the bubble says it is recording', /^Recording what it hears/.test(await bubble(page)), await bubble(page));
   await page.waitForTimeout(700);
@@ -1406,14 +1416,16 @@ async function recordOnce(page, c, start, stop, markWith) {
   await page.waitForTimeout(600);
   await markWith();
   await page.waitForTimeout(900);
+  const off = (await player(page)).at;
   await stop();
-  const sang = (await player(page)).at - from;
+  const least = (off - on) * 10,
+    most = ((await player(page)).at - from) * 10;
   const file = await caught(page, before);
   if (!c.is('a file is saved', !!file)) return;
   const j = JSON.parse(fs.readFileSync(file.path, 'utf8'));
   c.is('it is named for the song', file.name === 'ayvee-hears-test_one.wav.json', file.name);
   c.is('it says what made it', /^Ay-Vee Utopia α\d+\.\d+(\.\d+)?[a-z]?$/.test(j.app) && /* α1.3.2: any α1.3 build, lettered or not, keeps the same check */ j.source === 'track' && j.name === 'test one.wav', j.app);
-  c.is('ten steps a second of the song', j.step === 0.1 && Math.abs(j.n - sang * 10) <= 5, j.n + ' steps in ' + sang.toFixed(1) + ' s of the song');
+  c.is('ten steps a second of the song', j.step === 0.1 && j.n >= least - 3 && j.n <= most + 3, j.n + ' steps; ' + least.toFixed(0) + ' to ' + most.toFixed(0) + ' wanted');
   c.is('all four layers have every step', [j.low, j.synth, j.voice, j.highs].every((a) => a.length === j.n));
   c.is('the bass was heard', Math.max(...j.low) > 0.2, 'bass up to ' + Math.max(...j.low));
   c.is('the bass hits are in it', j.onsets.length >= 2, j.onsets.length + ' hits');
@@ -1478,7 +1490,7 @@ line({
     const r1 = await txt(page, '#read');
     c.is('it can be seen', await reachable(page, '#read'));
     c.is('it carries the numbers', /^\d:\d\d\.\d bass \d\.\d\d syn \d\.\d\d voice \d\.\d\d highs \d\.\d\d/.test(r1) && /frame \d+ fps/.test(r1), r1.slice(0, 60));
-    c.is('the guard shows on Bod-e', /guard (full|glass flat)/.test(r1), (/guard .*?(?= recording|$)/.exec(r1) || ['no guard'])[0]);
+    c.is('the guard shows on Bod-e', /guard (full|tails shorter)/.test(r1), (/guard .*?(?= recording|$)/.exec(r1) || ['no guard'])[0]);
     c.is('it says it is recording', /recording \d+ steps/.test(r1));
     await page.waitForTimeout(1000);
     c.is('the time moves', (await txt(page, '#read')).slice(0, 6) !== r1.slice(0, 6), (await txt(page, '#read')).slice(0, 6));
@@ -1495,8 +1507,8 @@ line({
   id: 'lab.guard',
   group: 'The Lab',
   press: 'Nothing: Bod-e on a machine that cannot keep up',
-  should: 'The guard steps her quality down a notch at a time, the glass first, and the numbers show the notch. On a fast machine it steps back up and stays on "full".',
-  proof: 'on the test machine (no graphics card, far under budget) with a song on and the mood on Chorus, the numbers leave "full" within twenty seconds and read "glass flat..."',
+  should: 'The guard steps her quality down a notch at a time, the tails first, and the numbers show the notch. On a fast machine it steps back up and stays on "full".',
+  proof: 'on the test machine (no graphics card, far under budget) with a song on and the mood on Chorus, the numbers leave "full" within twenty seconds and read "tails shorter..."',
   covers: [],
   hands: 'on his card: that it reads "full" on Telo, and that it steps back up after a drop',
   run: async (T) => {
@@ -1509,11 +1521,11 @@ line({
     await page.click('#labBtn');
     await page.click('#numBtn');
     let read = '';
-    for (let i = 0; i < 40 && !/guard glass flat/.test(read); i++) {
+    for (let i = 0; i < 40 && !/guard tails shorter/.test(read); i++) {
       await page.waitForTimeout(500);
       read = await txt(page, '#read');
     }
-    c.is('the guard steps down when frames run short', /guard glass flat/.test(read), (/frame \d+ fps.*$/.exec(read) || [read])[0]);
+    c.is('the guard steps down when frames run short', /guard tails shorter/.test(read), (/frame \d+ fps.*$/.exec(read) || [read])[0]);
     return c.done();
   },
 });
@@ -2282,8 +2294,166 @@ line({
     c.is('it is released', await has(page, 'body', 'release'));
     c.is('the HUD goes dark, Focus burns', parseFloat(op) < 0.5, 'title opacity ' + op);
     c.is('the curve goes acute', (await edge()) !== before);
+    await page.evaluate(() => (window.__blind = true));
     await pass(page, 40000);
     c.is('after it, it eases back', !(await has(page, 'body', 'release')));
+    return c.done();
+  },
+});
+
+/* ---- 17 · α1.5.2: what the health check added ---- */
+
+line({
+  id: 'queue.keys',
+  group: 'The songs',
+  press: 'With the keyboard only: Tab to a song, arrows, Enter, the grip, the x, the crescent',
+  should: 'Enter plays the song the keyboard is on, the arrows walk the rows, the grip carries a row up or down, the x drops it, and the arrows on the crescent move the song by five seconds. Space works the thing in focus; with nothing in focus it is play.',
+  proof: 'every step is read back from the queue and the player',
+  covers: ['.qrow@keydown', '#miniSeek@keydown'],
+  run: async (T) => {
+    const c = checks();
+    const page = await T.open({});
+    await playing(page, ['test one.wav', 'test two.wav', 'test three.wav']);
+    await page.focus('.qrow[data-qi="0"] .qt');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(500);
+    c.is('arrow, Enter: the second plays', (await ttl(page, '#nowBar')) === 'test two.wav' && !(await player(page)).paused, await ttl(page, '#nowBar'));
+    await page.focus('.qrow[data-qi="0"] .qg');
+    await page.keyboard.press('ArrowDown');
+    c.is('the grip carries it down', (await qtxt(page)) === '1. test two.wav2. test one.wav3. test three.wav', await qtxt(page));
+    await page.focus('.qrow[data-qi="2"] .qx');
+    await page.keyboard.press(' ');
+    c.is('the x drops it', (await qtxt(page)) === '1. test two.wav2. test one.wav', await qtxt(page));
+    await page.focus('#miniSeek');
+    const a = await player(page);
+    await page.keyboard.press('ArrowRight');
+    const b = await player(page);
+    c.is('the crescent moves five seconds', b.at - a.at > 4.8 && b.at - a.at < 6, (b.at - a.at).toFixed(2) + ' s');
+    c.is('and says where it is', /^0:0\d of 0:12$/.test(await page.getAttribute('#miniSeek', 'aria-valuetext')), await page.getAttribute('#miniSeek', 'aria-valuetext'));
+    await page.mouse.click(800, 300);
+    await page.keyboard.press(' ');
+    c.is('nothing in focus: Space is play and pause', (await player(page)).paused);
+    return c.done();
+  },
+});
+line({
+  id: 'queue.badSong',
+  group: 'The songs',
+  press: 'Adds three files, the middle one damaged',
+  should: 'The damaged one is named and marked, and the third plays.',
+  proof: 'after the first ends: the third is playing, the row of the second says it could not be played, the bubble names it',
+  covers: ['audio@error'],
+  run: async (T) => {
+    const c = checks();
+    const page = await T.open({});
+    await pick(page, ['short a.wav', 'corrupt.mp3', 'test three.wav']);
+    await page.waitForFunction(() => document.getElementById('nowBar').title === 'test three.wav', null, { polling: 100, timeout: 12000 }).catch(() => {});
+    await page.waitForTimeout(600);
+    c.is('the third plays', (await ttl(page, '#nowBar')) === 'test three.wav' && !(await player(page)).paused, await ttl(page, '#nowBar'));
+    c.is('the bubble names it', /^Could not play "corrupt"\. .*On to the next one\.$/.test(await bubble(page)), await bubble(page));
+    c.is('its row says so', /could not be played/.test(await txt(page, '.qrow[data-qi="1"]')), await txt(page, '.qrow[data-qi="1"]'));
+    return c.done();
+  },
+});
+line({
+  id: 'queue.link',
+  group: 'The songs',
+  press: 'Loads a link while a song plays, then drops the row that is on while it is paused',
+  should: 'The link gets its own row after the song that is on, and plays under its own name. What was paused stays paused.',
+  proof: 'the queue reads song, link, song; the disc shows the link\'s name; after x on the paused row the next is loaded and silent',
+  covers: [],
+  run: async (T) => {
+    const c = checks();
+    const page = await T.open({});
+    await playing(page, ['test two.wav', 'test three.wav']);
+    await page.click('#linkBtn');
+    await page.fill('#url', T.base.replace('/build.html', '') + '/test%20one.mp3');
+    await page.click('#loadUrl');
+    await page.waitForTimeout(1200);
+    c.is('its own row, right after', (await qtxt(page)) === '1. test two.wav2. test one.mp33. test three.wav', await qtxt(page));
+    c.is('it plays under its own name', (await txt(page, '#nowBar')) === 'test one' && !(await player(page)).paused, await txt(page, '#nowBar'));
+    await page.click('#playTrack');
+    await page.click('.qrow.cur .qx');
+    await page.waitForTimeout(700);
+    c.is('the next is loaded and silent', (await ttl(page, '#nowBar')) === 'test three.wav' && (await player(page)).paused, await ttl(page, '#nowBar'));
+    return c.done();
+  },
+});
+line({
+  id: 'layers.calm',
+  group: 'The layers',
+  where: ['pc', 'phone'],
+  press: '**Calm light** in Layers',
+  should: 'The stage goes softer and slower. It is remembered, and on by itself where the system asks for less motion.',
+  proof: 'the switch turns the stage light down and says so; it holds after a reload; with less motion asked for it is on from the start, and off again when he says so',
+  covers: ['#calmBox@change'],
+  hands: 'whether it is calm enough, and still her',
+  run: async (T, where) => {
+    const c = checks();
+    const page = await T.open({ where });
+    await page.click('#layersBtn');
+    await page.waitForTimeout(700);
+    await page.click('.calmrow');
+    c.is('the stage light goes down', (await page.evaluate(() => +getComputedStyle(document.getElementById('c')).opacity)) < 0.7);
+    c.is('the bubble says so', /^Calm: /.test(await bubble(page)), await bubble(page));
+    await page.reload();
+    await page.waitForFunction(() => window.AV);
+    c.is('it holds after a reload', await has(page, 'body', 'calm'));
+    const less = await T.open({ where, reduced: true });
+    c.is('less motion asked for: on by itself', await has(less, 'body', 'calm'));
+    return c.done();
+  },
+});
+line({
+  id: 'home.new',
+  group: 'The first visit',
+  where: ['pc', 'phone'],
+  press: '**what\'s new** on the home, and **What\'s new** in the guide',
+  should: 'This version, what it brought and the versions before it. Closing gives back what was there.',
+  proof: 'the card opens over the home with the build\'s own version first and at least four before it; Esc closes it and the home is still there; from the guide it opens too, and Back to it closes it',
+  covers: ['#avNew@click', '#patchBtn@click', '#closePatches@click'],
+  run: async (T, where) => {
+    const c = checks();
+    const page = await T.open({ where, keepHome: true });
+    await page.waitForTimeout(600);
+    const v = await page.evaluate(() => window.AV.version);
+    c.is('the home names the version', (await txt(page, '#avNew')).startsWith(v), await txt(page, '#avNew'));
+    await page.click('#avNew');
+    c.is('the card opens', await reachable(page, '#patchList summary'));
+    c.is('this version first, the others after', (await txt(page, '#patchList details:first-child b')) === v && (await page.locator('#patchList details').count()) > 4);
+    await page.keyboard.press('Escape');
+    c.is('Esc closes it, the home stays', !(await shown(page, '#patches')) && (await page.evaluate(() => window.AVHome.isOpen())));
+    await page.click('#avStart');
+    await page.waitForTimeout(600);
+    await page.click('#legendBtn');
+    await page.click('#patchBtn');
+    c.is('from the guide too', (await shown(page, '#patches')) && !(await shown(page, '#legend')));
+    await page.click('#closePatches');
+    c.is('Back to it closes it', !(await shown(page, '#patches')));
+    return c.done();
+  },
+});
+line({
+  id: 'keep.settings',
+  group: 'The stage, the keys, the window',
+  press: 'Sets the volume and the sensitivity and reloads',
+  should: 'Both are where he left them.',
+  proof: 'after the reload the sliders, their numbers and the real volume read the same; saved data that is damaged leaves a working studio',
+  covers: [],
+  run: async (T) => {
+    const c = checks();
+    const page = await T.open({});
+    for (const [id, v] of [['vol', 40], ['sens', 2]]) await page.evaluate(([i, w]) => { const e = document.getElementById(i); e.value = w; e.dispatchEvent(new Event('input')); }, [id, v]);
+    await page.reload();
+    await page.waitForFunction(() => window.AV);
+    await page.waitForTimeout(300);
+    c.is('the numbers hold', (await txt(page, '#volV')) === '40%' && (await txt(page, '#sensV')) === '2.0', (await txt(page, '#volV')) + ' ' + (await txt(page, '#sensV')));
+    await playing(page);
+    c.is('the real volume too', Math.abs((await player(page)).volume - 0.4) < 0.001);
+    const hurt = await T.open({ keep: { 'ayvee.utopia': 'null', 'ayvee.slid': '{}', 'ayvee.threads': 'null', 'ayvee.set': '[1' } });
+    await playing(hurt);
+    c.is('damaged data: the studio works', !(await player(hurt)).paused && (await txt(hurt, '#echoV')) === '0/100', await txt(hurt, '#echoV'));
     return c.done();
   },
 });

@@ -118,9 +118,22 @@ curve into shape one by one, each in its own colour holding its own light, then 
 current runs the veils, Pelvy roams on a slow figure of eight. Everything is a lamp or ink: no boxes, no plates. The
 first visit carries the old card's words word for word (blue-tinted ink, never grey) and **take the tour** in gold.
 Start presses the card's own Just start (the sound wakes on that tap); the home pulls back into the studio in 0.4 s.
-PC: the title at 22% of the height, the vessels in a row at 40%, start at 60%, the words from 70%. Phone: the title at
-15%, the vessels 2 x 2 at 27% and 42%, start at 53%, the words from 61%; its veils stay in the corners, clear of the
-words. Checked by `scripts/home_check.cjs`.
+It is laid out from the bottom up (α1.5.2): the words first, at their full size, then start, and the title and the vessels
+take what is left. PC: the vessels in a row. Phone: 2 x 2 where there is room (his), one row on a tighter screen; Pelvy
+never roams over a name; its veils stay in the corners, clear of the words. Under everything: the calm line on a first
+visit, and the version with **what's new**. Checked by `scripts/home_check.cjs`.
+
+## 10 · Calm light (α1.5.2)
+
+For eyes that need less, and on by itself when the system asks for less motion. The stage's light at 0.6, her clock at half
+pace, hits and highs at a third, blasts at 0.3, chorus never past 0.75, the bands slow to rise and fall. What it never
+touches: the song, the Echoes, the length of a Focus. Quieter, not emptier: she is still there and Pelvy still catches.
+The switch sits in Layers and wears the ladder of every other light: dimmed when off, lit when on.
+
+## 11 · Where the keyboard is (α1.5.2)
+
+Shown as light, never as a box: the control under the keyboard brightens and carries its own colour round it. Only while he
+moves with the keyboard. Cards take the keyboard and give it back where it was.
 
 ## Phone
 

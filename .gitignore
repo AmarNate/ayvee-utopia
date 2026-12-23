@@ -1,0 +1,5 @@
+tools/songs/
+tools/out/
+node_modules/
+.DS_Store
+__pycache__/

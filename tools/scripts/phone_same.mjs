@@ -1,5 +1,5 @@
 // the phone stays as it was: the HUD of two builds on the iPhone 16 Pro, the stage and the moving current hidden, compared pixel for pixel
-import { startBrowser, startServer, open } from '/home/claude/w/base/tools/lib.mjs';
+import { startBrowser, startServer, open, OUT } from '../lib.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
 const [a, b] = process.argv.slice(2);
@@ -25,5 +25,5 @@ const diff = await p.evaluate(async ([x, y]) => {
   return { px: n, of: da.length / 4 };
 }, shots.map((s) => s.toString('base64')));
 console.log('phone HUD pixels that differ:', diff.px, 'of', diff.of, diff.px / diff.of < 0.001 ? 'PASS' : 'FAIL');
-fs.writeFileSync('/home/claude/w/shots/phone_r4.png', shots[0]); fs.writeFileSync('/home/claude/w/shots/phone_new.png', shots[1]);
+fs.writeFileSync(OUT + '/shots/phone_r4.png', shots[0]); fs.writeFileSync(OUT + '/shots/phone_new.png', shots[1]);
 await browser.close();
