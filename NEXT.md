@@ -7,6 +7,41 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
 - Pelvy goes INSIDE each embodiment on Focus, relative to how each is made (e.g. Wren: Pelvy joins him for a sec, then on release Wren cascades into bursts of cinders, "WREN ALL AROUND").
 - More "reactions" to music elements for Bod-e and Gali, giving them character. His standard: readable to the naked eye and anthropomorphic, like a person's emotional response.
 
+## REAL LUX: the studio's own finish (α1.6, last in that version)
+
+**What it is.** REAL LUX is the finish of the whole app: the atmosphere, not minimalism and not one spark on a still
+page. Every app has its own version, never another app's skin. Five things make it:
+
+1. **Depth in the field.** The background runs in a gradient with a direction. Never one flat fill, never neutral.
+2. **Lines that flow.** A line changes colour along its length. Never one flat stroke.
+3. **Shiny but matte.** A matte body with fine grain and one satin catch on the edge that faces the light.
+4. **Type that sits right.** Few sizes, used the same way everywhere, even spacing, numbers that line up.
+5. **Alive as a whole, even when still.** The surface does it. Nothing new moves at rest.
+
+It is earned: the app does what it says first, so this comes last in its version and one finish covers everything new.
+
+**Ay-Vee's version: dark lacquer in a room lit by whoever is awake.** The studio is already hardware built from shadow
+(DESIGN.md, 1). What it lacks is a finish: the veils' edges are one flat blue from pin to pin, their shade is one even
+dark, and the words sit on it small and equal. Give the hardware a body, and let the picked embodiment be the lamp in the
+room.
+
+- **Depth:** a veil's shade deepens from the lit edge back into its corner, from blue-black to near black, with a fine grain.
+- **Lines:** a veil's edge runs from structure blue at the pins into the picked embodiment's own colour where it faces her.
+  Pick another one and all the hardware relights. The current that already runs the edges takes the same two colours.
+- **Shiny but matte:** one satin catch along the inside of each lit edge, strongest on the side facing the stage.
+- **Type:** the ladder stays (26, 21, 17, 13, 11). The small words get air and even spacing; every number is even-width.
+- **Holograms** stay without a frame. Their light falls off with distance from what called them.
+- **The phone** still wears α1.4's layout and is waiting for its own system. That pass and this one are the same pass there.
+
+**Holds:** no plates, no boxes, no white or grey ink; every control keeps its own colour; the floating bottom (queue,
+disc, Pelvy) takes colour only; the stage behind her stays as dark as it is; Calm light. A veil's shade is redrawn only
+when its shape or the picked embodiment changes, never per frame, and frames are measured before and after on his card.
+
+**What proves it.** A still of every screen next to the version before, at real size on PC and phone. Turned to greyscale,
+every plate and the field still show depth. No structural line of one flat colour is left (counted in the stylesheet and
+the drawing code). Nothing new runs at rest. The app's own contrast, light and layout checks still pass. Put beside the
+other apps, nobody would call it the same skin. The rules that come out of it go into DESIGN.md, each with its check.
+
 ## The saver (his spec, 7 Dec 2026, for the next Ay-Vee chat)
 The home coming back on its own when the music has stopped, as a screensaver. His reason: "I would hate it to have to
 open AV every time a song ends; sometimes I am playing WoW and can't immediately turn to AV if the song is out." No
