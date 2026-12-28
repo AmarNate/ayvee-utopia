@@ -54,13 +54,13 @@ const LY = {
 };
 const LYSETS = {
   bode: [
-    ['swirl', 'Swirl'],
-    ['edge', 'Edge'],
+    ['swirl', 'The weave'],
+    ['edge', 'Lit edges'],
     ['bursts', 'Bursts'],
     ['grit', 'Grit'],
-    ['lights', 'Wall lights'],
-    ['lamp', 'Lamp'],
-    ['floor', 'Floor'],
+    ['lights', 'Beams in the air'],
+    ['lamp', 'The light inside'],
+    ['floor', 'Her light on the room'],
   ],
   tyde: [
     ['gwater', 'Water'],
@@ -75,7 +75,7 @@ const LYSETS = {
     ['wshards', 'Shards and cinders'],
     ['wcoals', 'Coals'],
     ['wdust', 'Dust'],
-    ['wfloor', 'Her light on the floor'],
+    ['wfloor', 'Light on the stones'],
   ],
   hinge: [
     ['hstrings', 'Strings'],

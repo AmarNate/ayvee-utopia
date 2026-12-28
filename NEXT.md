@@ -3,13 +3,18 @@
 Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
 
 ## α1.6
-- **28 Dec 2026 · Gali has a sketch, waiting for his word.** A test copy of the whole app stands in `preview/` (live under
-  /preview/); the app itself is untouched. She is a wave that stood up: a body of water drawn by the graphics card
-  (`preview/js/gali-light.js`, `preview/js/gali-body.js`), so light really bends through her onto the floor. What changed outside
-  her: `loop.js` calls `galiFrame`, `ears.js` leaves the hits to her, `hud.js` sends taps to her and shows her guard, `pelvy.js`
-  lets him stay inside her for the whole Focus. Her checks: `tools/gali-sketch/`.
-  Owed before it can ship: frames on his card (loudest song, Focus, a clip running), the whole function list on a machine with
-  a graphics card, `time_check.py`, the guide and Layers' words, a cold reviewer, two or three stacks on her.
+- **28 Dec 2026 · the standing bodies.** Bod-e, Gali and Wren are drawn by the graphics card in the test copy (`preview/`, live under
+  /preview/); the app itself is untouched. Gali's sketch was approved the same day; Bod-e and Wren followed in one go, with every
+  look from before set aside (DESIGN.md, 13). Hingez is the one awake body that is still flat.
+  - Where: `preview/js/card.js` (the graphics card, shared), and for each of them `*-light.js` (how light meets them) and `*-body.js`
+    (how they move). The flat bodies stay in the app: they stand in where there is no graphics card, or until it is ready.
+  - What changed outside them: `loop.js` calls `bodeFrame`, `galiFrame`, `wrenFrame`; `ears.js` leaves the hits to Gali; `hud.js`
+    sends taps and shows the guard; `pelvy.js` lets him stay inside Bod-e and Gali; `shared.js` has the layers' new names.
+  - Checks: `tools/standing/`.
+  - **Owed before it ships as α1.6:** frames on his card for all three (loudest song, Focus on three stacks, a clip running); the whole
+    function list on a machine with a graphics card; `time_check.py`; a cold reviewer; the guide's words; two or three stacks on
+    Gali; the phone, by hand; then `preview/` becomes the app and the folder goes.
+- **Next session:** Hingez standing, then waking the asleep ones, one at a time: Zeph, Juno, In-Fil-Ity.
 - Gali and Wren designed fresh by Claude, shown as sketches before any build; the approved 16 Nov sketches are dropped. Gali keeps her cannonball; her flat-water look does not show how quirky she is: a full visual/character rethink plus her Focus with Pelvy. Wren's movement and personality are fine; his look gets a redesign, so his place among the others is solid.
 - Pelvy goes INSIDE each embodiment on Focus, relative to how each is made (e.g. Wren: Pelvy joins him for a sec, then on release Wren cascades into bursts of cinders all around).
 - More "reactions" to music elements for Bod-e and Gali, giving them character. His standard: readable to the naked eye and anthropomorphic, like a person's emotional response.

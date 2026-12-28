@@ -147,6 +147,23 @@ The home: `css/home.css`. A later file wins over an earlier one. How the veils a
 embodiment's colour is in the db (`AV.EMB`) and in the stylesheet, and `files_check.mjs` holds the two together. While files
 are missing there is only the home's dark, a little cool light in its middle, and two lines of ink.
 
+## 13 · The standing bodies (α1.6, in the test copy)
+
+On 28 Dec 2026 every look an embodiment had before was set aside. What stays is who they are: their names, their colours, what
+they do with a song. These rules come out of the first three (Gali, Bod-e, Wren).
+
+- **A body is made of something, and it is what its name already says.** Gali is water. Bod-e is woven, because she holds a shape.
+  Wren is a spark. The material decides everything after it.
+- **One light, and it does real work.** Every body has one light, and that light lands on something: through Gali onto the floor, out
+  of Bod-e's gaps over the whole room, from Wren over the stones. If a light is only drawn and lands nowhere, it goes.
+- **The three relate to light differently:** Gali bends it, Bod-e holds it in, Wren is it. The next one needs a fourth way.
+- **Depth is shadow.** What the light does not reach stays black. Nothing is lifted to be seen.
+- **The song moves the material, not a size.** Bass, voice, build, drop, hush each do what that material would do.
+- **A Focus changes where you are, not how bright it is.** You see Pelvy through Gali; you stand inside Bod-e; Wren leaves nobody in
+  charge of the room.
+- **Nothing goes white, nothing is a square, nothing is a drawn outline.** The brightest channel bends under 0.92.
+- **Movement that was already right is not touched.** Wren is on the same spot of the screen as before, to the pixel.
+
 ## For the next system
 
 Every new UI gets its own DESIGN.md with rules born from its own design. Traditional techniques are tools for

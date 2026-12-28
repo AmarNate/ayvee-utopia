@@ -331,7 +331,9 @@ function pelvyLantern(dt, hostFF, floorY, now) {
      giving out the Focused Frequency for as long as it lasts. it ends: he drifts out, calm again. */
   // Gali keeps α1.4's Focus with him (he rushes in and back out) until her redesign: hers is rethought in 1.6
   const inFocus = hostFF; // motes stop in any Focus, as in α1.4
-  const inGali = shape === 'tyde' && GL3.ok; // the standing Gali: he dives in and stays, and she draws him from in there
+  // the standing Bod-e and Gali: he goes in and stays, and they draw him from in there
+  const inGali = shape === 'tyde' && cardStands('tyde'),
+    drawnIn = inGali || (shape === 'bode' && cardStands('bode'));
   if (shape === 'tyde' && !inGali && hostFF && ff.t > 0.5) hostFF = false;
   const charging = hostFF && ff.t < 0.35;
   if (charging) PV.charge = Math.min(1, (PV.charge || 0) + dt / 0.35);
@@ -349,11 +351,11 @@ function pelvyLantern(dt, hostFF, floorY, now) {
   const lx = PV.lx + (hb[0] - PV.lx) * hop,
     ly = PV.ly + (hb[1] - PV.ly) * hop;
   pelvyMotes(dt, inFocus, hb, lx, ly, k);
-  if (hostFF && !inGali && !charging && !(shape === 'cyn' && ff.t > 1.4)) pelvyGiving(lx, ly, k, now);
+  if (hostFF && !drawnIn && !charging && !(shape === 'cyn' && ff.t > 1.4)) pelvyGiving(lx, ly, k, now);
   // inside Wren he is gone into her cascade; inside Gali he is under the water (dimmer, through it)
   const seen =
-    hostFF && inGali
-      ? 1 - gbPelvy().is
+    hostFF && drawnIn
+      ? 1 - (inGali ? gbPelvy().is : BB.pelvy || 0)
       : hostFF && shape === 'cyn'
         ? clamp(1 - (ff.t - 1.2) / 0.3, 0, 1) + clamp((ff.t - ff.dur + 2) / 1.5, 0, 1)
         : 1;
@@ -467,7 +469,7 @@ function pelvyFrame(dt) {
   const now = performance.now() / 1000;
   const hostFF = ff.on && ff.shape === shape;
   // α1.5: on F he goes inside her and stays for the whole Focus (he used to drop back out after a second)
-  PV.rise += ((hostFF && (shape !== 'tyde' || GL3.ok || ff.t < 0.5) ? 1 : 0) - PV.rise) * ease(0.12);
+  PV.rise += ((hostFF && (shape !== 'tyde' || cardStands('tyde') || ff.t < 0.5) ? 1 : 0) - PV.rise) * ease(0.12);
   const late = clamp(pulseLive() ? pulsePeriod * (pulsePeriod < 0.33 ? 2 : 1) : 0.5, 0.3, 0.9) * (1 + sub * 0.25);
   let pick = null;
   for (let i = PV.buf.length - 1; i >= 0; i--) {
@@ -479,8 +481,8 @@ function pelvyFrame(dt) {
   /* α1.3: he gives it back a beat late, so catching every second frame loses nothing */
   if ((PV.tick = (PV.tick | 0) + 1) & 1 && !(now - PV.caughtAt < PV_EVERY)) pelvyGrab();
   let floorY = 0;
-  if (pick && !(shape === 'tyde' && GL3.ok)) {
-    // (the standing Gali has a real wet floor of her own: his copy of her would carry the lit floor along with it)
+  if (pick && !cardStands(shape)) {
+    // (a standing body has a real lit floor of its own: his copy of it would carry that floor along)
     const wide = hostFF ? 1 + Math.min(1, FF.b + FF.w) * 0.6 : 1;
     const alpha = clamp((hostFF ? 0.42 : 0.34) * (0.8 + sub * 0.5), 0, 0.6);
     floorY = pelvyWater(pick, alpha, 0.5 + sub * 0.12, wide, sub * R * 0.04, now);

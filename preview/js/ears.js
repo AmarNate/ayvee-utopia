@@ -318,7 +318,7 @@ function onBeat(flux, thresh) {
     wrenCinders(Math.round(4 + p * 8), 0.5 + p * 0.5);
     if (I > 0.9 && p > 0.65) wrenWildfire(p);
   }
-  if (shape === 'tyde' && GL3.ok) {
+  if (shape === 'tyde' && cardStands('tyde')) {
     // she hears the hit herself (gbListen)
   } else if (shape === 'tyde') {
     galiSwell(0.5 + p * 1.2);

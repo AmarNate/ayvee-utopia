@@ -14,7 +14,7 @@
          the drop       the cannonball: she jumps into herself, goes everywhere, every drop crawls back giggling
          the hush       one round drop hanging in the air, listening
          a Focus        Pelvy dives in and is seen through her, huge and bent
-     · the card: waking it, the three pictures, how fine they are
+     · what the card is told, and the three pictures
      · galiFrame: one frame. a browser without the card's drawing gets the flat Gali of before
    ====================================================================== */
 
@@ -435,102 +435,9 @@ function gbStep(d) {
   gbBubbles(d);
 }
 
-// ---- the card ----
-const GL3 = { cv: null, gl: null, ok: false, q: 1, reach: 2.05, top: 6, side: 190, map: 768 };
-function glProgram(gl, vs, fs) {
-  const p = gl.createProgram();
-  for (const [kind, src] of [
-    [gl.VERTEX_SHADER, vs],
-    [gl.FRAGMENT_SHADER, fs],
-  ]) {
-    const s = gl.createShader(kind);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    gl.attachShader(p, s);
-  }
-  gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-  const u = {},
-    n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-  for (let i = 0; i < n; i++) {
-    const name = gl.getActiveUniform(p, i).name;
-    u[name.replace('[0]', '')] = gl.getUniformLocation(p, name);
-  }
-  return { p: p, u: u };
-}
-// a picture the card can draw into and read back from
-function glPicture(w, h, soft) {
-  const gl = GL3.gl,
-    tex = gl.createTexture(),
-    fb = gl.createFramebuffer();
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  if (soft) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
-  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-  for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR);
-  for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
-  gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
-  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-  return { tex: tex, fb: fb, w: w, h: h };
-}
-function glWake() {
-  try {
-    if (!GL3.cv) {
-      GL3.cv = document.createElement('canvas');
-      GL3.cv.addEventListener('webglcontextlost', (e) => {
-        e.preventDefault();
-        GL3.ok = false;
-      });
-      GL3.cv.addEventListener('webglcontextrestored', glWake);
-    }
-    /* only on a real graphics card: a browser that would have to work her out by hand (no card, or the card switched off)
-       stalls the whole page, so there the flat Gali stays. window.__byHand lets the checks draw her anyway. */
-    const gl = GL3.cv.getContext('webgl2', {
-      alpha: false,
-      antialias: false,
-      powerPreference: 'high-performance',
-      failIfMajorPerformanceCaveat: !window.__byHand,
-    });
-    if (!gl) return;
-    const name = gl.getExtension('WEBGL_debug_renderer_info'),
-      card = name ? String(gl.getParameter(name.UNMASKED_RENDERER_WEBGL)) : '';
-    if (!window.__byHand && /swiftshader|llvmpipe|software|basic render/i.test(card)) {
-      GL3.why = 'no graphics card: ' + card;
-      return;
-    }
-    GL3.gl = gl;
-    const half = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
-    GL3.rays = glProgram(gl, GALI_VS_RAYS, GALI_FS_RAYS);
-    GL3.room = glProgram(gl, GALI_VS_QUAD, GALI_FS_ROOM);
-    GL3.her = glProgram(gl, GALI_VS_QUAD, GALI_FS_HER);
-    GL3.vao = gl.createVertexArray();
-    GL3.lightMap = glPicture(GL3.map, GL3.map, !!half);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    GL3.wall = null;
-    GL3.ok = true;
-  } catch (e) {
-    GL3.why = String(e);
-    GL3.ok = false;
-  }
-}
-// fewer pixels when the frames run late, all of them back once they don't. the guard's own notches do the rest
-function glSize() {
-  const g = window.__noGuard ? 0 : GOV.q,
-    s = DPR * GL3.q * [1, 0.82, 0.68, 0.55][g],
-    w = Math.max(16, Math.round(W * s)),
-    h = Math.max(16, Math.round(H * s));
-  if (GL3.cv.width !== w || GL3.cv.height !== h || !GL3.wall) {
-    const gl = GL3.gl;
-    GL3.cv.width = w;
-    GL3.cv.height = h;
-    if (GL3.wall) {
-      gl.deleteTexture(GL3.wall.tex);
-      gl.deleteFramebuffer(GL3.wall.fb);
-    }
-    GL3.wall = glPicture(w, h, false);
-  }
-  GL3.s = w / W;
-}
+// ---- the card (card.js) ----
+const GL3 = { reach: 2.05, top: 6, side: 190, map: 768, lamp: [0, -1, 0] };
+cardWants('tyde', { gRays: [GALI_VS_RAYS, GALI_FS_RAYS], gRoom: [GALI_VS_QUAD, GALI_FS_ROOM], gHer: [GALI_VS_QUAD, GALI_FS_HER] });
 const flat = {
   node: new Float32Array(32),
   drop: new Float32Array(GALI_DROPS * 4),
@@ -598,7 +505,7 @@ function glPack() {
 }
 // what every one of the three pictures is told about her shape
 function glHer(u) {
-  const gl = GL3.gl;
+  const gl = CARD.gl;
   gl.uniform1f(u.uT, GB.t);
   gl.uniform4fv(u.uNode, flat.node);
   gl.uniform1f(u.uMelt, lerp(0.42, 0.3, Math.max(GB.tight, GB.ball)));
@@ -621,11 +528,11 @@ function glHer(u) {
   if (u.uLamp) gl.uniform3f(u.uLamp, GL3.lamp[0], GL3.lamp[1], GL3.lamp[2]);
 }
 function glSeen(u) {
-  const gl = GL3.gl,
-    s = GL3.s,
+  const gl = CARD.gl,
+    s = CARD.s,
     p = 0.2;
-  gl.uniform2f(u.uRes, GL3.cv.width, GL3.cv.height);
-  gl.uniform4f(u.uCam, cx * s, GL3.cv.height - cy * s, R * s, D);
+  gl.uniform2f(u.uRes, CARD.cv.width, CARD.cv.height);
+  gl.uniform4f(u.uCam, cx * s, CARD.cv.height - cy * s, R * s, D);
   gl.uniform2f(u.uPitch, Math.cos(p), Math.sin(p));
   gl.uniform1f(u.uReach, GL3.reach);
   gl.uniform1f(u.uTop, GL3.top);
@@ -653,9 +560,9 @@ function gbPelvy() {
 }
 // picture 1: the rays, three times, once for each colour, because each is bent a little differently
 function glRays() {
-  const gl = GL3.gl,
-    m = GL3.lightMap,
-    { p, u } = GL3.rays;
+  const gl = CARD.gl,
+    m = cardPicture('gRays', GL3.map, GL3.map, true, true),
+    { p, u } = CARD.progs.gRays;
   gl.bindFramebuffer(gl.FRAMEBUFFER, m.fb);
   gl.viewport(0, 0, m.w, m.h);
   gl.clearColor(0, 0, 0, 1);
@@ -664,7 +571,7 @@ function glRays() {
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE);
   glHer(u);
-  const side = Math.round(GL3.side * [1, 0.85, 0.7, 0.55][window.__noGuard ? 0 : GOV.q]);
+  const side = Math.round(GL3.side * [1, 0.85, 0.7, 0.55][cardNotch()]);
   gl.uniform1i(u.uSide, side);
   gl.uniform1f(u.uReach, GL3.reach);
   gl.uniform1f(u.uTop, GL3.top);
@@ -684,13 +591,14 @@ function glRays() {
 }
 // pictures 2 and 3
 function glScene() {
-  const gl = GL3.gl;
+  const gl = CARD.gl,
+    wall = cardPicture('gWall', CARD.cv.width, CARD.cv.height);
   gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, GL3.lightMap.tex);
-  gl.bindFramebuffer(gl.FRAMEBUFFER, GL3.wall.fb);
-  gl.viewport(0, 0, GL3.wall.w, GL3.wall.h);
-  gl.useProgram(GL3.room.p);
-  let u = GL3.room.u;
+  gl.bindTexture(gl.TEXTURE_2D, CARD.pics.gRays.tex);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, wall.fb);
+  gl.viewport(0, 0, wall.w, wall.h);
+  gl.useProgram(CARD.progs.gRoom.p);
+  let u = CARD.progs.gRoom.u;
   glHer(u);
   glSeen(u);
   gl.uniform1i(u.uRays, 0);
@@ -698,9 +606,9 @@ function glScene() {
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.activeTexture(gl.TEXTURE1);
-  gl.bindTexture(gl.TEXTURE_2D, GL3.wall.tex);
-  gl.useProgram(GL3.her.p);
-  u = GL3.her.u;
+  gl.bindTexture(gl.TEXTURE_2D, wall.tex);
+  gl.useProgram(CARD.progs.gHer.p);
+  u = CARD.progs.gHer.u;
   glHer(u);
   glSeen(u);
   gl.uniform1i(u.uRays, 0);
@@ -710,7 +618,7 @@ function glScene() {
   gl.uniform4fv(u.uBub, flat.bub);
   gl.uniform4fv(u.uBound, gbBound());
   gl.uniform2f(u.uFizz, clamp(highs, 0, 1.2), GB.open);
-  gl.uniform1i(u.uSteps, [64, 56, 48, 40][window.__noGuard ? 0 : GOV.q]);
+  gl.uniform1i(u.uSteps, [64, 56, 48, 40][cardNotch()]);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 // a ball that holds her whole body, so the rays that pass wide of her cost nothing
@@ -735,9 +643,8 @@ function gbBound() {
 }
 
 // ---- one frame ----
-glWake();
 function galiFrame() {
-  if (!GL3.ok) return renderTyde();
+  if (!cardStands('tyde')) return renderTyde();
   hostFade = 1;
   govStep(realDt);
   cshift += dt * 0.5;
@@ -748,17 +655,9 @@ function galiFrame() {
     return a.map((v) => v / l);
   })();
   gbStep(dt);
-  glSize();
+  cardBegin();
   glPack();
-  const gl = GL3.gl;
-  gl.bindVertexArray(GL3.vao);
-  gl.activeTexture(gl.TEXTURE1);
-  gl.bindTexture(gl.TEXTURE_2D, null);
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, null);
   glRays();
   glScene();
-  x.globalCompositeOperation = 'source-over';
-  x.globalAlpha = 1;
-  x.drawImage(GL3.cv, 0, 0, W, H);
+  cardShow();
 }

@@ -6,7 +6,7 @@ export async function stage(w,h){
  const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(m.type()!=='log')console.log(m.type(),m.text())});
  await p.goto('http://127.0.0.1:'+srv.address().port+'/');
- const why=await p.evaluate(()=>GL3.ok?'':GL3.why||'no webgl');if(why)console.log('NOT AWAKE',why);
+ const why=await p.evaluate(()=>cardStands('tyde')?'':CARD.why||'not ready');if(why)console.log('NOT AWAKE',why);
  return {p,end:async()=>{await b.close();srv.close()}};
 }
 export async function grab(p,f){const d=await p.evaluate(()=>c.toDataURL('image/jpeg',0.93));fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'))}

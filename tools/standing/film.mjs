@@ -5,9 +5,9 @@ process.env.AVBUILD=process.env.AVBUILD||new URL('../../preview/index.html',impo
 const {startBrowser,startServer,open,BUILD}=await import('../lib.mjs');
 const [,,W,H,fps,from,to,out,stills]=process.argv;const F=+fps;
 const b=await startBrowser(),srv=await startServer(BUILD);
-const p=await open(b,srv.url+'/build.html',{size:{width:+W,height:+H},proven:true,init:()=>{window.__byHand=true}});
+const p=await open(b,srv.url+'/build.html',{size:{width:+W,height:+H},proven:true,init:()=>{window.__byHand=true;window.__byHand=true}});
 const wav=fs.readFileSync('song.wav').subarray(44).toString('base64');
-await p.evaluate(({wav})=>{
+await p.evaluate(w=>{window.__who=w},process.env.WHO||'bode');await p.evaluate(({wav})=>{
   const raw=atob(wav),n=raw.length/2,pcm=new Float32Array(n);for(let i=0;i<n;i++){let v=raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;pcm[i]=v/32768}
   const N=2048,win=new Float32Array(N).map((_,i)=>0.42-0.5*Math.cos(2*Math.PI*i/N)+0.08*Math.cos(4*Math.PI*i/N)),sm=new Float32Array(N/2),re=new Float32Array(N),im=new Float32Array(N);
   window.__song=()=>performance.now()/1000-window.__t0;
@@ -16,7 +16,7 @@ await p.evaluate(({wav})=>{
   const fake={fftSize:N,frequencyBinCount:N/2,getByteFrequencyData(a){const e=Math.floor(window.__song()*48000);im.fill(0);for(let i=0;i<N;i++){const q=e-N+i;re[i]=q>=0&&q<n?pcm[q]*win[i]:0}fft();
     for(let k=0;k<N/2;k++){const m=Math.hypot(re[k],im[k])/N;sm[k]=0.25*sm[k]+0.75*m;const db=20*Math.log10(sm[k]+1e-12);a[k]=Math.max(0,Math.min(255,255/70*(db+100)))}}};
   actx={sampleRate:48000,state:'running',resume(){}};analyser=fake;freq=new Uint8Array(N/2);threadListen=()=>{};
-  window.__t0=performance.now()/1000;mic=true;shape='tyde';document.body.dataset.shape='tyde';paused=false;window.__blind=true;arcReset(true);
+  window.__t0=performance.now()/1000;mic=true;shape=window.__who;document.body.dataset.shape=shape;paused=false;window.__blind=true;arcReset(true);
   you.charges=1;you.echo=40;PV.lx=0;
   window.__film=document.createElement('canvas');
 },{wav});
@@ -27,7 +27,7 @@ const total=Math.round(+to*F);
 for(let i=0;i<total;i++){
   const t=(i+1)/F,show=t>=+from,st=want.findIndex(s=>Math.abs(s-t)<0.5/F);
   const r=await p.evaluate(({F,i,draw,fire,t})=>{
-    if(!window.__hooked){window.__hooked=1;const g=glScene,ry=glRays;glScene=()=>{if(window.__draw)g()};glRays=()=>{if(window.__draw)ry()}}
+    if(!window.__hooked){window.__hooked=1;const g=CARD.gl,da=g.drawArrays.bind(g);g.drawArrays=(...a)=>{if(window.__draw)da(...a)}}
     window.__draw=draw;window.__blind=false;
     if(fire){you.charges=1;focusFire(false)}
     const a=Math.round(i*1000/F),b=Math.round((i+1)*1000/F);
@@ -35,7 +35,7 @@ for(let i=0;i<total;i++){
     const RAF=window.__raf||(window.__raf={});
     window.__pass(b-a);
     let d=null;if(draw){const k=window.__film,x2=k.getContext('2d');if(k.width!==innerWidth){k.width=innerWidth;k.height=innerHeight}x2.globalCompositeOperation='source-over';x2.drawImage(c,0,0,k.width,k.height);x2.globalCompositeOperation='source-over';x2.drawImage(ec,0,0,k.width,k.height);d=k.toDataURL('image/jpeg',0.94)}
-    return {d,m:[MO.rise,MO.slam,MO.hush,MO.adlib,punch,vox,Ii,GB.ball,GB.giggle,GB.away,MOM.loudS,band[2]].map(v=>+v.toFixed(2)),n:GB.drops.length,gt:GB.t,err:GL3.ok?'':GL3.why||'lost'};
+    return {d,m:[MO.rise,MO.slam,MO.hush,MO.adlib,punch,vox,Ii,BB.wind.v,BB.band.v,BB.crown.v,MOM.loudS,band[2]].map(v=>+v.toFixed(2)),n:BB.sparks.length+cyn.shards.length,gt:BB.t+WB.t,err:cardStands(shape)?'':CARD.why||'not yet'};
   },{F,i,draw:(enc&&show)||st>=0,fire:!fired&&t>=34.5,t});
   if(t>=34.5)fired=true;
   if(i%Math.round(F*0.6)===0)log.push(t.toFixed(2)+' '+r.m.join(' ')+' n'+r.n+' gt'+r.gt.toFixed(2)+r.err);

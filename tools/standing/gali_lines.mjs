@@ -8,7 +8,7 @@ const run=(ms)=>p.evaluate((ms)=>{const d=window.__d||(window.__d=[glRays,glScen
 const pic=()=>p.evaluate(()=>{const k=document.createElement('canvas');k.width=240;k.height=135;const g=k.getContext('2d',{willReadFrequently:true});g.drawImage(c,0,0,240,135);return Array.from(g.getImageData(0,0,240,135).data)});
 const apart=(a,z)=>{let s=0;for(let i=0;i<a.length;i++)s+=Math.abs(a[i]-z[i]);return s/a.length};
 await p.evaluate(()=>document.querySelector('#shapes [data-shape=tyde]').click());await run(3000);
-say('she stands, from her button',await p.evaluate(()=>shape==='tyde'&&GL3.ok),'');
+say('she stands, from her button',await p.evaluate(()=>shape==='tyde'&&cardStands('tyde')),'');
 // still picture, one switch at a time
 const draw=()=>p.evaluate(()=>{const d=dt;dt=0;galiFrame();dt=d});
 await p.evaluate(()=>{for(let i=0;i<8;i++)gbDrop(-1+i*.3,-.5+i*.1,-.3,0,0,0,.08,1);highs=1});
@@ -21,9 +21,9 @@ await p.evaluate(()=>{you.charges=3;echoUI();window.dispatchEvent(new KeyboardEv
 const f=await p.evaluate(()=>({on:ff.on,left:you.charges,is:gbPelvy().is,swell:+GB.swell.toFixed(2)}));say('F: one stack, Pelvy inside, she swells',f.on&&f.left===2&&f.is>0.95&&f.swell>0.5,JSON.stringify(f));
 await run(19000);say('the Focus ends and gives him back',await p.evaluate(()=>!ff.on&&gbPelvy().is===0),'');
 say('a song pulse reaches her belly',await p.evaluate(()=>Math.abs(GB.node[1].vy)+Math.abs(GB.node[1].vx)>0.02),'');
-await p.evaluate(()=>{GL3.cv.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()});await new Promise(r=>setTimeout(r,300));await run(200);
-say('the card is lost: the flat Gali stands in',await p.evaluate(()=>!GL3.ok)&&!p.errs.length,p.errs.join('|'));
+await p.evaluate(()=>{CARD.gl.getExtension('WEBGL_lose_context').loseContext()});await new Promise(r=>setTimeout(r,300));await run(200);
+say('the card is lost: the flat Gali stands in',await p.evaluate(()=>!cardStands('tyde'))&&!p.errs.length,p.errs.join('|'));
 for(const s of ['bode','hinge','cyn','tyde']){await p.evaluate(s=>document.querySelector('#shapes [data-shape='+s+']').click(),s);await run(500)}
 say('all four, one after another: no page error',!p.errs.length,p.errs.slice(0,2).join('|'));
-const q=await open(b,srv.url+'/build.html',{size:{width:480,height:270},proven:true});say('no graphics card: the flat Gali, by itself',await q.evaluate(()=>!GL3.ok),'');
+const q=await open(b,srv.url+'/build.html',{size:{width:480,height:270},proven:true});say('no graphics card: the flat Gali, by itself',await q.evaluate(()=>!cardStands('tyde')),'');
 console.log(bad?bad+' FAIL':'all pass');await b.close();srv.close();process.exit(0);

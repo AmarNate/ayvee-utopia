@@ -7,7 +7,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)),
-  ROOT = path.join(HERE, '..', '..'),
+  ROOT = path.resolve(process.env.AVROOT || path.join(HERE, '..', '..')),
   LINT = (process.env.AVLINT = path.resolve(process.env.AVLINT || '/tmp/lint')),
   bin = (n) => path.join(LINT, 'node_modules', '.bin', n);
 const page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

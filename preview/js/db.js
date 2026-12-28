@@ -17,11 +17,13 @@ const AV = Object.freeze({
   PATCHES: Object.freeze([
     {
       v: 'α1.6 sketch',
-      name: 'Gali stands up',
+      name: 'Three stand up',
       day: '28 Dec 2026',
       what: [
-        'A test copy. Only Gali is new here: pick her, play a song, and tap her.',
-        'She is a body of water standing in the room, drawn by the graphics card. The lamp\u2019s light goes through her onto the floor.',
+        'A test copy. Bod-e, Gali and Wren are drawn by the graphics card now: real bodies, with real light. Tap them.',
+        'Bod-e is woven out of satin, with a light locked inside her that throws her pattern over the room. In a Focus you stand inside her.',
+        'Gali is a body of water. The lamp\u2019s light goes through her onto the floor.',
+        'Wren is the only light in a room of black stone. How he flies has not changed.',
         'The frame readout is in the Lab, under numbers.',
       ],
     },

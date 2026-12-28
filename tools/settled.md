@@ -167,3 +167,12 @@ that he kept are proven here too.
 | It opens from disk as well as from Pages | `loading_check.mjs` opens both, PC and phone; `clip_from_file.mjs`: a clip made from disk | holds |
 | Every file is asked for by its version | `files_check.mjs` | holds |
 | Nothing half-built is ever seen or pressed | `loading_check.mjs every`: files late, files lost, files that come as something else | holds |
+
+## 28 Dec 2026 · α1.6, the standing bodies (test copy)
+
+| what is settled | what proves it holds | result |
+|---|---|---|
+| Gali's sketch, the wave that stood up, is approved | `preview/`; `tools/standing/gali_lines.mjs` | holds; frames need his hands |
+| Every design direction for the embodiments from before the 3D ones is set aside; the rules may follow from how they are made now | DESIGN.md, 13. Replaces the look rows above for Bod-e (heads, lamps, wall lights, white frames) and Wren (light on the floor) | holds |
+| Bod-e and Wren in one go, then the line-up is ready; the asleep ones are for the next session | `tools/standing/bodies_lines.mjs`; NEXT.md | waits for his eyes |
+| Wren's flight stays exactly as it is | `bodies_lines.mjs`: the same spot on the screen, 600 frames, 0.00000 px apart | holds |

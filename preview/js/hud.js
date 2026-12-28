@@ -71,8 +71,11 @@ function readout() {
     '<span class="frm"> <i class="dot">&middot;</i> <i>frame</i> <b>' +
     Math.round(fps) +
     '</b> <i>fps</i>' +
-    (shape === 'bode' ? ' <i>&middot; guard</i> <b>' + GOV_NAME[GOV.q] + '</b>' : '') +
-    (shape === 'tyde' && GL3.ok ? ' <i>&middot; guard</i> <b>' + ['full', '82% of her points', '68%', '55%'][GOV.q] + '</b>' : '') +
+    (cardStands(shape)
+      ? ' <i>&middot; guard</i> <b>' + ['full', '82% as fine', '68% as fine', '55% as fine'][GOV.q] + '</b>'
+      : shape === 'bode'
+        ? ' <i>&middot; guard</i> <b>' + GOV_NAME[GOV.q] + '</b>'
+        : '') +
     '</span>' +
     (rec
       ? '<br><span class="rec"><i class="rec-dot"></i> recording</span> <i>' +
@@ -142,7 +145,11 @@ document.addEventListener('visibilitychange', async () => {
 c.addEventListener('pointerdown', (e) => {
   if (paused) return;
   trickleEarn(0.5);
-  if (shape === 'tyde' && GL3.ok) {
+  if (shape === 'bode' && cardStands('bode')) {
+    bbPoke((e.clientX - cx) / R);
+    return;
+  }
+  if (shape === 'tyde' && cardStands('tyde')) {
     gbPoke((e.clientX - cx) / R, (cy - e.clientY) / R);
     return;
   }
