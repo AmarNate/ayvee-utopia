@@ -186,7 +186,7 @@ void main() {
   }
   float halo = max(length(ro + rd * tb - uWren.xyz) - uGlow.z * 0.8, 0.0);
   if (tb < t + 0.05) col += lamp * (exp(-halo * 26.0) * 0.5 + exp(-halo * 7.0) * 0.09) * power;
-  col = tame(col * lashes()) + (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
+  col = tame(col * lashes() * nearDark()) + (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
   o = vec4(max(col, 0.0), 1.0);
   gl_FragDepth = clamp(depth, 0.0, 1.0);
 }`;

@@ -213,6 +213,8 @@ void eye(out vec3 ro, out vec3 rd) {
   ro = toWorld(vec3(0.0, 0.0, -uCam.w));
   rd = normalize(toWorld(vec3((gl_FragCoord.xy - uCam.xy) / uCam.z, uCam.w)));
 }
+/* the floor nearest the eye is the darkest: the song's own words and buttons lie over it, and have to be read */
+float nearDark() { return 1.0 - 0.78 * smoothstep(0.27, 0.07, gl_FragCoord.y / uRes.y); }
 /* the edges of sight are always a little darker */
 float lashes() {
   vec2 v = (gl_FragCoord.xy / uRes - vec2(0.5, 0.52)) * vec2(1.0, 0.86);

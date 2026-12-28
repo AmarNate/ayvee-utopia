@@ -256,7 +256,7 @@ void main() {
   vec3 air = vec3(0.0);
   for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) air += texture(uBeams, uv + vec2(i, j) * e).rgb;
   c += air / 9.0 * mix(1.0, 0.1, uRoom);
-  c = tame(c * mix(lashes(), 1.0, uRoom * 0.7)) + (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
+  c = tame(c * mix(lashes(), 1.0, uRoom * 0.7) * nearDark()) + (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
   o = vec4(max(c, 0.0), 1.0);
   gl_FragDepth = clamp(depth, 0.0, 1.0);
 }`;
