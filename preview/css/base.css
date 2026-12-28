@@ -1,0 +1,167 @@
+/* AY-VEE · THE GROUND
+   the palette and the materials, the page and the stage, the solid plates.
+   The seven stylesheets are read in the order index.html names them; a later one wins. */
+
+/* ======================================================================
+   THE PALETTE AND THE MATERIALS
+   every colour, edge, shadow and the crack are named once here and used by name below
+   ====================================================================== */
+:root {
+  --blue: #8fd6ff;
+  --blue-dim: #3f7ea3;
+  --edge: #1c3a4f;
+  --grn: #b6ff3c;
+  --shine: rgba(143, 214, 255, 0.65);
+  --rec: #ff3d66;
+  --ink: #e6f2fb;
+  --dim: #7d93a8;
+  --glow: 0 0 5px rgba(182, 255, 60, 0.9), 0 0 16px var(--shine), 0 0 34px rgba(143, 214, 255, 0.25);
+  --face: linear-gradient(180deg, #1b2b3f 0%, #121e2d 34%, #0b1421 68%, #080f19 100%);
+  --lift:
+    inset 0 1px 0 rgba(143, 214, 255, 0.2), inset 0 -1px 0 rgba(182, 255, 60, 0.1), inset 0 2px 3px rgba(255, 255, 255, 0.04),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.45), 0 2px 0 #02050a, 0 4px 9px rgba(0, 0, 0, 0.7);
+  --press:
+    inset 0 2px 8px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(143, 214, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.6);
+
+  /* α1.3.1: softer ink for what is read, not pressed; the type every readout and label wears;
+     the sunk look of a well; the lit rim of a lamp */
+  --soft: #9fb4c8;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+  --rim: rgba(143, 214, 255, 0.22);
+  --pit: #020409;
+  --sunk: inset 0 3px 9px rgba(0, 0, 0, 0.95), inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(143, 214, 255, 0.1);
+  --led: radial-gradient(circle at 40% 35%, #f1ffd0 0%, #b6ff3c 45%, #6aa814 100%);
+  --led-glow: 0 0 4px rgba(182, 255, 60, 0.95), 0 0 11px rgba(143, 214, 255, 0.7);
+  --led-off: inset 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(143, 214, 255, 0.22);
+  --sT: env(safe-area-inset-top, 0px);
+  --sB: env(safe-area-inset-bottom, 0px);
+  --crack: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='36' viewBox='0 0 230 36'%3E%3Cg fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M0 18h24l9-9 11 15 8-4 12 1 7 11 10-16 9 6 13-3 8 8 11-11 12 2 9 9h16l10 7 14-12h17' stroke='%2302040a' stroke-width='6'/%3E%3Cpath d='M0 18h24l9-9 11 15 8-4 12 1 7 11 10-16 9 6 13-3 8 8 11-11 12 2 9 9h16l10 7 14-12h17' stroke='%238fd6ff' stroke-opacity='.55' stroke-width='3.2'/%3E%3Cpath d='M0 18h24l9-9 11 15 8-4 12 1 7 11 10-16 9 6 13-3 8 8 11-11 12 2 9 9h16l10 7 14-12h17' stroke='%23b6ff3c' stroke-width='1.2'/%3E%3Cpath d='M44 24l-6 9M83 22l7 7M132 14l4-10M176 24l5 9' stroke='%2302040a' stroke-width='3.5'/%3E%3Cpath d='M44 24l-6 9M83 22l7 7M132 14l4-10M176 24l5 9' stroke='%238fd6ff' stroke-opacity='.5' stroke-width='1.6'/%3E%3Cpath d='M44 24l-6 9M83 22l7 7M132 14l4-10M176 24l5 9' stroke='%23b6ff3c' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='%23e6ffb0'%3E%3Ccircle cx='33' cy='9' r='1.9'/%3E%3Ccircle cx='101' cy='9' r='1.9'/%3E%3Ccircle cx='151' cy='4' r='1.6'/%3E%3Ccircle cx='206' cy='29' r='1.6'/%3E%3C/g%3E%3Cg fill='%238fd6ff'%3E%3Ccircle cx='71' cy='22' r='1.3'/%3E%3Ccircle cx='172' cy='24' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ======================================================================
+   THE PAGE AND THE STAGE
+   the two canvases fill the window: #c is the stage, #echo is Pelvy's layer over it
+   ====================================================================== */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* α1.5.2: in Calm the stage's own light is turned down (cheap: the card only mixes it with the black behind) */
+body.calm #c,
+body.calm #echo {
+  opacity: 0.6;
+}
+
+/* α1.3: Pelvy's layer, added over the stage like light */
+#echo {
+  pointer-events: none;
+  mix-blend-mode: screen;
+  mix-blend-mode: plus-lighter;
+}
+
+.hide {
+  display: none !important;
+}
+
+/* the block of drawn shapes at the top of the page: it takes no room */
+#ink {
+  position: absolute;
+}
+
+/* ======================================================================
+   THE PLATES
+   the solid machined panels: cards, the tour, the message bubble. whatever has to be read
+   over a darkened stage stays solid
+   ====================================================================== */
+.plate {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 6px 16px;
+  background:
+    radial-gradient(140px 60px at 0 0, rgba(143, 214, 255, 0.08), transparent 72%) padding-box,
+    linear-gradient(160deg, rgba(15, 26, 43, 0.94) 0%, rgba(9, 16, 25, 0.94) 45%, rgba(6, 10, 17, 0.95) 100%) padding-box,
+    linear-gradient(
+        135deg,
+        rgba(143, 214, 255, 0.65) 0%,
+        rgba(28, 58, 79, 0.6) 32%,
+        rgba(10, 20, 32, 0.95) 58%,
+        rgba(182, 255, 60, 0.45) 100%
+      )
+      border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -18px 30px rgba(0, 0, 0, 0.4),
+    0 18px 36px rgba(0, 0, 0, 0.7),
+    0 2px 0 rgba(2, 5, 10, 0.9);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.plate::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 4px 13px;
+  border: 1px solid rgba(143, 214, 255, 0.1);
+  pointer-events: none;
+}
+
+.plate.cr::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  width: 170px;
+  height: 36px;
+  top: -13px;
+  left: 18px;
+  opacity: 0.85;
+  transform: scale(0.7);
+  transform-origin: 0 50%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 86%, transparent);
+  background: var(--crack) no-repeat;
+  filter: drop-shadow(0 0 3px rgba(143, 214, 255, 0.45)) drop-shadow(0 0 1px rgba(182, 255, 60, 0.6));
+}
+
+/* mirrored, on the right. it turns around its own middle, so it never reaches past the plate's edge
+   (past the edge, a card that can scroll would grow a sideways scroll bar) */
+.plate.cr.r::before {
+  left: auto;
+  right: -8px;
+  transform: scale(-0.7, 0.7);
+  transform-origin: 50% 50%;
+}
+
+.plate.cr.b::before {
+  top: auto;
+  bottom: -13px;
+}
+
+/* the last line: this file came, and came whole (index.html looks for it) */
+:root {
+  --in-base: 1;
+}

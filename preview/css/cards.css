@@ -1,0 +1,533 @@
+/* AY-VEE · THE CARDS
+   the first visit, the guide, Tell Nate, the ?; the tour; slide-away; hiding the HUD; the drop target; the clip plate.
+   The seven stylesheets are read in the order index.html names them; a later one wins. */
+
+/* ======================================================================
+   SHEETS AND CARDS
+   the first-visit card, the guide, Tell Nate, the ? card
+   ====================================================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 4, 8, 0.8);
+  z-index: 105; /* α1.5.2: over the home, where what's new opens too */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.card {
+  max-width: 420px;
+  width: 100%;
+  padding: 20px 20px 16px;
+  line-height: 1.5;
+  max-height: 88vh;
+  overflow: auto;
+}
+
+/* the first-visit card opens with his mark, seated, and the trace into the name */
+.card-head {
+  display: flex;
+  align-items: center;
+  margin: 0 0 14px;
+}
+
+.card-head .seat {
+  width: 44px;
+  height: 44px;
+}
+
+.card-head .rune {
+  width: 30px;
+  height: 38px;
+}
+
+.card-head .lead {
+  width: 30px;
+  height: 18px;
+  margin: 0 4px 0 1px;
+}
+
+.card-head .sub {
+  margin: 0 0 5px;
+}
+
+.card-head h1 {
+  margin: 0;
+  line-height: 1;
+}
+
+.card h1 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  color: var(--blue);
+  letter-spacing: 0.04em;
+}
+
+.card h1 span {
+  color: var(--grn);
+  text-shadow: 0 0 8px rgba(182, 255, 60, 0.5);
+}
+
+.card p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.card .sub {
+  color: var(--grn);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+
+.row2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.sw {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  margin-top: 3px;
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* the colour swatches in the guide: "color" is the glow, "background" is the fill */
+.sw.sw-lime {
+  color: #b6ff3c;
+  background: #b6ff3c;
+}
+
+.sw.sw-pelvy {
+  color: #8fd6ff;
+  background: #0b1320;
+}
+
+.sw.sw-hingez {
+  color: #b45cff;
+  background: #0b0d12;
+}
+
+.sw.sw-green {
+  color: #3cff6e;
+  background: #3cff6e;
+}
+
+.sw.sw-red {
+  color: #ff3b3b;
+  background: #ff3b3b;
+}
+
+.sw.sw-gold {
+  color: #ffd23f;
+  background: #ffd23f;
+}
+
+.sw.sw-orange {
+  color: #ff8a1f;
+  background: #ff8a1f;
+}
+
+.sw.sw-cyan {
+  color: #19e6ff;
+  background: #19e6ff;
+}
+
+.sw.sw-blue {
+  color: #4d7bff;
+  background: #4d7bff;
+}
+
+.sw.sw-violet {
+  color: #b45cff;
+  background: #b45cff;
+}
+
+.sw.sw-white {
+  color: #fff;
+  background: #fff;
+}
+
+.sw.sw-spark {
+  color: #ffd23f;
+  background: #fff;
+}
+
+.sw.sw-edge {
+  color: #fff;
+  background: #000;
+}
+
+.card .big {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 46px;
+  font-size: 15px;
+}
+
+.card .big.go {
+  border-color: rgba(182, 255, 60, 0.5);
+  color: #0a1404;
+  background: linear-gradient(180deg, #e4ff9a, #b6ff3c 50%, #7fc51c);
+  text-shadow: none;
+}
+
+.tindex {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 12px;
+}
+
+.tindex button {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  text-align: left;
+  border-left: 3px solid var(--blue-dim);
+  padding: 8px 12px;
+  font-size: 13px;
+  min-height: 0;
+}
+
+.tindex button b {
+  color: var(--grn);
+  font-size: 11px;
+  min-width: 16px;
+}
+
+/* the guide: its Take the tour button and its index title */
+#legend [data-tourgo] {
+  margin: 0 0 6px;
+}
+
+#legend .lbl {
+  margin-top: 10px;
+}
+
+/* Tell Nate: the writing box and its row of three buttons */
+#tellWhat {
+  width: 100%;
+  height: 110px;
+  background: var(--pit);
+  color: var(--ink);
+  border: 1px solid var(--rim);
+  border-radius: 4px 11px;
+  box-shadow: var(--sunk);
+  padding: 10px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.tell-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tell-row button {
+  flex: 1;
+}
+
+/* the ? card */
+#helpText {
+  font-size: 14px;
+}
+
+/* ======================================================================
+   THE TOUR
+   the spotlight, the card beside it, and the pulse the guide index gives a control
+   ====================================================================== */
+.tour-spot {
+  position: fixed;
+  z-index: 95;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 9999px rgba(2, 4, 8, 0.8),
+    0 0 0 1.5px var(--grn),
+    0 0 10px 1px rgba(182, 255, 60, 0.55),
+    0 0 26px 4px var(--shine);
+  transition:
+    top 0.28s,
+    left 0.28s,
+    width 0.28s,
+    height 0.28s;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 96;
+  width: min(350px, 92vw);
+  padding: 14px 16px 12px;
+}
+
+.tour-card .ts {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grn);
+  font-weight: 800;
+}
+
+.tour-card .th {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--blue);
+  margin: 5px 0 4px;
+}
+
+.tour-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+
+.tour-card .tb {
+  display: flex;
+  gap: 6px;
+}
+
+.tour-card [data-tour='skip'] {
+  margin-left: auto;
+}
+
+@keyframes pulseR {
+  0% {
+    box-shadow: 0 0 0 0 rgba(182, 255, 60, 0.9);
+  }
+
+  100% {
+    box-shadow: 0 0 0 18px rgba(182, 255, 60, 0);
+  }
+}
+
+.pulse {
+  animation: pulseR 1.2s ease-out 2;
+}
+
+/* ======================================================================
+   SLIDE-AWAY
+   α1.3: every pane has a small arrow that slides it off to its edge; a tab stays at the edge to slide it back
+   ====================================================================== */
+.slideBtn {
+  position: absolute;
+  top: -8px;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--blue);
+  background: linear-gradient(180deg, #1b2b3f, #080f19);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+  z-index: 6;
+  opacity: 0.6;
+}
+
+.slideBtn:hover,
+.slideBtn:focus-visible {
+  opacity: 1;
+}
+
+.slideBtn.at-r {
+  right: -8px;
+}
+
+.slideBtn.at-l {
+  left: -8px;
+}
+
+.slid {
+  transition:
+    transform 0.35s cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 0.35s;
+  opacity: 0;
+  pointer-events: none;
+  animation: none !important;
+}
+
+.unslid {
+  transition:
+    transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.35s;
+}
+
+.slid.to-l {
+  transform: translateX(calc(-100% - 40px));
+}
+
+.slid.to-r {
+  transform: translateX(calc(100% + 40px));
+}
+
+.slid.to-b {
+  transform: translateY(calc(100% + 40px));
+}
+
+.slid.to-t {
+  transform: translateY(calc(-100% - 40px));
+}
+
+.slideTab {
+  position: fixed;
+  z-index: 7;
+  min-height: 0;
+  padding: 0;
+  color: var(--blue);
+  opacity: 0.7;
+}
+
+.slideTab:hover {
+  opacity: 1;
+}
+
+.slideTab.e-l,
+.slideTab.e-r {
+  width: 16px;
+  height: 46px;
+}
+
+.slideTab.e-b,
+.slideTab.e-t {
+  width: 46px;
+  height: 16px;
+}
+
+.slideTab.e-l {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.slideTab.e-r {
+  right: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+.slideTab.e-b {
+  bottom: calc(2px + var(--sB));
+  border-radius: 8px 8px 0 0;
+}
+
+.slideTab.e-t {
+  top: calc(2px + var(--sT));
+  border-radius: 0 0 8px 8px;
+}
+
+body.hud-off .slideTab {
+  display: none;
+}
+
+.measuring {
+  transition: none !important;
+}
+
+/* inside the songs column, which clips anything past its edge */
+#track .slideBtn {
+  top: 6px;
+  left: auto;
+  right: 6px;
+}
+
+/* ======================================================================
+   HIDING THE HUD
+   Hide (H) and Immerse (I): everything goes, one small tab stays as the way back
+   ====================================================================== */
+#hudTab {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(8px + var(--sB));
+  z-index: 6;
+  padding: 5px 14px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  opacity: 0.45;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  color: var(--blue);
+  cursor: pointer;
+}
+
+#hudTab:hover {
+  opacity: 1;
+}
+
+body:not(.hud-off) #hudTab {
+  display: none;
+}
+
+body.hud-off #title,
+body.hud-off #meter,
+body.hud-off #read,
+body.hud-off #rail,
+body.hud-off #side,
+body.hud-off #tools {
+  display: none !important;
+}
+
+body.immersed #hudTab {
+  opacity: 0.12;
+}
+
+/* ======================================================================
+   DROP TARGET
+   what the window shows while songs are dragged over it
+   ====================================================================== */
+body.drop::after {
+  content: 'drop the songs';
+  position: fixed;
+  inset: 14px;
+  z-index: 110; /* α1.5.2: over the home too */
+  display: grid;
+  place-items: center;
+  border-radius: 10px 28px;
+  border: 2px dashed var(--grn);
+  background: rgba(3, 6, 10, 0.7);
+  color: var(--grn);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  text-shadow: 0 0 12px rgba(182, 255, 60, 0.7);
+}
+
+/* ======================================================================
+   CLIP
+   the small red plate while a video clip is recording
+   ====================================================================== */
+#clipDot {
+  display: none;
+  position: fixed;
+  top: calc(14px + var(--sT));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffd0da;
+  letter-spacing: 0.08em;
+}
+
+body.clipping #clipDot {
+  display: block;
+}
+
+/* the last line: this file came, and came whole (index.html looks for it) */
+:root {
+  --in-cards: 1;
+}

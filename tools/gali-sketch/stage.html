@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000;overflow:hidden">
+<canvas id="c" style="position:absolute;inset:0"></canvas><canvas id="echo" style="position:absolute;inset:0;display:none"></canvas>
+<script>
+/* the film's own stage: Ay-Vee's canvas and maths, and the few values gali-body.js reads, set by hand per frame */
+let seed=7;Math.random=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+window.__noGuard=true;
+</script>
+<script src="/js/stage.js"></script>
+<script>
+let dt=1/30,punch=0,vox=0,synth=0,highs=0,Ii=0,calm=false,hostFade2=0;
+const MO={rise:0,slam:0,hush:0,adlib:0};let pulsePeriod=0.6;const pulseLive=()=>true;
+let ff={on:false,t:0,dur:20,shape:null},FF={g:0,b:0,w:0,k:0};const GOV={q:0};
+const LY={gwater:1,gfish:1,gfoam:1,gflowers:1,glights:1,glints:1,pelvy:1};
+const smooth01=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
+const TCOLS=[[25,230,255],[77,123,255],[180,92,255],[60,255,110]];
+const pelvyCol=()=>[42,212,255];function renderTyde(){}
+</script>
+<script src="/js/gali-light.js"></script><script src="/js/gali-body.js"></script>

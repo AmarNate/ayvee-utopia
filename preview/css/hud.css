@@ -1,0 +1,1486 @@
+/* AY-VEE · THE HUD
+   the Eclipse (α1.4): veils, lenses, the disc, the queue, Pelvy, on every screen.
+   The seven stylesheets are read in the order index.html names them; a later one wins. */
+
+/* ======================================================================
+   α1.4 · ECLIPSE
+   the HUD is drawn from what Ay-Vee is now: vessels (VeilAcute CurVessels) that curve to hold the light.
+   panels are blades of veil, one straight edge and one curve ending in pinned points; buttons are lenses
+   (two arcs meeting in points); the song sits in a dark disc eclipsed by a crescent of light.
+   the live colour is whoever is on the stage (--live). the curves bow with the bass, a pulse runs the edges
+   with the voice, the pins glint with the highs. on release (Focus) every curve goes acute and the rest goes dark.
+   ====================================================================== */
+:root {
+  --live: #62f58a;
+  --live-rgb: 98, 245, 138;
+  --thr: #ead8f2;
+  --veil: rgba(9, 4, 12, 0.86);
+  --vdim: #9a8fa8;
+  --vink: #f3eef8;
+  --lens: polygon(
+    0% 50%,
+    7.1% 33.8%,
+    14.3% 23.3%,
+    21.4% 14.9%,
+    28.6% 8.4%,
+    35.7% 3.8%,
+    42.9% 0.9%,
+    50% 0%,
+    57.1% 0.9%,
+    64.3% 3.8%,
+    71.4% 8.4%,
+    78.6% 14.9%,
+    85.7% 23.3%,
+    92.9% 33.8%,
+    100% 50%,
+    92.9% 66.2%,
+    85.7% 76.7%,
+    78.6% 85.1%,
+    71.4% 91.6%,
+    64.3% 96.2%,
+    57.1% 99.1%,
+    50% 100%,
+    42.9% 99.1%,
+    35.7% 96.2%,
+    28.6% 91.6%,
+    21.4% 85.1%,
+    14.3% 76.7%,
+    7.1% 66.2%
+  );
+}
+
+body[data-shape='tyde'] {
+  --live: #2ad4ff;
+  --live-rgb: 42, 212, 255;
+}
+
+body[data-shape='hinge'] {
+  --live: #b07bff;
+  --live-rgb: 176, 123, 255;
+}
+
+body[data-shape='cyn'] {
+  --live: #ff8a2a;
+  --live-rgb: 255, 138, 42;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  color: var(--vink);
+}
+
+#hud > * {
+  pointer-events: auto;
+}
+
+body.hud-off #hud {
+  display: none !important;
+}
+
+.blade {
+  position: absolute;
+}
+
+.blade > .vsvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.vsvg .fill {
+  fill: var(--veil);
+}
+
+.vsvg .edge {
+  fill: none;
+  stroke: var(--thr);
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+
+.vsvg .vpulse {
+  fill: none;
+  stroke: var(--live);
+  stroke-width: 1.6;
+  stroke-dasharray: 40 900;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--live));
+}
+
+.vsvg .pin {
+  fill: var(--thr);
+}
+
+.vsvg .pinglow {
+  fill: var(--live);
+}
+
+.lbl,
+#hud .lbl {
+  font:
+    600 10px/1 system-ui,
+    sans-serif;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--vdim);
+  margin: 0;
+}
+
+/* a lens: every button of the HUD. two arcs meeting in points; its edge is a second lens behind it */
+#hud button {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  height: 32px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--vink);
+  font:
+    650 13px/1 system-ui,
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-shadow: none;
+}
+
+#hud button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--lens);
+  background: rgba(234, 216, 242, 0.34);
+  z-index: -2;
+}
+
+#hud button::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--lens);
+  background: linear-gradient(180deg, #160a1c, #07030a);
+  z-index: -1;
+}
+
+#hud button:hover::before {
+  background: rgba(234, 216, 242, 0.6);
+}
+
+#hud button:active {
+  transform: translateY(1px);
+}
+
+#hud button.on,
+#hud button.charged {
+  color: var(--live);
+  text-shadow: 0 0 8px rgba(var(--live-rgb), 0.7);
+}
+
+#hud button.on::before,
+#hud button.charged::before {
+  background: var(--live);
+  filter: drop-shadow(0 0 6px var(--live));
+}
+
+#hud button.on::after,
+#hud button.charged::after {
+  background: linear-gradient(180deg, rgba(var(--live-rgb), 0.22), rgba(var(--live-rgb), 0) 80%), #06040a;
+}
+
+#hud button.live {
+  color: #ffd0da;
+}
+
+#hud button.live::before {
+  background: var(--rec);
+  filter: drop-shadow(0 0 6px var(--rec));
+}
+
+#hud button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#hud button:focus-visible {
+  outline: none;
+}
+
+#hud button:focus-visible::before {
+  background: var(--thr);
+}
+
+#hud .ic {
+  width: 14px;
+  height: 14px;
+}
+
+/* small round dots in the title: the guide, Tell Nate, Immerse on the phone */
+#hud .dotb {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--vdim);
+}
+
+#hud .dotb::before,
+#hud .dotb::after {
+  clip-path: circle(50%);
+}
+
+#hud .dotb::after {
+  inset: 1px;
+}
+
+.phone-only {
+  display: none !important;
+}
+
+/* the title */
+#title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 28px;
+}
+
+#title .rune {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 5px rgba(155, 92, 255, 0.6));
+}
+
+#title .wm b {
+  display: block;
+  font:
+    700 24px/1 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--thr);
+}
+
+#title .wm .room {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--vdim);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+#title .wm .room i {
+  font-style: normal;
+  color: var(--live);
+}
+
+#title .tdots {
+  display: flex;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+/* the embodiments */
+#rail {
+  padding: 34px 26px 0 30px;
+}
+
+#rail .lbl {
+  margin-bottom: 14px;
+}
+
+#shapes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#shapes button {
+  justify-content: flex-start;
+  height: auto;
+  padding: 11px 14px 11px 34px;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: normal;
+  display: block;
+}
+
+#shapes button::before,
+#shapes button::after {
+  display: none;
+}
+
+#shapes button i {
+  position: absolute;
+  left: 14px;
+  top: 17px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+#shapes button[data-shape='bode'] i {
+  background: #62f58a;
+}
+
+#shapes button[data-shape='tyde'] i {
+  background: #2ad4ff;
+}
+
+#shapes button[data-shape='hinge'] i {
+  background: #b07bff;
+}
+
+#shapes button[data-shape='cyn'] i {
+  background: #ff8a2a;
+}
+
+#shapes button small {
+  display: none;
+  font: 400 12px/1.3 system-ui;
+  color: var(--vdim);
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+
+#shapes button.on {
+  color: var(--live);
+  font-size: 21px;
+  font-weight: 750;
+}
+
+#shapes button.on i {
+  box-shadow: 0 0 10px currentColor;
+  background: var(--live) !important;
+}
+
+#shapes button.on small {
+  display: block;
+}
+
+/* α1.5: Hingez is still being made: a small tag on his card (Nate, 23 Nov) */
+#shapes .wip {
+  font: 650 9.5px/1 var(--mono);
+  font-style: normal;
+  letter-spacing: 0.06em;
+  color: #d9c4ff;
+  background: rgba(176, 123, 255, 0.16);
+  border: 1px solid rgba(176, 123, 255, 0.8);
+  border-radius: 3px;
+  padding: 3px 5px;
+  margin-left: 8px;
+  vertical-align: 2px;
+  box-shadow: 0 0 8px rgba(176, 123, 255, 0.35);
+  animation: wipGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes wipGlow {
+  50% {
+    box-shadow: 0 0 14px rgba(176, 123, 255, 0.7);
+  }
+}
+
+#wipNote {
+  position: absolute;
+  left: 28px;
+  right: 24px;
+  margin: 0;
+  padding: 10px 12px;
+  font: 12.5px/1.4 system-ui;
+  color: var(--ink);
+  background: rgba(20, 10, 34, 0.92);
+  border: 1px solid rgba(176, 123, 255, 0.8);
+  border-radius: 6px;
+  box-shadow:
+    0 0 18px rgba(176, 123, 255, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  z-index: 4;
+}
+
+#wipNote b {
+  color: #d9c4ff;
+}
+
+#wipNote.show {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #shapes .wip {
+    animation: none;
+  }
+}
+
+#shapes button.on::before {
+  display: block;
+  clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 3% 50%);
+  background: var(--live);
+  filter: drop-shadow(0 0 6px var(--live));
+}
+
+#shapes button.on::after {
+  display: block;
+  clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 3% 50%);
+  background: linear-gradient(90deg, rgba(var(--live-rgb), 0.16), rgba(var(--live-rgb), 0) 85%), #07030a;
+}
+
+#shapes .lbl-asleep {
+  margin: 18px 0 6px;
+  color: #5d5368;
+}
+
+#shapes button.soon {
+  display: inline-flex;
+  padding: 4px 12px 4px 24px;
+  font-size: 12px;
+  color: #6d6278;
+  font-weight: 500;
+}
+
+#shapes button.soon i {
+  top: 9px;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  background: none !important;
+  border: 1px solid #5d5368;
+}
+
+#shapes button.soon small {
+  display: none !important;
+}
+
+#layersBtn {
+  margin-top: 18px;
+}
+
+/* the ears: four strings bowing with each band */
+#meter {
+  padding: 26px 30px 0 70px;
+}
+
+#meter .bhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#meterState {
+  font: 600 10px/1 system-ui;
+  letter-spacing: 0.3em;
+  color: var(--vdim);
+}
+
+#meterState.live {
+  color: var(--live);
+}
+
+#moreBtn.earsBtn {
+  display: flex;
+  gap: 14px;
+  height: auto;
+  padding: 12px 0 6px;
+  background: none;
+  cursor: default;
+}
+
+#moreBtn.earsBtn::before,
+#moreBtn.earsBtn::after {
+  display: none;
+}
+
+.strings b {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 46px;
+}
+
+.strings b svg {
+  width: 40px;
+  height: 64px;
+  overflow: visible;
+}
+
+.strings b i {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.strings b em {
+  font: 400 11px/1 system-ui;
+  font-style: normal;
+  color: var(--vdim);
+  margin-top: 6px;
+}
+
+#meter .erow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+#sensBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--vdim);
+}
+
+#sensBar input {
+  min-width: 0;
+}
+
+/* α1.5 · the Thread button: held, it listens (record red); lit in the live colour while the thread plays;
+   a small dot when this song has a thread */
+#threadBtn {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#threadBtn.live {
+  color: var(--rec);
+  text-shadow: 0 0 8px rgba(255, 61, 102, 0.6);
+}
+
+#threadBtn .tdot {
+  position: absolute;
+  right: 7px;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 5px var(--live);
+  display: none;
+}
+
+#threadBtn.known .tdot {
+  display: block;
+}
+
+#sensBar .vol-tag {
+  color: var(--vdim);
+}
+
+#sensV,
+#volV,
+#volPV {
+  font:
+    500 12px/1 ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--live);
+  min-width: 28px;
+}
+
+#hud .qm {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 11px;
+}
+
+#hud .qm::before,
+#hud .qm::after {
+  clip-path: circle(50%);
+}
+
+/* a drawn slider: a thread, the lit part, a needle */
+#hud input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 60px;
+  height: 18px;
+  background:
+    linear-gradient(var(--live), var(--live)) 0 50% / var(--fill, 50%) 2px no-repeat,
+    linear-gradient(rgba(234, 216, 242, 0.2), rgba(234, 216, 242, 0.2)) 0 50% / 100% 2px no-repeat;
+  filter: drop-shadow(0 0 3px rgba(var(--live-rgb), 0.5));
+  cursor: pointer;
+}
+
+#hud input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 4px;
+  height: 16px;
+  border-radius: 1px;
+  background: var(--vink);
+  box-shadow: 0 0 6px var(--live);
+}
+
+#hud input[type='range']::-moz-range-thumb {
+  width: 4px;
+  height: 16px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--vink);
+}
+
+/* the disc: the song, eclipsed by a crescent of light whose arc is the seek */
+#transport {
+  text-align: center;
+}
+
+#transport .discsvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: -1;
+}
+
+#transport .discsvg .disc {
+  fill: rgba(5, 2, 8, 0.95);
+}
+
+#transport .discsvg .track0 {
+  fill: none;
+  stroke: rgba(234, 216, 242, 0.16);
+  stroke-width: 3;
+}
+
+#transport .discsvg .played {
+  fill: none;
+  stroke: var(--live);
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 6px var(--live));
+}
+
+#transport .discsvg .head {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px var(--live));
+}
+
+#transport .discsvg .cres {
+  fill: rgba(var(--live-rgb), 0.05);
+  stroke: rgba(234, 216, 242, 0.22);
+}
+
+#miniSeek {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  cursor: pointer;
+  z-index: 0;
+  background: none;
+  border: 0;
+}
+
+#miniFill {
+  display: none;
+}
+
+#nowBar {
+  display: block;
+  font:
+    650 26px/1.1 system-ui,
+    sans-serif;
+  color: var(--vink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#nowBy {
+  display: block;
+  font: 400 12px/1 system-ui;
+  color: var(--vdim);
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#nowTime {
+  display: block;
+  font:
+    500 11.5px/1 ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--vdim);
+  margin-top: 6px;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#transport .tctl {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#transport .tctl > * {
+  pointer-events: auto;
+}
+
+#playTrack {
+  width: 62px;
+  height: 62px !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+}
+
+#playTrack::before,
+#playTrack::after {
+  clip-path: circle(50%) !important;
+}
+
+#playTrack .ic {
+  width: 20px;
+  height: 20px;
+  color: var(--live);
+  filter: drop-shadow(0 0 5px var(--live));
+}
+
+#playTrack::before {
+  background: var(--live) !important;
+  filter: drop-shadow(0 0 7px var(--live));
+}
+
+#playTrack::after {
+  background: radial-gradient(circle, rgba(var(--live-rgb), 0.2), rgba(var(--live-rgb), 0) 75%), #05080a !important;
+}
+
+#prevBtn,
+#nextBtn {
+  width: 52px;
+  padding: 0 !important;
+}
+
+#repeatBtn {
+  font-size: 12px !important;
+  color: var(--vdim) !important;
+}
+
+#transport .vol.inbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--vdim);
+  position: relative;
+  z-index: 2;
+}
+
+/* the queue: the next songs curving away from the disc in an acute arc. every row is a song you can tap */
+#track {
+  display: flex;
+  flex-direction: column;
+}
+
+#track .qhead {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 6px 8px;
+}
+
+#track .qhead .lbl {
+  margin-right: auto;
+}
+
+#track .filebtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 14px;
+  font: 650 12px/1 system-ui;
+  color: var(--vink);
+  cursor: pointer;
+  isolation: isolate;
+}
+
+#track .filebtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--lens);
+  background: rgba(234, 216, 242, 0.34);
+  z-index: -2;
+}
+
+#track .filebtn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--lens);
+  background: #0b0510;
+  z-index: -1;
+}
+
+#track .filebtn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 0;
+}
+
+#track .qhead button {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+#queue {
+  flex: 1;
+  margin: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column-reverse;
+  scrollbar-width: none;
+  font-family: inherit;
+  mask-image: linear-gradient(to top, #000 82%, transparent);
+}
+
+#queue::-webkit-scrollbar {
+  display: none;
+}
+
+#queue .qempty {
+  color: var(--vdim);
+  font-size: 13px;
+  text-align: right;
+  padding: 10px;
+}
+
+.qrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 8px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.15s;
+  touch-action: pan-y;
+}
+
+.qrow:hover {
+  background: rgba(234, 216, 242, 0.05);
+}
+
+.qrow .qg {
+  color: #5d5368;
+  font-size: 13px;
+  letter-spacing: -2px;
+  cursor: grab;
+  padding: 4px 2px;
+  touch-action: none;
+}
+
+.qrow .qn {
+  width: 18px;
+  text-align: right;
+  font:
+    500 11px/1 ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--vdim);
+}
+
+.qrow .qt {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.qrow .qt small {
+  color: var(--vdim);
+  font-size: 12px;
+  margin-left: 7px;
+}
+
+.qrow .qx {
+  color: #6d6278;
+  font-size: 17px;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+.qrow .qx:hover {
+  color: var(--vink);
+}
+
+.qrow.cur {
+  background: linear-gradient(90deg, transparent, rgba(var(--live-rgb), 0.14));
+}
+
+.qrow.cur .qt,
+.qrow.cur .qn {
+  color: var(--live);
+}
+
+.qrow.cur .qn::before {
+  content: '\25B8 ';
+}
+
+.qrow.dragging {
+  opacity: 0.5;
+}
+
+.qrow.dropAbove {
+  box-shadow: 0 -2px 0 var(--live);
+}
+
+#track .urlrow {
+  display: none;
+  gap: 8px;
+  padding: 6px;
+}
+
+#track.linking .urlrow {
+  display: flex;
+}
+
+#url {
+  flex: 1;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.5);
+  border: 0;
+  border-bottom: 1px solid rgba(234, 216, 242, 0.25);
+  color: var(--vink);
+  font: 13px system-ui;
+  padding: 8px 6px;
+}
+
+#now {
+  display: none;
+}
+
+/* the heart: Pelvy's stacks, the Focus crescent, the Echoes */
+#pelvy {
+  display: block;
+}
+
+#pelvy .cressvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#pelvy .cressvg .cr {
+  fill: rgba(var(--live-rgb), 0.08);
+  stroke: rgba(var(--live-rgb), 0.45);
+  stroke-width: 1.4;
+}
+
+#pelvy.charged .cressvg .cr {
+  fill: rgba(var(--live-rgb), 0.16);
+  stroke: var(--live);
+  filter: drop-shadow(0 0 8px var(--live));
+}
+
+#focusBtn {
+  position: absolute !important;
+  font: 800 15px/1 system-ui !important;
+  letter-spacing: 0.24em !important;
+  color: var(--live) !important;
+}
+
+#focusBtn::before,
+#focusBtn::after {
+  display: none !important;
+}
+
+#focusBtn:disabled {
+  color: #8d998f !important;
+  opacity: 1;
+}
+
+#pips {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+}
+
+#pips s {
+  display: block;
+  width: 14px;
+  height: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: polygon(50% 0, 100% 100%, 50% 72%, 0 100%);
+  background: rgba(234, 216, 242, 0.25);
+}
+
+#pips s.f {
+  background: var(--live);
+  filter: drop-shadow(0 0 4px var(--live));
+}
+
+#pelvy .pn {
+  position: absolute;
+  font: 650 12px/1 system-ui;
+  letter-spacing: 0.08em;
+  color: var(--vink);
+}
+
+#pelvy .pmeta {
+  position: absolute;
+  font: 400 11.5px/1 system-ui;
+  color: var(--vdim);
+  white-space: nowrap;
+}
+
+#echoTrack {
+  position: absolute;
+  height: 2px;
+  background: rgba(234, 216, 242, 0.18);
+}
+
+#echoFill {
+  display: block;
+  height: 100%;
+  background: var(--live);
+  box-shadow: 0 0 6px var(--live);
+}
+
+/* α1.5: full, he can't sit still (it used to be a tremble, which read as nerves): little eager hops */
+#pelvy.full .cressvg {
+  animation: eager 0.9s ease-in-out infinite;
+}
+
+@keyframes eager {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  30% {
+    transform: translateY(-3px);
+  }
+
+  45% {
+    transform: none;
+  }
+
+  60% {
+    transform: translateY(-1.5px);
+  }
+}
+
+/* the screen: Clip and its length, Immerse */
+#tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px 0 80px;
+}
+
+#tools .clen {
+  display: flex;
+  gap: 2px;
+}
+
+#tools .clen button {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--vdim);
+}
+
+#tools .clen button::before,
+#tools .clen button::after {
+  display: none;
+}
+
+#tools .clen button.on {
+  color: var(--live);
+  box-shadow: inset 0 -1px 0 var(--live);
+}
+
+#clipBtn .rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rec);
+  box-shadow: 0 0 6px var(--rec);
+  display: inline-block;
+}
+
+/* the panels that open beside their owners: Layers by the embodiments, the Lab by the ears */
+#layersPanel,
+#lab {
+  display: none;
+}
+
+#layersPanel.open,
+#lab.open {
+  display: block;
+}
+
+#layersPanel .in,
+#lab .in {
+  position: relative;
+  padding: 26px 26px 22px;
+}
+
+#layersPanel .head,
+#lab .head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+#layersPanel .trace,
+#lab .trace {
+  flex: 1;
+  height: 1px;
+  background: rgba(234, 216, 242, 0.15);
+}
+
+#layersPanel .note,
+#lab .note {
+  font-size: 11px;
+  color: var(--vdim);
+}
+
+#layerList {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+#hud .row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#lab .well {
+  font-size: 12px;
+  color: var(--vdim);
+  background: rgba(0, 0, 0, 0.45);
+  padding: 10px;
+}
+
+#read {
+  position: absolute;
+}
+
+/* the slide-away arrows and their see-through tabs */
+#hud .slideBtn {
+  position: absolute;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  opacity: 0.5;
+  color: var(--vdim);
+  z-index: 4;
+}
+
+#hud .slideBtn.at-r {
+  right: 8px;
+  left: auto;
+}
+
+#hud .slideBtn.at-l {
+  left: 8px;
+  right: auto;
+}
+
+#pelvy {
+  pointer-events: none !important;
+}
+
+#pelvy > button,
+#pelvy > .pips,
+#pelvy > .slideBtn {
+  pointer-events: auto;
+}
+
+#hud .slideBtn::before,
+#hud .slideBtn::after {
+  clip-path: circle(50%);
+}
+
+.slideTab {
+  background: rgba(234, 216, 242, 0.08) !important;
+  border: 1px solid rgba(234, 216, 242, 0.25) !important;
+  box-shadow: none !important;
+  color: var(--thr) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* release: every curve goes acute (drawn by the script), the HUD goes dark, only Focus burns */
+#hud > * {
+  transition: opacity 0.6s ease;
+}
+
+body.release #hud > *:not(#pelvy) {
+  opacity: 0.32;
+}
+
+body.release .vsvg .edge {
+  stroke: #fff;
+  stroke-opacity: 0.9;
+  filter: drop-shadow(0 0 4px #fff);
+}
+
+body.release .vsvg .fill {
+  fill: rgba(2, 0, 3, 0.96);
+}
+
+body.release #pelvy .cressvg .cr {
+  fill: rgba(var(--live-rgb), 0.3);
+  stroke: #eaffd8;
+  filter: drop-shadow(0 0 14px var(--live));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vsvg .vpulse {
+    display: none;
+  }
+
+  #pelvy.full .cressvg {
+    animation: none;
+  }
+}
+
+/* the message bubble */
+#msg {
+  position: fixed;
+  left: 50%;
+  top: calc(24px + var(--sT));
+  transform: translateX(-50%);
+  z-index: 108;
+  padding: 10px 22px;
+  background: rgba(9, 4, 12, 0.92) !important;
+  border: 0 !important;
+  box-shadow:
+    0 0 0 1px rgba(234, 216, 242, 0.25),
+    0 8px 24px #000 !important;
+  border-radius: 2px !important;
+  font: 500 13.5px/1.35 system-ui;
+  color: var(--vink);
+  clip-path: polygon(0 50%, 14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%);
+  max-width: 80vw;
+}
+
+/* α1.5.2: while a clip records, the bubble waits under the red plate instead of on it (AV14) */
+body.clipping #msg {
+  top: calc(58px + var(--sT));
+}
+
+#msg:empty {
+  display: none;
+}
+
+#tut {
+  z-index: 40;
+} /* the old first-visit card: the home stands over it and lends its words */
+
+/* heard, not seen: the bubble's words for a screen reader */
+.heard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* where the keyboard is, in light: a round of the thing's own colour, never a box */
+.qrow [tabindex]:focus,
+#miniSeek:focus,
+#hudTab:focus,
+.card:focus {
+  outline: none;
+}
+
+.qrow [tabindex]:focus-visible {
+  text-shadow:
+    0 0 2px var(--live),
+    0 0 9px var(--live),
+    0 0 18px var(--live) !important;
+  color: color-mix(in oklab, var(--live) 45%, #fff) !important;
+}
+
+#transport:has(#miniSeek:focus-visible) .head {
+  filter: drop-shadow(0 0 5px var(--live)) drop-shadow(0 0 12px var(--live));
+}
+
+#transport:has(#miniSeek:focus-visible) .track0 {
+  stroke-opacity: 0.9;
+}
+
+#hud button:focus-visible {
+  filter: brightness(1.7) drop-shadow(0 0 5px var(--live)) drop-shadow(0 0 12px var(--live));
+}
+
+#transport:has(#miniSeek:focus-visible) .head {
+  r: 8px;
+}
+
+#hudTab:focus-visible {
+  opacity: 1;
+  text-shadow: 0 0 10px var(--blue);
+}
+
+/* a song that could not be played: its ink goes out */
+.qrow.bad .qt,
+.qrow.bad .qn {
+  opacity: 0.55;
+}
+
+.qrow.bad .qt small {
+  color: #ff6b86;
+}
+
+#layersPanel .calmrow {
+  font-family: var(--mono);
+  margin: 10px 0 4px;
+}
+
+#legend .card .lbl {
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+}
+
+.card .kept {
+  font-size: 12.5px;
+  color: var(--dim);
+  margin-top: 14px;
+}
+
+#patchList details {
+  margin: 6px 0;
+}
+
+#patchList summary {
+  cursor: pointer;
+  padding: 7px 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+#patchList summary b {
+  color: var(--grn);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+#patchList summary small {
+  color: var(--dim);
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+#patchList summary:focus-visible {
+  outline: none;
+  text-shadow: 0 0 10px var(--blue);
+}
+
+#patchList ul {
+  margin: 0 0 10px;
+  padding: 0 0 0 18px;
+}
+
+#patchList li {
+  margin: 5px 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+/* α1.4 fixes after the first look */
+#pelvy {
+  position: absolute;
+}
+
+.strings path {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.strings b:nth-child(1) path {
+  stroke: #ff4d6a;
+  filter: drop-shadow(0 0 4px #ff4d6a);
+}
+
+.strings b:nth-child(2) path {
+  stroke: #ff9c3a;
+  filter: drop-shadow(0 0 4px #ff9c3a);
+}
+
+.strings b:nth-child(3) path {
+  stroke: #62f58a;
+  filter: drop-shadow(0 0 4px #62f58a);
+}
+
+.strings b:nth-child(4) path {
+  stroke: #b07bff;
+  filter: drop-shadow(0 0 4px #b07bff);
+}
+
+#meter .erow button {
+  padding: 0 13px;
+  font-size: 12.5px;
+}
+
+#shapes button.on {
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+/* the last line: this file came, and came whole (index.html looks for it) */
+:root {
+  --in-hud: 1;
+}

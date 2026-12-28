@@ -3,6 +3,13 @@
 Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
 
 ## α1.6
+- **28 Dec 2026 · Gali has a sketch, waiting for his word.** A test copy of the whole app stands in `preview/` (live under
+  /preview/); the app itself is untouched. She is a wave that stood up: a body of water drawn by the graphics card
+  (`preview/js/gali-light.js`, `preview/js/gali-body.js`), so light really bends through her onto the floor. What changed outside
+  her: `loop.js` calls `galiFrame`, `ears.js` leaves the hits to her, `hud.js` sends taps to her and shows her guard, `pelvy.js`
+  lets him stay inside her for the whole Focus. Her checks: `tools/gali-sketch/`.
+  Owed before it can ship: frames on his card (loudest song, Focus, a clip running), the whole function list on a machine with
+  a graphics card, `time_check.py`, the guide and Layers' words, a cold reviewer, two or three stacks on her.
 - Gali and Wren designed fresh by Claude, shown as sketches before any build; the approved 16 Nov sketches are dropped. Gali keeps her cannonball; her flat-water look does not show how quirky she is: a full visual/character rethink plus her Focus with Pelvy. Wren's movement and personality are fine; his look gets a redesign, so his place among the others is solid.
 - Pelvy goes INSIDE each embodiment on Focus, relative to how each is made (e.g. Wren: Pelvy joins him for a sec, then on release Wren cascades into bursts of cinders all around).
 - More "reactions" to music elements for Bod-e and Gali, giving them character. His standard: readable to the naked eye and anthropomorphic, like a person's emotional response.

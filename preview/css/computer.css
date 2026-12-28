@@ -1,0 +1,1263 @@
+/* AY-VEE · THE COMPUTER
+   one 1920 x 1080 stage scaled to the window, and the studio (α1.5a) on it.
+   The seven stylesheets are read in the order index.html names them; a later one wins. */
+
+/* ======================================================================
+   THE COMPUTER: one 1920 x 1080 stage, scaled to the window (statute, article 8)
+   ====================================================================== */
+@media (min-width: 960px) and (min-aspect-ratio: 5/4) {
+  #hud {
+    width: 1920px;
+    height: 1080px;
+    inset: auto;
+    left: var(--hx, 0px);
+    top: var(--hy, 0px);
+    transform: scale(var(--hk, 1));
+    transform-origin: 0 0;
+  }
+
+  #title {
+    left: 0;
+    top: 0;
+    width: 470px;
+    height: 104px;
+  }
+
+  #rail {
+    left: 0;
+    top: 110px;
+    width: 310px;
+    height: 640px;
+  }
+
+  /* α1.5: 400 wide (was 360). the sensitivity row ran 34 px past the window's right edge, its ? cut in half */
+  #meter {
+    right: 0;
+    top: 0;
+    width: 400px;
+    height: 330px;
+  }
+
+  #lab.open {
+    position: absolute;
+    right: 0;
+    top: 340px;
+    width: 330px;
+  }
+
+  #layersPanel.open {
+    position: absolute;
+    left: 318px;
+    top: 120px;
+    width: 300px;
+  }
+
+  #read {
+    right: 30px;
+    top: 690px;
+    width: 300px;
+  }
+
+  /* α1.5: lifted 30 px (top was 836), so the repeat and volume row sits 46 px clear of the window's bottom edge, not 16 */
+  #transport {
+    left: 750px;
+    top: 806px;
+    width: 420px;
+    height: 244px;
+    padding-top: 50px;
+  }
+
+  #transport .vol.inbar {
+    position: absolute;
+    left: 140px;
+    bottom: 18px;
+    width: 170px;
+  }
+
+  #repeatBtn {
+    position: absolute !important;
+    left: 58px;
+    bottom: 16px;
+    height: 28px !important;
+    padding: 0 12px !important;
+  }
+
+  #track {
+    left: 326px;
+    top: 600px;
+    width: 412px;
+    height: 470px;
+  }
+
+  /* α1.5: the Hingez note floats beside the embodiment cards, next to him */
+  #wipNote {
+    position: fixed;
+    left: 318px;
+    top: 190px;
+    right: auto;
+    width: 290px;
+  }
+
+  #pelvy {
+    left: 1200px;
+    top: 880px;
+    width: 300px;
+    height: 190px;
+  }
+
+  #pelvy .cressvg {
+    left: 10px;
+    top: 20px;
+    width: 150px;
+    height: 130px;
+  }
+
+  #pelvy .pn {
+    left: 150px;
+    top: 44px;
+  }
+
+  #pips {
+    left: 150px;
+    top: 66px;
+  }
+
+  #echoTrack {
+    left: 150px;
+    top: 90px;
+    width: 130px;
+  }
+
+  #focusBtn {
+    left: 136px;
+    top: 106px;
+    width: 150px;
+    height: 40px;
+    justify-content: flex-start !important;
+  }
+
+  #pelvy .pmeta {
+    left: 150px;
+    top: 156px;
+  }
+
+  #meter {
+    padding-right: 22px !important;
+  }
+
+  #tools {
+    right: 0;
+    bottom: 0;
+    width: 420px;
+    height: 110px;
+  }
+
+  #immerseP,
+  #trackBtn {
+    display: none !important;
+  }
+
+  #track {
+    top: auto;
+    bottom: 14px;
+    height: auto;
+    max-height: 480px;
+  }
+
+  #queue {
+    flex: 0 1 auto;
+    max-height: 400px;
+  }
+
+  /* α1.5: the buttons stop 34 px short of the right edge, where the queue's slide arrow sits (Clear queue sat on it) */
+  #track .qhead {
+    padding-right: 34px;
+  }
+
+  #toolsNow {
+    display: none;
+  }
+
+  /* ---------------------------------------------------------------------
+     α1.5a · THE ECLIPSE SYSTEM (DESIGN.md). the layout is α1.4's, on purpose: balance in disproportion.
+     what this adds are its own rules, born from the design itself:
+       held things live in a veil, and the curve holds them, it never cuts them (the crescent, tilted in leanFit)
+       free things float in the room and carry their own light (an aura under their ink, emitters that glow)
+       lenses breathe: a label keeps half the lens's height from its points
+       one ladder for every space, x1.6 like a curve: 5 · 8 · 13 · 21 · 34 · 55
+       one ladder for every type size, x1.25 from the song's name: 26 · 21 · 17 · 13 · 11, labels whisper at 10
+     --------------------------------------------------------------------- */
+
+  /* lenses breathe */
+  #meter .erow button {
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  #track .qhead button,
+  #track .filebtn {
+    height: 26px;
+    padding: 0 13px;
+    font-size: 11px;
+  }
+
+  #repeatBtn {
+    height: 26px !important;
+    padding: 0 13px !important;
+    font-size: 11px !important;
+  }
+
+  /* Ears stacks down its straight side, each row shorter than the one above, tracing the curve (round 3) */
+  #meter .erow {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 8px;
+  }
+
+  #meter .erow:has(#sensBar) #sensBar {
+    flex: 0 0 100%;
+    justify-content: flex-end;
+  }
+
+  #meter .erow:has(#sensBar) #sensBar input {
+    flex: 0 0 120px;
+  }
+
+  #meter .erow:has(#mic) {
+    max-width: 200px;
+    margin-left: auto;
+  }
+
+  /* ---------------------------------------------------------------------
+     THE CIRCUIT (α1.5a, round 3: the HUD feels alive, like a board in that room: light hits it and it reflects, unused it goes dark and shrinks). every control is a bulb on a circuit:
+       unlit    at rest: a little smaller, its label the colour of a bulb that is off (muted, the colour still in it)
+       lit      under the hand, or for a while after it was used: full size, its ink bright, its rim catching light
+       on       the thing that is running: the live colour, glowing
+     a control that was used stays warm and then cools back to unlit (8 s). the veils carry a current along
+     their edges, and a press sends a spark down its veil.
+     --------------------------------------------------------------------- */
+  #hud button,
+  #hud .filebtn {
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.3),
+      color 0.35s,
+      opacity 0.35s;
+  }
+
+  #hud button:not(.on):not(.charged):not(.live):not(:hover):not(.warm):not(#playTrack):not(#focusBtn),
+  #hud .filebtn:not(:hover):not(.warm) {
+    transform: scale(0.9);
+  }
+
+  #hud button:hover,
+  #hud button.warm,
+  #hud .filebtn:hover,
+  #hud .filebtn.warm {
+    transform: scale(1);
+  }
+
+  #hud button.on,
+  #hud button.charged {
+    transform: scale(1.04);
+  }
+
+  /* the embodiments: the one on the stage burns, the others are bulbs that are off and a little smaller */
+  #shapes button:not(.on):not(.soon) {
+    transform-origin: left center;
+  }
+
+  #shapes button:not(.on):not(.soon) i {
+    opacity: 0.55;
+  }
+
+  #shapes button:not(.on):not(.soon):hover i {
+    opacity: 1;
+    box-shadow: 0 0 8px currentColor;
+  }
+
+  /* the songs waiting in the queue are unlit; the one playing burns; a hand over one lights it */
+  .qrow:not(.cur) .qt {
+    transition: color 0.3s;
+  }
+
+  /* the words that are read, not pressed, are unlit too: only what is live is bright */
+
+  /* the veils: a current runs their edges, the edge itself catches a little light, the pins glint */
+  .vsvg .edge {
+    stroke: var(--thr);
+    stroke-opacity: 0.62;
+    filter: drop-shadow(0 0 2px rgba(143, 214, 255, 0.45));
+  }
+
+  .vsvg .vcurrent {
+    fill: none;
+    stroke: #eaffff;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 2 26 7 140;
+    filter: drop-shadow(0 0 3px rgba(143, 214, 255, 0.95)) drop-shadow(0 0 7px var(--live));
+  }
+
+  .vsvg .pin {
+    filter: drop-shadow(0 0 3px rgba(143, 214, 255, 0.9));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vsvg .vcurrent {
+      display: none;
+    }
+
+    #hud button {
+      transition: none;
+    }
+  }
+
+  /* the type ladder: stray sizes onto it */
+  .qrow {
+    font-size: 13px;
+  }
+
+  #nowTime,
+  #nowBy,
+  #transport .vol.inbar,
+  .qrow .qt small,
+  #pelvy .pmeta,
+  #sensBar,
+  #sensV,
+  #volV {
+    font-size: 11px;
+  }
+
+  #nowBar {
+    font-size: 26px;
+  }
+
+  /* held: the slide arrows sit on the straight side, never on a pin where the curve starts */
+  #hud #title .slideBtn,
+  #hud #rail .slideBtn,
+  #hud #layersPanel .slideBtn {
+    top: 13px;
+    right: 55px;
+    left: auto;
+  }
+
+  #hud #lab .slideBtn {
+    top: 13px;
+    left: 34px;
+    right: auto;
+  }
+
+  #hud #meter .slideBtn {
+    top: 21px;
+    left: 200px;
+    right: auto;
+  }
+
+  #meter {
+    padding-left: 89px !important;
+  }
+
+  #hud #tools .slideBtn {
+    top: 34px;
+    right: 21px;
+    left: auto;
+  }
+
+  #layersPanel .in {
+    padding: 21px 55px 55px 21px;
+  }
+
+  #lab .in {
+    padding: 21px 21px 55px 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  #lab .in > * {
+    width: 100%;
+  }
+
+  #lab .row button,
+  #closeLab,
+  #closeLayers {
+    flex: none;
+    width: auto !important;
+  }
+
+  #lab .in > #closeLab {
+    width: auto;
+  }
+
+  #closeLab,
+  #closeLayers {
+    margin-top: 13px;
+  }
+
+  /* Record is a lens like every control (its old lamp sat outside it); recording lights its rim */
+  #hud #recBtn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    clip-path: var(--lens);
+    background: rgba(234, 216, 242, 0.34);
+    box-shadow: none;
+  }
+
+  #hud #recBtn.live::before {
+    background: var(--rec);
+    filter: drop-shadow(0 0 6px var(--rec));
+  }
+
+  /* the disc holds its song: everything 13 inside its circle */
+  #transport {
+    left: 730px;
+    top: 790px;
+    width: 460px;
+    height: 260px;
+    padding-top: 84px;
+  }
+
+  /* α1.5a round 5: the arrow sat on the seek arc's middle, so a click there slid the disc away instead of seeking
+     (line songs.seekBar). It sits in the disc's bottom row now, after the volume, inside the circle */
+  #hud #transport .slideBtn {
+    top: auto;
+    bottom: 23px;
+    left: 352px;
+    right: auto;
+  }
+
+  #nowBar,
+  #nowBy,
+  #nowTime {
+    width: fit-content;
+    max-width: 232px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* pieces are sized by what they hold (each its own size: balance in disproportion) */
+
+  /* the embodiments sweep all the way down: a long curve that clears what it holds without bending into a box */
+
+  #lab.open {
+    width: 376px;
+  }
+
+  #transport .vol.inbar {
+    left: 160px;
+    bottom: 21px;
+  }
+
+  #repeatBtn {
+    left: 72px;
+    bottom: 21px;
+  }
+
+  /* free things carry their own light: an aura of the room's dark under their ink, so nothing behind swallows them */
+  .qrow .qt,
+  .qrow .qn,
+  #track .qhead .lbl,
+  #pelvy .pn,
+  #pelvy .pmeta,
+  #focusBtn,
+  #queue .qempty {
+    text-shadow:
+      0 0 3px #000,
+      0 0 8px rgba(0, 0, 0, 0.95),
+      0 0 16px rgba(0, 0, 0, 0.8);
+  }
+
+  .qrow.cur .qt {
+    text-shadow:
+      0 0 3px #000,
+      0 0 10px rgba(0, 0, 0, 0.9),
+      0 0 8px rgba(var(--live-rgb), 0.55);
+  }
+
+  /* and the emitters glow: Pelvy's crescent is lit like a filament, a live core with the blue shine around it */
+  #pelvy .cressvg .cr {
+    fill: rgba(var(--live-rgb), 0.07);
+    stroke: rgba(var(--live-rgb), 0.85);
+    stroke-width: 1.6;
+    filter: drop-shadow(0 0 3px rgba(var(--live-rgb), 0.9)) drop-shadow(0 0 10px rgba(143, 214, 255, 0.45));
+  }
+
+  #pelvy.charged .cressvg .cr {
+    fill: rgba(var(--live-rgb), 0.16);
+    stroke: var(--live);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 4px var(--live)) drop-shadow(0 0 16px rgba(143, 214, 255, 0.6));
+  }
+
+  #pips s {
+    filter: drop-shadow(0 0 3px #000);
+  }
+
+  #pips s.f {
+    filter: drop-shadow(0 0 4px var(--live));
+  }
+
+  /* ---------------------------------------------------------------------
+     α1.5a round 4 · THE TILTED CRESCENT (23 Nov)
+       the veils     α1.4's crescent, about 15% bigger, tilted toward its stack (leanFit); never bent into a box
+       the controls  built small inside a veil, so the layout spends room on their small size; a hand on one, or using
+                     it, grows it (a transform, so nothing around it moves); the thing that is running stays grown
+       the height    a veil is as tall as its stack and the crescent's tail, no taller
+     --------------------------------------------------------------------- */
+  #title {
+    width: 540px;
+    height: 116px;
+  }
+
+  #rail {
+    width: 400px;
+    height: var(--fitH, 470px);
+    padding: 34px 26px 0 30px;
+  }
+
+  #meter {
+    width: 460px;
+    height: var(--fitH, 330px);
+  }
+
+  #lab.open {
+    width: 420px;
+  }
+
+  #tools {
+    width: 480px;
+    height: 120px;
+  }
+
+  #layersPanel.open {
+    left: 408px;
+  }
+
+  #wipNote {
+    left: 408px;
+  }
+
+  #meter .erow,
+  #lab .row,
+  #tools {
+    --g: 13px;
+  }
+
+  #meter .erow,
+  #lab .row {
+    gap: 13px;
+  }
+
+  #meter .erow:has(#mic) {
+    max-width: 190px;
+    margin-left: auto;
+  }
+
+  #meter .erow button,
+  #lab .row button,
+  #lab .in > #closeLab,
+  #layersPanel #closeLayers,
+  #rail #layersBtn,
+  #tools button {
+    height: 24px;
+    padding: 0 12px;
+    font-size: 11.5px;
+  }
+
+  /* unlit is the small size itself; lit grows; on stays grown */
+  #hud .blade button:not(.on):not(.charged):not(.live):not(:hover):not(.warm) {
+    transform: scale(1);
+  }
+
+  #hud .blade button:hover,
+  #hud .blade button.warm {
+    transform: scale(1.14);
+  }
+
+  #hud .blade button.on,
+  #hud .blade button.charged,
+  #hud .blade button.live {
+    transform: scale(1.18);
+  }
+
+  /* the embodiments: the one on the stage is the big plate; the others are small unlit names until picked */
+  #shapes {
+    gap: 2px;
+    align-items: flex-start;
+  }
+
+  #shapes button {
+    width: fit-content;
+  }
+
+  #shapes button:not(.on):not(.soon) {
+    font-size: 14px;
+    padding: 7px 12px 7px 30px;
+    transform: none !important;
+  }
+
+  #shapes button:not(.on):not(.soon) i {
+    top: 12px;
+    left: 13px;
+    width: 8px;
+    height: 8px;
+  }
+
+  #shapes button:not(.on):not(.soon):hover {
+    transform: translateX(5px) !important;
+  }
+
+  #shapes button.on {
+    font-size: 19px;
+    padding: 10px 40px 10px 34px;
+    width: fit-content;
+    max-width: 260px;
+  }
+
+  #shapes .lbl-asleep {
+    margin: 13px 0 5px;
+  }
+
+  #shapes button.soon {
+    font-size: 11px;
+    padding: 3px 9px 3px 20px;
+  }
+
+  #shapes button.soon i {
+    top: 7px;
+    left: 7px;
+    width: 7px;
+    height: 7px;
+  }
+
+  #rail #layersBtn {
+    margin-top: 13px;
+  }
+
+  /* the stacks sit on their veil's straight side, so the crescent's belly has them and its tail stays thin */
+  #title {
+    height: 128px;
+  }
+
+  #meter #moreBtn {
+    margin-left: auto;
+  }
+
+  #lab .in {
+    padding: 21px 21px 21px 89px;
+  }
+
+  #lab .well {
+    max-width: 300px;
+    align-self: flex-end;
+  }
+
+  #tools {
+    padding-left: 230px;
+    height: 130px;
+  }
+
+  #title {
+    width: 620px;
+  }
+
+  #rail {
+    top: 134px;
+  }
+
+  #hud #title .slideBtn {
+    right: 120px;
+  }
+
+  #layersPanel.open {
+    top: 144px;
+  }
+
+  #wipNote {
+    top: 214px;
+  }
+
+  #lab.open,
+  #layersPanel.open {
+    height: var(--fitH, auto);
+  }
+
+  #lab.open {
+    top: calc(var(--fitH-meter, 330px) + 13px);
+  }
+
+  #layersPanel.open {
+    width: 430px;
+  }
+
+  #layersPanel .in {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #layersPanel #layerList {
+    width: fit-content;
+  }
+
+  #layersPanel .head {
+    align-self: stretch;
+  }
+
+  #shapes .wip {
+    white-space: nowrap;
+  }
+
+  #shapes button.on:has(.wip) {
+    max-width: 320px;
+  }
+
+  #layersPanel .in {
+    padding-bottom: 21px;
+  }
+
+  /* the plate on the stage is big by its type, not by a transform (a scaled plate sat on Gali) */
+  #hud #shapes button.on {
+    transform: none;
+  }
+
+  /* ---------------------------------------------------------------------
+     α1.5a round 5 · THE STUDIO (23 Nov). DESIGN.md is the rulebook.
+       the room is the room   the stage keeps the embodiment, the disc and the floating bottom
+       the veils are hardware bolted to the window's own corners (--ax, --ay: how far the window runs past
+                              the stage on each side, in stage pixels), built from shadow: only the lit edge
+                              and the pins carry light
+       what you touch is light   no boxes, no plates, just ink. every control has its own colour (--c):
+                              off is that colour dimmed, no glow, smaller; touched or running it lights and grows
+       what spawns is a hologram   Layers, the Lab and the Hingez note come out of what called them, float free
+                              on a dark aura, and pull back into it when they close
+     --------------------------------------------------------------------- */
+
+  /* the veils: each one anchored to its own corner of the window */
+  #title {
+    left: calc(0px - var(--ax, 0px));
+    top: calc(0px - var(--ay, 0px));
+  }
+
+  #rail {
+    left: calc(0px - var(--ax, 0px));
+    top: calc(134px - var(--ay, 0px));
+  }
+
+  #meter {
+    right: calc(0px - var(--ax, 0px));
+    top: calc(0px - var(--ay, 0px));
+  }
+
+  #tools {
+    right: calc(0px - var(--ax, 0px));
+    bottom: calc(0px - var(--ay, 0px));
+  }
+
+  /* built from shadow: the dark falls off past the curve into the room (the shade is drawn by the script) */
+  #hud .blade {
+    background: none;
+  }
+
+  .vshade {
+    will-change: transform;
+  }
+
+  .vshade .shade {
+    fill: rgba(0, 0, 0, 0.72);
+    filter: blur(26px);
+  }
+
+  body.release .vshade .shade {
+    fill: rgba(2, 0, 3, 0.96);
+  }
+
+  .vsvg .edge {
+    stroke: #8fd6ff;
+    stroke-opacity: 0.7;
+  }
+
+  .vsvg .pin {
+    fill: #bfe8ff;
+  }
+
+  /* the colour code: every family a hue, every control its own colour */
+  #hud {
+    --c: var(--live);
+  }
+
+  #legendBtn {
+    --c: #8fd6ff;
+  }
+
+  #tellBtn {
+    --c: #ffd64a;
+  }
+
+  #mode {
+    --c: #3fe0c5;
+  }
+
+  #threadBtn {
+    --c: #ffd64a;
+  }
+
+  #sensBar,
+  #meter .qm {
+    --c: #8fd6ff;
+  }
+
+  #mic {
+    --c: #ff5c8a;
+  }
+
+  #tab {
+    --c: #5ab8ff;
+  }
+
+  #pause {
+    --c: #a8e6ff;
+  }
+
+  #labBtn,
+  #lab {
+    --c: #ff3d66;
+  }
+
+  #clipBtn,
+  #tools .clen button {
+    --c: #ff3d66;
+  }
+
+  #immerseBtn {
+    --c: #4a8cff;
+  }
+
+  #hud #tools .clen button {
+    color: var(--off);
+  }
+
+  #hud #tools .clen button.on {
+    color: var(--lit);
+    box-shadow: inset 0 -1px 0 var(--c);
+  }
+
+  #shapes [data-shape='bode'] {
+    --c: #62f58a;
+  }
+
+  #shapes [data-shape='tyde'] {
+    --c: #2ad4ff;
+  }
+
+  #shapes [data-shape='hinge'],
+  #wipNote {
+    --c: #b07bff;
+  }
+
+  #shapes [data-shape='cyn'] {
+    --c: #ff8a2a;
+  }
+
+  #shapes .soon {
+    --c: #8a7fa0;
+  }
+
+  #meter .lbl,
+  #meter #meterState {
+    --c: #8fd6ff;
+  }
+
+  /* off: the colour dimmed, like a bulb that is off. no rim, no plate, no glow */
+  #hud button,
+  #hud .filebtn {
+    --off: color-mix(in oklab, var(--c) 58%, #07050a);
+    --lit: color-mix(in oklab, var(--c) 82%, #fff);
+
+    color: var(--off);
+    text-shadow:
+      0 0 3px #000,
+      0 0 8px #000;
+  }
+
+  #hud button::before,
+  #hud button::after,
+  #hud .filebtn::before,
+  #hud .filebtn::after {
+    background: transparent;
+    filter: none;
+  }
+
+  #hud #recBtn::before,
+  #hud #recBtn.live::before {
+    background: transparent;
+    filter: none;
+  }
+
+  /* lit (under the hand, or for eight seconds after use) and on (running): the same colour, lit, and grown */
+  #hud button:hover,
+  #hud button.warm,
+  #hud button.on,
+  #hud button.charged,
+  #hud button.live,
+  #hud .filebtn:hover,
+  #hud .filebtn.warm {
+    color: var(--lit);
+    text-shadow:
+      0 0 2px #000,
+      0 0 7px var(--c),
+      0 0 18px color-mix(in oklab, var(--c) 55%, transparent);
+  }
+
+  #hud button:hover::before,
+  #hud button.warm::before,
+  #hud button.on::before,
+  #hud button.charged::before,
+  #hud button.live::before,
+  #hud .filebtn:hover::before,
+  #hud .filebtn.warm::before {
+    inset: -6px -10px;
+    clip-path: none;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--c) 26%, transparent), transparent);
+  }
+
+  #hud button.on::after,
+  #hud button.charged::after {
+    background: transparent;
+  }
+
+  /* the picked embodiment keeps its plate (his ruling): its rim lit in her own colour, dark inside */
+  #hud #shapes button.on {
+    color: var(--c);
+  }
+
+  #hud #shapes button.on::before {
+    inset: 0;
+    clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 3% 50%);
+    background: var(--c);
+    filter: drop-shadow(0 0 6px var(--c));
+  }
+
+  #hud #shapes button.on::after {
+    inset: 1px;
+    clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 3% 50%);
+    background: linear-gradient(90deg, color-mix(in oklab, var(--c) 16%, transparent), transparent 85%), #050308;
+  }
+
+  #shapes button i {
+    background: var(--c);
+    box-shadow: none;
+  }
+
+  #shapes button:not(.on) i {
+    background: color-mix(in oklab, var(--c) 40%, #000);
+  }
+
+  #shapes button.on i {
+    box-shadow: 0 0 8px var(--c);
+  }
+
+  #shapes button small {
+    color: color-mix(in oklab, var(--c) 45%, #6b6577);
+  }
+
+  #shapes .wip {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    animation: none;
+    color: color-mix(in oklab, #b07bff 70%, #3a3546);
+  }
+
+  /* the words that are only read: their family's colour, dimmed. nothing in the HUD is plain white */
+  #hud .lbl,
+  #meter #meterState {
+    color: color-mix(in oklab, var(--c) 38%, #3a3546);
+  }
+
+  #meterState.live,
+  #meter #meterState:not(:empty) {
+    color: color-mix(in oklab, var(--live) 70%, #3a3546);
+  }
+
+  .strings b:nth-child(1) em {
+    color: #7a2a38;
+  }
+
+  .strings b:nth-child(2) em {
+    color: #7a4c22;
+  }
+
+  .strings b:nth-child(3) em {
+    color: #2f7444;
+  }
+
+  .strings b:nth-child(4) em {
+    color: #563c7c;
+  }
+
+  #title .wm b {
+    color: #bfe3ff;
+    text-shadow: 0 0 10px rgba(143, 214, 255, 0.35);
+  }
+
+  #title .wm .room {
+    color: color-mix(in oklab, #8fd6ff 45%, #6b6577);
+  }
+
+  #hud .dotb {
+    color: var(--off);
+  }
+
+  #hud .dotb:hover,
+  #hud .dotb.warm {
+    color: var(--lit);
+  }
+
+  /* the asleep ones carry the structure colour, asleep: they have no colour of their own yet */
+  #shapes .soon {
+    --c: #8fd6ff;
+  }
+
+  #hud #shapes button.soon {
+    color: color-mix(in oklab, var(--c) 42%, #07050a);
+  }
+
+  #hud #transport #repeatBtn {
+    color: var(--off) !important;
+  }
+
+  #hud #transport #repeatBtn:hover,
+  #hud #transport #repeatBtn.on,
+  #hud #transport #repeatBtn.warm {
+    color: var(--lit) !important;
+  }
+
+  #hud #focusBtn:disabled {
+    color: color-mix(in oklab, var(--live) 45%, #07050a) !important;
+  }
+
+  .qrow .qg,
+  .qrow .qx {
+    color: color-mix(in oklab, var(--live) 30%, #3a3546);
+  }
+
+  .qrow .qx:hover {
+    color: color-mix(in oklab, var(--live) 82%, #fff);
+  }
+
+  #hud #layersTitle {
+    color: color-mix(in oklab, var(--live) 85%, #fff);
+  }
+
+  #hud #layersLit {
+    color: color-mix(in oklab, var(--live) 60%, #8a8494);
+  }
+
+  #sensBar .vol-tag,
+  #sensV {
+    color: color-mix(in oklab, #8fd6ff 50%, #4a4552);
+  }
+
+  /* playback burns in the live colour */
+  #nowBar {
+    color: color-mix(in oklab, var(--live) 55%, #fff);
+  }
+
+  #nowTime,
+  #nowBy,
+  #volV,
+  #transport .vol-tag {
+    color: color-mix(in oklab, var(--live) 55%, #6b6577);
+  }
+
+  .qrow:not(.cur) .qt,
+  .qrow:not(.cur) .qn {
+    color: color-mix(in oklab, var(--live) 38%, #4a4552);
+  }
+
+  .qrow:not(.cur):hover .qt {
+    color: color-mix(in oklab, var(--live) 82%, #fff);
+  }
+
+  #pelvy .pn,
+  #pelvy .pmeta {
+    color: color-mix(in oklab, var(--live) 50%, #6b6577);
+  }
+
+  /* the message bubble is light too: ink in the live colour on its aura, no box */
+  #msg {
+    background: none !important;
+    box-shadow: none !important;
+    color: color-mix(in oklab, var(--live) 70%, #fff);
+    text-shadow:
+      0 0 3px #000,
+      0 0 10px #000,
+      0 0 22px #000;
+  }
+
+  /* the holograms: no veil (the script gives them none here), no frame, no box, a dark aura under the ink */
+  #layersPanel.open {
+    left: calc(408px - var(--ax, 0px));
+    top: calc(144px - var(--ay, 0px));
+  }
+
+  #lab.open {
+    right: calc(0px - var(--ax, 0px));
+    top: calc(var(--fitH-meter, 330px) + 13px - var(--ay, 0px));
+  }
+
+  #wipNote {
+    left: calc(442px - var(--ax, 0px));
+    top: calc(214px - var(--ay, 0px));
+  }
+
+  #layersPanel {
+    --c: var(--live);
+  }
+
+  #layersPanel .well,
+  #lab .well,
+  #layerList {
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  #layersPanel .in *,
+  #lab .in *,
+  #wipNote,
+  #wipNote * {
+    text-shadow:
+      0 0 3px #000,
+      0 0 9px #000,
+      0 0 18px rgba(0, 0, 0, 0.9);
+  }
+
+  #layersPanel .head .lbl,
+  #lab .head .lbl {
+    color: color-mix(in oklab, var(--c) 55%, #4a4552);
+  }
+
+  #layerList label.ly,
+  #layersPanel .calmrow {
+    color: color-mix(in oklab, var(--c) 80%, #fff);
+    background: none;
+  }
+
+  #layerList label.ly:has(input:not(:checked)),
+  #layersPanel .calmrow.off {
+    color: color-mix(in oklab, var(--c) 40%, #2a2630);
+  }
+
+  #lab .well {
+    color: color-mix(in oklab, var(--c) 45%, #8a8494);
+  }
+
+  #lab .head .note,
+  #layersLit {
+    color: color-mix(in oklab, var(--c) 60%, #8a8494);
+  }
+
+  #lab i.trace,
+  #layersPanel i.trace {
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--c) 50%, transparent), transparent);
+  }
+
+  #wipNote {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: color-mix(in oklab, var(--c) 60%, #8a8494);
+    transform: none;
+  }
+
+  #wipNote b {
+    color: color-mix(in oklab, var(--c) 85%, #fff);
+  }
+
+  /* born out of what called it (--ox, --oy: that thing's centre), pulled back into it on close */
+  #layersPanel.open .in,
+  #lab.open .in,
+  #wipNote.show {
+    transform-origin: var(--ox, 0) var(--oy, 0);
+    animation: holoIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  #layersPanel.holo-out,
+  #lab.holo-out {
+    display: block;
+    pointer-events: none;
+  }
+
+  #layersPanel.holo-out {
+    position: absolute;
+    left: calc(408px - var(--ax, 0px));
+    top: calc(144px - var(--ay, 0px));
+    width: 430px;
+  }
+
+  #lab.holo-out {
+    position: absolute;
+    right: calc(0px - var(--ax, 0px));
+    top: calc(var(--fitH-meter, 330px) + 13px - var(--ay, 0px));
+    width: 420px;
+  }
+
+  #layersPanel.holo-out .in,
+  #lab.holo-out .in {
+    transform-origin: var(--ox, 0) var(--oy, 0);
+    animation: holoOut 0.4s cubic-bezier(0.6, 0, 0.8, 0.4) both;
+  }
+
+  @keyframes holoIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.08);
+      filter: blur(4px) brightness(2.2);
+    }
+
+    55% {
+      opacity: 1;
+      filter: blur(0.6px) brightness(1.5);
+    }
+
+    100% {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  @keyframes holoOut {
+    to {
+      opacity: 0;
+      transform: scale(0.06);
+      filter: blur(3px) brightness(2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #layersPanel.open .in,
+    #lab.open .in,
+    #wipNote.show {
+      animation: none;
+    }
+
+    #layersPanel.holo-out,
+    #lab.holo-out {
+      display: none;
+    }
+  }
+}
+
+/* the last line: this file came, and came whole (index.html looks for it) */
+:root {
+  --in-computer: 1;
+}
