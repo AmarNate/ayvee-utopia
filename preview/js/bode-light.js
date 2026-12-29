@@ -20,7 +20,10 @@ const BODE_SELF = `
 const float FLOOR = -1.2, SPAN = 2.62, PI = 3.14159265;
 const int LOST = 6;
 uniform vec4 uPose;         // where she is rooted (x), how tall, how wide, how much of a figure she holds (0 an egg of light)
-uniform vec2 uSpine[9];     // the line she stands along, root to crown
+uniform vec3 uSpine[9];     // the line she stands along, root to crown (x, z), and how far she is turned there
+uniform float uWire;        // a machine is holding the note: her lines go straight, step square, and rub against themselves
+uniform vec2 uSwell;        // her hips and her chest, how much fuller than at rest
+float turn_ = 0.0;          // how far she is turned at the height last asked for
 uniform vec4 uPush;         // the light pressing: how hard, where it wanders; which way it is thrown (x, z)
 uniform vec4 uAt[LOST];     // a place where she loses hold: which way (x, z), how high, how wide
 uniform vec4 uGo[LOST];     // how far the hold is gone there, how far the light gets out, how it closes again, its colour
@@ -37,9 +40,11 @@ vec2 spine(float t) {
   float f = clamp(t, 0.0, 1.0) * 8.0;
   int i = min(int(f), 7);
   float u = f - float(i), v = 1.0 - u;
-  vec2 a = uSpine[max(i - 1, 0)], b = uSpine[i], c = uSpine[i + 1], d = uSpine[min(i + 2, 8)];
+  vec3 a = uSpine[max(i - 1, 0)], b = uSpine[i], c = uSpine[i + 1], d = uSpine[min(i + 2, 8)];
   if (i == 0) a = -c;
-  return (a * v * v * v + b * (3.0 * u * u * u - 6.0 * u * u + 4.0) + c * (3.0 * v * v * v - 6.0 * v * v + 4.0) + d * u * u * u) / 6.0;
+  vec3 l = (a * v * v * v + b * (3.0 * u * u * u - 6.0 * u * u + 4.0) + c * (3.0 * v * v * v - 6.0 * v * v + 4.0) + d * u * u * u) / 6.0;
+  turn_ = l.z;
+  return l.xy;
 }
 float bell(float t) { return sin(PI * clamp(t, 0.0, 1.0)); }
 /* her outline at a height (0 the floor, 1 her crown): hips, a waist, a chest, a crown that closes. the less she holds, the
@@ -61,7 +66,10 @@ float near(int i, vec2 dir, float t) {
 float edgeAt(vec2 dir, float t) {
   float two = 2.0 * dir.x * dir.y, twin = dir.x * dir.x - dir.y * dir.y, b = bell(t);
   float three = dir.x * (twin * 2.0 - 1.0);
-  float o = outline(t) * (1.0 + b * (0.12 * three * sin(uPush.y * 0.6 + t * 4.0) + 0.1 * (twin * sin(uPush.y * 0.37) + dir.x * sin(uPush.y * 0.53 + t * 5.0)) + uPush.x * 0.15 * (two * cos(uPush.y) + twin * sin(uPush.y)) * sin(t * 8.0 - uPush.y * 0.8) + 0.9 * dot(uPush.zw, dir)));
+  /* she is wider than she is deep, at the hips and at the chest, so when she turns you see her turn */
+  float hip = exp(-pow((t - 0.34) / 0.14, 2.0)), chest = exp(-pow((t - 0.72) / 0.13, 2.0)), c2 = cos(2.0 * turn_), s2 = sin(2.0 * turn_);
+  float body = 1.0 + (0.24 * (twin * c2 + two * s2) + 0.02) * (hip + 0.9 * chest) * (1.0 - uRoom.x) + uSwell.x * hip + uSwell.y * chest;
+  float o = outline(t) * body * (1.0 + b * (0.12 * three * sin(uPush.y * 0.6 + t * 4.0) + 0.1 * (twin * sin(uPush.y * 0.37) + dir.x * sin(uPush.y * 0.53 + t * 5.0)) + uPush.x * 0.15 * (two * cos(uPush.y) + twin * sin(uPush.y)) * sin(t * 8.0 - uPush.y * 0.8) + 0.9 * dot(uPush.zw, dir)));
   for (int i = 0; i < LOST; i++) o += min(uGo[i].y, 0.55) * 0.38 * near(i, dir, t) * min(1.0, o * 6.0);
   return max(o, 0.004);
 }
@@ -110,10 +118,13 @@ vec3 current(float psi) {
   float many = 12.0, w0 = fract(a * many) * 2.0 - 1.0;
   int k = 900 + int(a * many);
   float sb = roll(k, 1), sc = roll(k, 2), sd = roll(k, 3), se = roll(k, 4);
-  float phi = 2.0 * PI * (floor(a * many) + 0.5 + 0.52 * w0 * abs(w0)) / many + uFlow.y * (0.55 + 0.6 * sb) + psi * (0.8 + 1.0 * sc + 0.1 * (b - 0.5)) + 0.25 * sin(psi * 2.0 + uT * 0.7 + 6.0 * sd + 0.5 * d);
+  /* held by a machine they climb straight up and go across in square steps, the way the note does */
+  float st = psi * 3.2, wound = mix(psi, (floor(st) + smoothstep(0.4, 0.6, fract(st))) / 3.2, uKind == 3 ? 0.0 : uWire);
+  float phi = 2.0 * PI * (floor(a * many) + 0.5 + 0.52 * w0 * abs(w0)) / many + uFlow.y * (0.55 + 0.6 * sb) + wound * (0.8 + 1.0 * sc + 0.1 * (b - 0.5)) + 0.25 * (1.0 - uWire) * sin(psi * 2.0 + uT * 0.7 + 6.0 * sd + 0.5 * d);
   float mid = mix(0.34, 0.66, mix(sc, c, 0.25)), half_ = min(mid, 1.0 - mid) * mix(0.6, 0.985, sqrt(mix(sd, d, 0.35)));
   float t = clamp(mid + half_ * up, 0.0, 1.0), far = smoothstep(0.03, 0.42, out_);
-  vec2 dir = vec2(cos(phi), sin(phi));
+  spine(t);
+  vec2 dir = vec2(cos(phi + turn_), sin(phi + turn_));
   float edge = edgeAt(dir, t), r = edge * mix(0.14 + 0.24 * b, mix(0.42, 0.97, pow(mix(se, e, 0.3), 0.6)), far);
   /* where the hold is gone the light goes out through it, and is hauled back in */
   float lost = 0.0;
@@ -164,11 +175,18 @@ vec3 rim(float s) {
     t = (n == 2 ? 0.44 : n == 3 ? 0.56 : 0.7) + (n == 3 ? -0.2 : n == 2 ? 0.17 : 0.09) * cos(a - 0.5 * sin(uT * 0.21 + k) + 0.15 * k);
     dir = vec2(cos(a), sin(a));
   }
+  spine(t);
+  dir = vec2(dir.x * cos(turn_) - dir.y * sin(turn_), dir.x * sin(turn_) + dir.y * cos(turn_));
   float h = held(dir, t), edge = edgeAt(dir, t), gone = 1.0 - h;
   float wild = sin(a * 7.0 + uT * 3.1 + f * 2.7) + 0.6 * sin(a * 13.0 - uT * 4.3 + f * 5.1);
-  float r = edge * (1.02 + 0.02 * uHold.y) + f * 0.0028 * (1.0 - uRoom.x) + gone * f * (0.035 + 0.045 * wild) * (1.0 - uRoom.x) + uHold.z * 0.5;
+  float r = edge * (1.02 + 0.02 * uHold.y) + f * (0.0028 + 0.0016 * uWire) * (1.0 - uRoom.x) + gone * f * (0.035 + 0.045 * wild) * (1.0 - uRoom.x) + uHold.z * 0.5;
   t = clamp(t + gone * f * 0.012 * wild, 0.0, 1.0);
-  seen = uRim.x * h * h * (0.6 + 0.4 * h) * (n < 2 ? 1.0 : 0.55);
+  /* the rub: a ripple so close that the rim reads as one straight line, until you are near enough to see it shiver on itself */
+  float rub = uWire * (1.0 - uRoom.x) * 0.0027 * sin(a * 140.0 + f * 2.2 + uT * 165.0), bead = uWire * (1.0 - uRoom.x) * sin(a * 140.0 + f * 2.2 + uT * 165.0 + 1.57);
+  r += rub;
+  t = clamp(t + rub * 0.4 * cos(f), 0.0, 1.0);
+  /* and it is not one line but a string of small sharp beads */
+  seen = uRim.x * h * h * (0.6 + 0.4 * h) * (n < 2 ? 1.0 : 0.55) * (1.0 + 0.95 * bead + 0.35 * uWire);
   /* where it closes again, it closes burning */
   for (int i = 0; i < LOST; i++) seen += uGo[i].z * near(i, dir, t) * 1.8 * uRim.x;
   float grow = 1.0;
@@ -182,7 +200,7 @@ vec3 rim(float s) {
   seen *= mix(1.0, uRim.z * 0.5, smoothstep(0.1, 0.75, uRoom.x));
   vec3 p = stand(spine(t) + dir * r * grow, 0.5 + (t - 0.5) * (1.0 + (grow - 1.0) * 0.8));
   p.y = max(p.y, FLOOR + 0.01);
-  tone = 0.0;
+  tone = f;
   return p;
 }
 /* her roots, over the floor. what she pulls against the floor runs through them */
@@ -228,6 +246,8 @@ void main() {
   vec2 px = uCam.xy + a + vec2(-way.y, way.x) * w * side;
   gl_Position = vec4(px / uRes * 2.0 - 1.0, 0.0, 1.0);
   vec3 ink = uKind == 1 ? mix(vec3(0.8, 0.98, 0.9), uInk, 0.22) : pal(tone + uShift);
+  /* and its threads part into the colours of a screen, a hair from each other */
+  if (uKind == 1 && id < 20) ink = mix(ink, tone < -1.0 ? vec3(1.0, 0.25, 0.45) : tone < 0.0 ? vec3(0.3, 1.0, 0.5) : tone < 1.0 ? vec3(0.3, 0.6, 1.0) : ink, 0.75 * uWire * (1.0 - uRoom.x));
   float bright = seen * thin;
   if (uKind == 3) bright *= sin(PI * s) * uHold.w * 0.3 * mix(1.0, 1.7, uRoom.x) * mix(1.15, 0.5, smoothstep(-0.45, 0.45, (P.z - uCam.w) * (1.0 - uRoom.x))) * smoothstep(0.3, 1.4, P.z);
   else if (uKind == 0) {

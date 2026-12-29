@@ -212,6 +212,7 @@ function analyse(dt) {
   /* α1.5: what the song is doing (the moments), and the finer ear that listens for his thread */
   moments(dt, raw, binHz);
   threadListen(dt);
+  if (shape === 'bode' && cardStands('bode')) beListen(dt); // Bod-e's own, for her dance
 }
 // Pelvy's band: 20-60 Hz, the part you feel. its own floor and ceiling, like the four.
 function hearPelvyBand(binHz) {

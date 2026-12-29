@@ -185,3 +185,7 @@ that he kept are proven here too.
 | She fights through her movement, and it shows at her rims | `bodies_lines.mjs`: a place opens, drags her, she throws herself back, it closes | holds |
 | She is rooted | `bodies_lines.mjs`: her foot never moves | holds |
 | Focus is full release | `bodies_lines.mjs`: Focus on 1, 2 and 3 stacks, and back | holds; frames need his hands |
+| Her Focus is loved: it stays as it is | what is new in her fades out as the Focus opens (`much`, `uWire`, `talk`) | holds |
+| She was far too stiff: the bass, the voice and the melody have to be seen in her | `bodies_lines.mjs`: finds the beat, lands her hips on it, moves as the voice comes in and stops with it | waits for his eyes |
+| The same note can still be moving: it is held, it stops, it shows up again | `bodies_lines.mjs`: one note, five times in, heard five times | holds |
+| A digital voice is a straight line with a ripple too close to see until you zoom in; neither a vibrato nor a wobble | `bodies_lines.mjs`: straight 1, with a vibrato 0; ten square steps of ten | waits for his eyes |

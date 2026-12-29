@@ -7,7 +7,11 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
   /preview/); the app itself is untouched. Gali's sketch was approved the same day; Bod-e and Wren followed in one go, with every
   look from before set aside (DESIGN.md, 13). Hingez is the one awake body that is still flat.
   - **29 Dec 2026 · Bod-e again:** the woven body is out. She is light holding itself in, rooted, and she fights for it
-    (DESIGN.md, 13). Checked against a real song this time. Waits for his eyes.
+    (DESIGN.md, 13). Her Focus is approved. She was too stiff: now she dances, on ears of her own (`preview/js/bode-ears.js`).
+    Waits for his eyes.
+  - **Found on the way, for all of them:** on a loud master the bass band sits at its ceiling most of the time, so Gali, Wren and
+    Hingez get a flat line there too. Bod-e's ears could serve everybody. It changes how all of them move and what Auto hears, so it
+    is its own pass.
   - Where: `preview/js/card.js` (the graphics card, shared), and for each of them `*-light.js` (how light meets them) and `*-body.js`
     (how they move). The flat bodies stay in the app: they stand in where there is no graphics card, or until it is ready.
   - What changed outside them: `loop.js` calls `bodeFrame`, `galiFrame`, `wrenFrame`; `ears.js` leaves the hits to Gali; `hud.js`

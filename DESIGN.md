@@ -170,6 +170,13 @@ they do with a song. These rules come out of the first three (Gali, Bod-e, Wren)
   - *She loses one place at a time.* The strain mounts with the song and gives on a hit, so a loud song reads as one long fight
     and not as a flicker. In a build she loses nothing; on the drop, everything at once.
   - *She is rooted.* Her foot never moves; the light drags her line, and she throws herself back.
+  - *She dances, in two parts* (29 Dec, later). Her hips have the bass and the beat, and land on it. Her chest and crown have the
+    voice as it is delivered: it comes in, she goes somewhere new, on the same note too; it holds, she reaches on; it stops,
+    she stops and her currents with her. The stop is as much a move as the move.
+  - *She hears for herself* (`bode-ears.js`). On a loud song the four bands sit at their ceiling and say nothing, so everything
+    she moves to is held against the song's own last few seconds, and the voice is found in the middle of the mix.
+  - *A note held by a machine looks like one.* Straight, square steps, and a ripple and beads so fine that from a distance the
+    rim is one line. A throat never sets it off.
   In a Focus the same currents, on the same round (up the middle, over, down, back to the root), open until they go round the
   whole room.
 - **Nothing goes white, nothing is a square, nothing is a drawn outline.** The brightest channel bends under 0.92.
