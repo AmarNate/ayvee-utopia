@@ -1,11 +1,12 @@
 // films the real app: its own ears hear the test song (read from the file, step by step), everything else is hers
 //   node film.mjs W H fps from to out.mp4 [stills: t,t,t]
+//   song.wav in the folder it is run from: one channel, 48000 a second. FIRE: the second a Focus starts, STACKS: on how many. TAG: a name for the stills
 import fs from 'node:fs';import {spawn} from 'node:child_process';
 process.env.AVBUILD=process.env.AVBUILD||new URL('../../preview/index.html',import.meta.url).pathname;process.env.AVPORT=process.env.AVPORT||'8155';
 const {startBrowser,startServer,open,BUILD}=await import('../lib.mjs');
-const [,,W,H,fps,from,to,out,stills]=process.argv;const F=+fps;
+const [,,W,H,fps,from,to,out,stills]=process.argv;const F=+fps,FIRE=+(process.env.FIRE||1e9),STACKS=+(process.env.STACKS||1);const full=[];
 const b=await startBrowser(),srv=await startServer(BUILD);
-const p=await open(b,srv.url+'/build.html',{size:{width:+W,height:+H},proven:true,init:()=>{window.__byHand=true;window.__byHand=true}});
+const p=await open(b,srv.url+'/build.html',{size:{width:+W,height:+H},proven:true,init:process.env.FLAT?()=>{}:()=>{window.__byHand=true}});
 const wav=fs.readFileSync('song.wav').subarray(44).toString('base64');
 await p.evaluate(w=>{window.__who=w},process.env.WHO||'bode');await p.evaluate(({wav})=>{
   const raw=atob(wav),n=raw.length/2,pcm=new Float32Array(n);for(let i=0;i<n;i++){let v=raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;pcm[i]=v/32768}
@@ -26,22 +27,22 @@ const want=(stills||'').split(',').filter(Boolean).map(Number);let fired=false;c
 const total=Math.round(+to*F);
 for(let i=0;i<total;i++){
   const t=(i+1)/F,show=t>=+from,st=want.findIndex(s=>Math.abs(s-t)<0.5/F);
-  const r=await p.evaluate(({F,i,draw,fire,t})=>{
-    if(!window.__hooked){window.__hooked=1;const g=CARD.gl,da=g.drawArrays.bind(g);g.drawArrays=(...a)=>{if(window.__draw)da(...a)}}
+  const r=await p.evaluate(({F,i,draw,fire,t,stacks})=>{
+    if(!window.__hooked&&CARD.gl){window.__hooked=1;const g=CARD.gl,da=g.drawArrays.bind(g),di=g.drawArraysInstanced.bind(g);g.drawArrays=(...a)=>{if(window.__draw)da(...a)};g.drawArraysInstanced=(...a)=>{if(window.__draw)di(...a)}}
     window.__draw=draw;window.__blind=false;
-    if(fire){you.charges=1;focusFire(false)}
+    if(fire){you.charges=stacks;focusFire(stacks>1)}
     const a=Math.round(i*1000/F),b=Math.round((i+1)*1000/F);
     // the ears and the timers move on; exactly one drawn frame
     const RAF=window.__raf||(window.__raf={});
     window.__pass(b-a);
     let d=null;if(draw){const k=window.__film,x2=k.getContext('2d');if(k.width!==innerWidth){k.width=innerWidth;k.height=innerHeight}x2.globalCompositeOperation='source-over';x2.drawImage(c,0,0,k.width,k.height);x2.globalCompositeOperation='source-over';x2.drawImage(ec,0,0,k.width,k.height);d=k.toDataURL('image/jpeg',0.94)}
-    return {d,m:[MO.rise,MO.slam,MO.hush,MO.adlib,punch,vox,Ii,BB.wind.v,BB.band.v,BB.crown.v,MOM.loudS,band[2]].map(v=>+v.toFixed(2)),n:BB.sparks.length+cyn.shards.length,gt:BB.t+WB.t,err:cardStands(shape)?'':CARD.why||'not yet'};
-  },{F,i,draw:(enc&&show)||st>=0,fire:!fired&&t>=34.5,t});
-  if(t>=34.5)fired=true;
-  if(i%Math.round(F*0.6)===0)log.push(t.toFixed(2)+' '+r.m.join(' ')+' n'+r.n+' gt'+r.gt.toFixed(2)+r.err);
-  if(r.d){const buf=Buffer.from(r.d.split(',')[1],'base64');if(st>=0)fs.writeFileSync('s_'+want[st]+'.jpg',buf);if(enc&&show&&!enc.stdin.write(buf))await new Promise(o=>enc.stdin.once('drain',o))}
+    return {d,m:[MO.rise,MO.slam,MO.hush,MO.adlib,punch,vox,Ii,BB.strain,BB.grip.v,BB.burst.v,MOM.loudS,band[2]].map(v=>+v.toFixed(2)),n:BB.sparks.length+cyn.shards.length,gt:BB.t+WB.t,err:cardStands(shape)?'':CARD.why||'flat',all:[MO.rise,MO.slam,MO.hush,MO.back,MO.sus,MO.adlib,MO.thread,punch,vox,Ii,band[0],band[1],band[2],band[3]].map(v=>+v.toFixed(3))};
+  },{F,i,draw:(enc&&show)||st>=0,fire:!fired&&t>=FIRE,stacks:STACKS,t});
+  if(t>=FIRE)fired=true;
+  full.push([+t.toFixed(3),...r.all]);if(i%Math.round(F*0.6)===0)log.push(t.toFixed(2)+' '+r.m.join(' ')+' n'+r.n+' gt'+r.gt.toFixed(2)+r.err);
+  if(r.d){const buf=Buffer.from(r.d.split(',')[1],'base64');if(st>=0)fs.writeFileSync((process.env.TAG||'s')+'_'+want[st]+'.jpg',buf);if(enc&&show&&!enc.stdin.write(buf))await new Promise(o=>enc.stdin.once('drain',o))}
 }
 fs.writeFileSync('log_'+from+'.txt','t rise slam hush adlib punch vox Ii ball giggle away loudS top\n'+log.join('\n'));
-if(enc){enc.stdin.end();await new Promise(o=>enc.on('close',o))}
+fs.writeFileSync('full_'+(process.env.TAG||from)+'.json',JSON.stringify(full));if(enc){enc.stdin.end();await new Promise(o=>enc.on('close',o))}
 console.log('errors',p.errs.slice(0,3),'seconds',((Date.now()-t00)/1000).toFixed(0));
 await b.close();srv.close();process.exit(0);

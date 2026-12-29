@@ -176,3 +176,12 @@ that he kept are proven here too.
 | Every design direction for the embodiments from before the 3D ones is set aside; the rules may follow from how they are made now | DESIGN.md, 13. Replaces the look rows above for Bod-e (heads, lamps, wall lights, white frames) and Wren (light on the floor) | holds |
 | Bod-e and Wren in one go, then the line-up is ready; the asleep ones are for the next session | `tools/standing/bodies_lines.mjs`; NEXT.md | waits for his eyes |
 | Wren's flight stays exactly as it is | `bodies_lines.mjs`: the same spot on the screen, 600 frames, 0.00000 px apart | holds |
+
+## 29 Dec 2026 · α1.6, Bod-e again (test copy)
+
+| what is settled | what proves it holds | result |
+|---|---|---|
+| Bod-e stays ethereal: her body is her trying to contain herself, and she is the one light in the room | DESIGN.md, 13. Replaces the woven body of 28 Dec | waits for his eyes |
+| She fights through her movement, and it shows at her rims | `bodies_lines.mjs`: a place opens, drags her, she throws herself back, it closes | holds |
+| She is rooted | `bodies_lines.mjs`: her foot never moves | holds |
+| Focus is full release | `bodies_lines.mjs`: Focus on 1, 2 and 3 stacks, and back | holds; frames need his hands |

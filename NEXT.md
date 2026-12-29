@@ -6,6 +6,8 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
 - **28 Dec 2026 · the standing bodies.** Bod-e, Gali and Wren are drawn by the graphics card in the test copy (`preview/`, live under
   /preview/); the app itself is untouched. Gali's sketch was approved the same day; Bod-e and Wren followed in one go, with every
   look from before set aside (DESIGN.md, 13). Hingez is the one awake body that is still flat.
+  - **29 Dec 2026 · Bod-e again:** the woven body is out. She is light holding itself in, rooted, and she fights for it
+    (DESIGN.md, 13). Checked against a real song this time. Waits for his eyes.
   - Where: `preview/js/card.js` (the graphics card, shared), and for each of them `*-light.js` (how light meets them) and `*-body.js`
     (how they move). The flat bodies stay in the app: they stand in where there is no graphics card, or until it is ready.
   - What changed outside them: `loop.js` calls `bodeFrame`, `galiFrame`, `wrenFrame`; `ears.js` leaves the hits to Gali; `hud.js`

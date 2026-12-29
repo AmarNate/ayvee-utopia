@@ -9,7 +9,7 @@
      · the pieces: sparks and ribbons of light, one list, sent to the card in one go
    ====================================================================== */
 
-const CARD = { cv: null, gl: null, ok: false, lost: false, why: '', progs: {}, who: {}, pics: {}, s: 1 };
+const CARD = { cv: null, gl: null, ok: false, lost: false, why: '', progs: {}, who: {}, pics: {}, s: 1, near: 1 };
 
 // a body says what it needs: its programs by name, each as [vertex, fragment]
 function cardWants(who, programs) {
@@ -160,7 +160,7 @@ function cardFill(u, pic, pitch) {
     h = pic ? pic.h : CARD.cv.height,
     k = w / W;
   gl.uniform2f(u.uRes, w, h);
-  gl.uniform4f(u.uCam, cx * k, h - cy * k, R * k, D);
+  gl.uniform4f(u.uCam, cx * k, h - cy * k, R * k * CARD.near, D);
   gl.uniform2f(u.uPitch, Math.cos(pitch), Math.sin(pitch));
 }
 function cardShow() {

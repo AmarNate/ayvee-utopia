@@ -152,15 +152,26 @@ are missing there is only the home's dark, a little cool light in its middle, an
 On 28 Dec 2026 every look an embodiment had before was set aside. What stays is who they are: their names, their colours, what
 they do with a song. These rules come out of the first three (Gali, Bod-e, Wren).
 
-- **A body is made of something, and it is what its name already says.** Gali is water. Bod-e is woven, because she holds a shape.
+- **A body is made of something, and it is what its name already says.** Gali is water. Bod-e is light holding
+  itself in a shape.
   Wren is a spark. The material decides everything after it.
 - **One light, and it does real work.** Every body has one light, and that light lands on something: through Gali onto the floor, out
   of Bod-e's gaps over the whole room, from Wren over the stones. If a light is only drawn and lands nowhere, it goes.
-- **The three relate to light differently:** Gali bends it, Bod-e holds it in, Wren is it. The next one needs a fourth way.
+- **The three relate to light differently:** Gali bends it, Bod-e fights to hold it in, Wren carries it through the dark. The next one needs a fourth way.
 - **Depth is shadow.** What the light does not reach stays black. Nothing is lifted to be seen.
 - **The song moves the material, not a size.** Bass, voice, build, drop, hush each do what that material would do.
-- **A Focus changes where you are, not how bright it is.** You see Pelvy through Gali; you stand inside Bod-e; Wren leaves nobody in
+- **A Focus changes where you are, not how bright it is.** You see Pelvy through Gali; Bod-e lets go and goes
+  round you; Wren leaves nobody in
   charge of the room.
+- **Bod-e's body is an act, not a thing** (29 Dec, in place of the woven one). There is no material: her rims and her skin are the
+  hold, and they are only as bright as she is holding. Three things follow:
+  - *A rim that fades is her losing.* It comes apart into its threads, the light goes out there, and it lands on the room in
+    her place's colour. Nothing fades for looks.
+  - *She loses one place at a time.* The strain mounts with the song and gives on a hit, so a loud song reads as one long fight
+    and not as a flicker. In a build she loses nothing; on the drop, everything at once.
+  - *She is rooted.* Her foot never moves; the light drags her line, and she throws herself back.
+  In a Focus the same currents, on the same round (up the middle, over, down, back to the root), open until they go round the
+  whole room.
 - **Nothing goes white, nothing is a square, nothing is a drawn outline.** The brightest channel bends under 0.92.
 - **Movement that was already right is not touched.** Wren is on the same spot of the screen as before, to the pixel.
 

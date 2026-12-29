@@ -146,7 +146,7 @@ c.addEventListener('pointerdown', (e) => {
   if (paused) return;
   trickleEarn(0.5);
   if (shape === 'bode' && cardStands('bode')) {
-    bbPoke((e.clientX - cx) / R);
+    bbPoke((e.clientX - cx) / R, (cy - e.clientY) / R);
     return;
   }
   if (shape === 'tyde' && cardStands('tyde')) {
