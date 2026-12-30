@@ -94,7 +94,7 @@ const bmSpan = () => lerp(BM_LEN, BB_SPAN, BB.room) * BB.tall.v;
 
 /* ---- where to ---- */
 // how far she may go before the window ends (in R, from the middle)
-const bmRoam = () => [clamp(W / 2 / R - 1.3, 0.08, 0.8), clamp(cy / R - 1.62, 0.16, 0.5), 0.34];
+const bmRoam = () => [clamp(W / 2 / R - 1.3, 0.08, 0.8), clamp(cy / R - 1.62, 0.16, 0.5), 0.26];
 // the voice came in: which way does it take her? never where it just took her, and sooner back than out of the window
 function bmCame() {
   BM.came = BE.came;
@@ -122,7 +122,7 @@ function bmCame() {
 function bmGoal() {
   const e = bmRoam();
   for (let i = 0; i < 8; i++) {
-    BM.goal = [e[0] * (Math.random() * 2 - 1), 0.12 + e[1] * (Math.random() * 2 - 1), e[2] * (Math.random() * 2 - 1.1)];
+    BM.goal = [e[0] * (Math.random() * 2 - 1), 0.12 + e[1] * (Math.random() * 2 - 1), e[2] * (Math.random() * 2 - 0.7)];
     if (Math.abs(BM.goal[0] - BM.p[0]) > e[0] * 0.7) break;
   }
   BM.goalFor = 3.5 + Math.random() * 3;
@@ -130,7 +130,11 @@ function bmGoal() {
 /* her face: which end is heavy, a waist or a belly, shoulders; how two-sided, how three-sided she is round herself */
 function bmFace(hard) {
   const most = [0.34, 0.5, 0.3, 0.26, 0.24];
-  BM.face.forEach((f, i) => (f.to = lerp(f.to, most[i] * (Math.random() * 2 - 1) * 1.25, clamp(hard, 0, 1))));
+  BM.face.forEach((f, i) => {
+    let to = most[i] * (Math.random() * 2 - 1) * 1.25;
+    if (i === 1 && to < 0) to *= 0.3; // a belly, hardly ever a waist: two bulbs and a waist is a peanut, not her
+    f.to = lerp(f.to, to, clamp(hard, 0, 1));
+  });
 }
 // something pushes her at a place on herself (a, y as her lost places have it), hard: she goes, and she turns with it
 function bmPush(a, y, hard) {
@@ -194,7 +198,7 @@ function bmFull(u) {
     face = 1 + a.v * e + b.v * Math.cos(Math.PI * e) * 0.8 + c.v * Math.sin(1.5 * Math.PI * e),
     shut = bmWas(BM.shutWas, Math.abs(e) * 0.13),
     lead = 0.5 + 0.5 * v3dot(bmAxis(), v3unit(BM.pour));
-  return clamp(face, 0.45, 1.6) * (1 - 0.36 * shut * (1 - 0.35 * e * e)) + 0.13 * bmWas(BM.rollWas, Math.abs(u - lead) * 0.3);
+  return clamp(face, 0.45, 1.4) * (1 - 0.36 * shut * (1 - 0.35 * e * e)) + 0.13 * bmWas(BM.rollWas, Math.abs(u - lead) * 0.3);
 }
 
 /* ---- one small step of her in the room ---- */
@@ -219,7 +223,7 @@ function bmStep(h, inFocus, tense) {
   v3add(turn, axis, 0.16 * Math.sin(BB.t * 0.21) + 0.12);
   v3add(turn, [Math.sin(BB.t * 0.37), Math.sin(BB.t * 0.29 + 2), Math.sin(BB.t * 0.23 + 4)], 0.16);
   // the melody lifts her. a build draws her into the middle
-  const home = [0, 0.12 + 0.16 * BE.sung * BM.much, 0.1];
+  const home = [0, 0.12 + 0.16 * BE.sung * BM.much, 0.18];
   v3add(
     push,
     [0, 1, 2].map((k) => home[k] - BM.p[k]),
@@ -250,7 +254,7 @@ function bmStep(h, inFocus, tense) {
 // the window, the floor and the ceiling: she is turned back softly, before any part of her is out
 function bmKeepIn(push, axis, edge, h) {
   const tall = Math.abs(axis[1]),
-    half = (tall * bmSpan()) / 2 + (1 - tall) * 0.5,
+    half = (tall * bmSpan()) / 2 + (1 - tall) * 0.7,
     top = cy / R - 0.42 - half - BM.p[1],
     low = BM.p[1] - half - (BB_FLOOR + 0.12);
   const over = Math.min(0, top) - Math.min(0, low);
@@ -351,7 +355,7 @@ function bmHairStep(h) {
     span = bmSpan(),
     away = bmAxis().map((v) => -v),
     keep = Math.exp(-h * 3.4),
-    wide = (0.54 * bmFull(0.23)) / Math.sqrt(BB.tall.v),
+    wide = (0.52 * bmFull(0.23)) / Math.sqrt(BB.tall.v),
     long = 0.2;
   for (let g = 0; g < BM_HAIR; g++) {
     const a = (g / BM_HAIR) * 2 * Math.PI,

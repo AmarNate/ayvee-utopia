@@ -350,8 +350,10 @@ function bodeFrame() {
   eyeIs(bbPitch);
   cardBegin();
   // close, but never so close that an end of her leaves the window
-  const tip = BM.p[1] + (Math.abs(BM.m[4]) * bmSpan()) / 2 + 0.05;
-  CARD.near = Math.min(BB.near, lerp(Math.max(0.85, (cy / R - 0.36) / Math.max(0.6, tip)), (cy / R - 0.38) / 1.44, BB.room));
+  const up = Math.abs(BM.m[4]),
+    tip = BM.p[1] + (up * bmSpan()) / 2 + (1 - up) * 0.8,
+    seen = tip / (1 + Math.min(0, BM.p[2] - 0.35) / D); // the nearer, the bigger
+  CARD.near = Math.min(BB.near, lerp(Math.max(0.8, (cy / R - 0.36) / Math.max(0.6, seen)), (cy / R - 0.38) / 1.44, BB.room));
   // where her heart is on the screen, for whoever comes to her (Pelvy, her thread)
   const [hx, hy, hz] = bmPlace([BB.spine[4].x, 0.12 * BB.room * BB_SPAN, BB.spine[4].z]),
     k = (D / (D - hy * eyeS + hz * eyeC)) * CARD.near * R;

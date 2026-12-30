@@ -61,7 +61,7 @@ float bell(float t) { return sin(PI * clamp(t, 0.0, 1.0)); }
    the floor: hips, a waist, a chest, a crown */
 float outline(float t) {
   t = clamp(t, 0.0, 1.0);
-  float loose = 0.7 * pow(max(4.0 * t * (1.0 - t), 0.0), 0.7) * full_ * uPose.z * (1.0 - 0.1 * min(uHold.y, 1.2));
+  float loose = 0.76 * pow(max(4.0 * t * (1.0 - t), 0.0), 0.9) * full_ * uPose.z * (1.0 - 0.1 * min(uHold.y, 1.2));
   if (uRoom.x <= 0.0) return max(loose, 0.004);
   float shut = sqrt(max(1.0 - pow(t, 5.0), 0.0));
   float egg = 0.64 * smoothstep(-0.12, 0.5, t) * (1.0 - 0.2 * smoothstep(0.5, 1.0, t)) * shut;
@@ -406,7 +406,7 @@ float map(vec3 p) {
   vec2 q = p.xz - spine(u);
   float r = length(q), e = edgeAt(q / max(r, 1e-4), u), d = r - e;
   /* toward her ends her edge runs in steeply: there the way to it is shorter than straight across */
-  float steep = e * 0.7 * (1.0 - 2.0 * u) / max(u * (1.0 - u), 0.004) / span();
+  float steep = e * 0.9 * (1.0 - 2.0 * u) / max(u * (1.0 - u), 0.004) / span();
   d /= sqrt(1.0 + steep * steep);
   return t == u ? d * 0.6 : length(vec2(max(d, 0.0), (t - u) * span())) * 0.6;
 }
