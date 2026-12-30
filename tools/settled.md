@@ -194,7 +194,8 @@ that he kept are proven here too.
 
 | what is settled | what proves it holds | result |
 |---|---|---|
-| Her freeform movement from before was the right one; no root, no swinging left and right | `bodies_lines.mjs`: two minutes of a hard song, any way up, never out of the window or through the floor | waits for his eyes |
+| Her freeform movement from before was the right one; no root, no swinging left and right | `bodies_lines.mjs`: the line for how she hangs | waits for his eyes |
 | The breaking and the effects stay | the lines for losing and closing a place; `bodies_lines.mjs` | holds |
 | Her Focus stays exactly as it is | the same moments of the same song, before and after, side by side | holds |
-
+| Her shape, pointed at both ends and never the same, is loved | `bode-light.js` untouched since; the same five numbers | holds |
+| Her movement: not stiff, not twitchy, not a glide; she floats deliberately | `bodies_lines.mjs`: her heart stays in the middle, no jolt anywhere in two minutes of a hard song | waits for his eyes |

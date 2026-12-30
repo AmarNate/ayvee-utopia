@@ -169,15 +169,17 @@ they do with a song. These rules come out of the first three (Gali, Bod-e, Wren)
     her place's colour. Nothing fades for looks.
   - *She loses one place at a time.* The strain mounts with the song and gives on a hit, so a loud song reads as one long fight
     and not as a flicker. In a build she loses nothing; on the drop, everything at once.
-  - *Nothing holds her but herself* (30 Dec, in place of the root and the dance in two parts). A foot on the floor took the fluidity
-    out of her, and a swing from side to side is a metronome, not a body. She hangs in the room like in deep water: no up, no down.
-    What moves her is the song getting hold of her: the bass closes her round her heart and that carries her (closed fast, let go
-    slowly); the voice draws light out of her, any way it likes, and the rest of her follows in a curve; when it stops she hangs.
-  - *What breaks, pushes.* Where the light gets out, all of her goes the other way, and turns.
-  - *She can't keep one face.* Her shape is five numbers on springs, and every push of the song leaves her in another. She is round
-    nowhere for long and pointed at both ends.
-  - *Every end of her is late.* Her line lags where she turns, the light inside sloshes, and her roots are loose ends now: veils
-    that come off her edge, lie along her and trail.
+  - *She hangs, and her heart never leaves the middle* (30 Dec, later, out of a recording of her from before). No root, no swing from
+    side to side, and no swimming about either: whatever carries her about the room or kicks her on a word reads as a glide and a
+    twitch. She turns, leans and lets one long wave after another go through her.
+  - *She has one clock.* Everything that moves her runs on it. A full song runs it faster, a silence all but stops it, and it never
+    jumps. A new movement goes on that clock or it does not go in.
+  - *The song gets at the light, and her body answers late.* The light is quick: her heart, her currents, what breaks. The body is
+    slow: the bass swells her from the heart outward, the voice leans and bends her after the light it draws out.
+  - *A hit hurries her, it never moves her.* Her face is five slow waves that never line up twice. A hit makes them run faster for a
+    moment; it does not set a new shape.
+  - *Every spring in her body stops where it is going.* Nothing swings past and comes back. Only the light may do that.
+  - *She comes to a point at both ends,* and her roots are loose ends now: veils that come off her edge, lie along her and trail.
   - *Only a Focus stands her up.* She comes upright, reaches down to the floor as she opens, and it is the same Focus as before.
   - *She hears for herself* (`bode-ears.js`). On a loud song the four bands sit at their ceiling and say nothing, so everything
     she moves to is held against the song's own last few seconds, and the voice is found in the middle of the mix.

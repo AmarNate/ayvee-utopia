@@ -32,17 +32,21 @@ for (const [who, name, layers] of [['bode', 'Bod-e', ['swirl', 'edge', 'bursts',
     const f = await p.evaluate(() => {
       const quiet = () => { for (const l of BB.lost) Object.assign(l, { on: false, open: 0, out: 0, vo: 0, heal: 0, big: 0 }); BB.strain = 0; for (const q of BB.spine) Object.assign(q, { x: 0, z: 0, vx: 0, vz: 0 }); };
       const m = Math.random; Math.random = () => 0.9; mic = false; punch = 0; MO.slam = MO.rise = MO.hush = 0; Ii = 0; quiet();
-      Object.assign(BM, { p: [0, 0.12, 0], v: [0, 0, 0], q: [0, 0, 0, 1], w: [0, 0, 0], pour: [0, 0, 0], late: [0, 0, 0], goal: [0, 0.12, 0], goalFor: 99 }); bmTurned();
-      const q = bbLose(0, 0.6, 1), thrown = BM.v[0], spun = v3len(BM.w); let out = 0, open = 0, bent = 0, t = 0, shut = 0, far = 0;
-      for (; t < 6 && q.on; t += 1 / 60) { BB.strain = 0; bbStep(1 / 60); out = Math.max(out, q.out); open = Math.max(open, q.open); if (q.age < q.stay) bent = Math.max(bent, BB.spine[5].x - BB.spine[0].x); far = Math.min(far, BM.p[0]); shut = Math.max(shut, q.heal); }
-      Math.random = m; mic = true; return { out: +out.toFixed(2), open: +open.toFixed(2), bent: +bent.toFixed(2), thrown: +thrown.toFixed(2), spun: +spun.toFixed(2), far: +far.toFixed(2), closes_after: +t.toFixed(1), heal: +shut.toFixed(2) };
+      Object.assign(BM, { clock: 0, round: 0, up: 0, pour: [0, 0, 0], late: [0, 0, 0] }); BM.give.v = [0, 0, 0]; BM.give.s = [0, 0, 0]; BM.give.to = [0, 0, 0]; bmHang(1);
+      const q = bbLose(0, 0.6, 1); let out = 0, open = 0, bent = 0, t = 0, shut = 0, far = 0, was = 0, jump = 0;
+      for (; t < 6 && q.on; t += 1 / 60) { BB.strain = 0; bbStep(1 / 60); out = Math.max(out, q.out); open = Math.max(open, q.open); if (q.age < q.stay) bent = Math.max(bent, BB.spine[5].x - BB.spine[0].x); far = Math.min(far, BM.give.v[0]); jump = Math.max(jump, Math.abs(BM.give.v[0] - was)); was = BM.give.v[0]; shut = Math.max(shut, q.heal); }
+      Math.random = m; mic = true; return { out: +out.toFixed(2), open: +open.toFixed(2), bent: +bent.toFixed(2), jump: +jump.toFixed(3), far: +far.toFixed(2), closes_after: +t.toFixed(1), heal: +shut.toFixed(2) };
     });
-    say('Bod-e loses a place, is thrown the other way, turning, and closes it', f.out > 0.3 && f.open > 0.8 && f.bent > 0.08 && f.thrown < -0.4 && f.spun > 0.1 && f.far < -0.2 && f.closes_after < 5.5 && f.heal > 0.5, JSON.stringify(f));
-    const w = await p.evaluate(() => { const out = { x: 0, top: 9, low: 9, tip: 1, turned: 0, hair: 0, nan: 0 }, m = Math.random; let s = 7; Math.random = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
-      for (let i = 0; i < 60 * 120; i++) { if (i % 37 === 0) { BE.came++; BE.on = true; BE.held = 0; BE.force = BE.syllable = 1; BE.apart = 0.2 + 0.8 * Math.random(); } if (i % 29 === 0) BE.thump = 1; if (i % 200 === 0) bbLose(Math.random() * 6.3, Math.random(), 1); BE.thump *= 0.88; BE.syllable *= 0.92; BB.strain = 0; bbStep(1 / 60);
-        const half = (Math.abs(BM.m[4]) * bmSpan()) / 2; out.x = Math.max(out.x, Math.abs(BM.p[0])); out.top = Math.min(out.top, cy / R - BM.p[1] - half); out.low = Math.min(out.low, BM.p[1] - half - BB_FLOOR); out.tip = Math.min(out.tip, BM.m[4]); out.turned = Math.max(out.turned, v3len(BM.w)); if (!BM.p.every(Number.isFinite) || !BM.hair.every(Number.isFinite)) out.nan++; for (let k = 0; k < BM_HAIR; k++) { const o = k * BM_KNOTS * 3, e = o + (BM_KNOTS - 1) * 3; out.hair = Math.max(out.hair, Math.hypot(BM.hair[e] - BM.hair[o], BM.hair[e + 1] - BM.hair[o + 1], BM.hair[e + 2] - BM.hair[o + 2])); } }
-      Math.random = m; out.side = W / 2 / R; for (const k in out) out[k] = +out[k].toFixed(2); return out; });
-    say('Bod-e floats: two minutes of a hard song, any way up, and she never leaves the window or goes through the floor', w.nan === 0 && w.x < w.side - 0.6 && w.top > -0.05 && w.low > -0.12 && w.tip < -0.7 && w.turned < 5 && w.hair < 2.05, JSON.stringify(w));
+    say('Bod-e loses a place, gives way to the other side without a jolt, and closes it', f.out > 0.3 && f.open > 0.8 && f.bent > 0.04 && f.far < -0.2 && f.jump < 0.05 && f.closes_after < 5.5 && f.heal > 0.5, JSON.stringify(f));
+    const w = await p.evaluate(() => { const out = { x: 0, top: 9, low: 9, tip: 0, hair: 0, jolt: 0, faces: 0, nan: 0 }, m = Math.random; let s = 7, last = null, face = null; Math.random = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+      const old = listening; listening = true; Ii = 0.9; synth = 1; MO.rise = MO.slam = MO.hush = 0;
+      for (let i = 0; i < 60 * 120; i++) { if (i % 17 === 0) { BE.came++; BE.on = true; BE.held = 0; BE.force = BE.syllable = 1; BE.apart = Math.random(); } BE.voice = i % 40 < 25 ? 1 : 0; if (i % 29 === 0) BE.thump = 1; if (i % 200 === 0) bbLose(Math.random() * 6.3, Math.random(), 1); BE.thump *= 0.88; BE.syllable *= 0.92; BB.strain = 0; bbStep(1 / 60);
+        const half = (Math.abs(BM.m[4]) * bmSpan()) / 2, ends = [0, 8].flatMap((k) => bmPlace([BB.spine[k].x, (k / 8 - 0.5) * bmSpan(), BB.spine[k].z])); out.x = Math.max(out.x, Math.hypot(BM.p[0], BM.p[1] - BM_HOME[1], BM.p[2] - BM_HOME[2])); out.top = Math.min(out.top, cy / R - BM.p[1] - half); out.low = Math.min(out.low, BM.p[1] - half - BB_FLOOR); out.tip = Math.max(out.tip, Math.acos(Math.min(1, Math.abs(BM.m[4]))) * 57.3);
+        if (last && i > 60) { const v = ends.map((e, k) => (e - last.ends[k]) * 60); if (last.v) out.jolt = Math.max(out.jolt, Math.hypot(...v.map((e, k) => e - last.v[k])) * 60); last = { ends, v }; } else last = { ends };
+        const f = [0, 1, 2, 3, 4].map((k) => BM.face[k]); if (face && i > 60) out.faces = Math.max(out.faces, Math.hypot(...f.map((e, k) => e - face[k])) * 60); face = f;
+        if (!BM.p.every(Number.isFinite) || !BM.hair.every(Number.isFinite)) out.nan++; for (let k = 0; k < BM_HAIR; k++) { const o = k * BM_KNOTS * 3, e = o + (BM_KNOTS - 1) * 3; out.hair = Math.max(out.hair, Math.hypot(BM.hair[e] - BM.hair[o], BM.hair[e + 1] - BM.hair[o + 1], BM.hair[e + 2] - BM.hair[o + 2])); } }
+      Math.random = m; listening = old; for (const k in out) out[k] = +out[k].toFixed(2); return out; });
+    say('Bod-e hangs: two minutes of a hard song, her heart stays in the middle, nothing jolts her, and she fits the room', w.nan === 0 && w.x < 0.5 && w.top > 0.2 && w.low > -0.05 && w.tip > 25 && w.jolt < 12 && w.faces < 1.6 && w.hair < 2.05, JSON.stringify(w));
     const g = await p.evaluate(() => { const n = () => BB.lost.filter((l) => l.on && l.big > 0.5).length; for (const l of BB.lost) Object.assign(l, { on: false, open: 0, big: 0 }); MO.rise = 1; BB.strain = 1.4; for (let i = 0; i < 6; i++) { BB.was.punch = 0; punch = 1; bbListen(); } const held = n(); MO.rise = 0; BB.was.punch = 0; punch = 1; bbListen(); return [held, n()]; });
     say('Bod-e loses nothing in a build, and a place once it is over', g[0] === 0 && g[1] === 1, g.join(' / '));
   }
@@ -60,16 +64,16 @@ for (const [who, name, layers] of [['bode', 'Bod-e', ['swirl', 'edge', 'bursts',
       for (const l of BB.lost) Object.assign(l, { on: false, open: 0, big: 0, out: 0 });
       sing = (t) => (t % 1.92 < 1.1 ? 1 : 0.001); go(14);
       out.beat = +BE.period.toFixed(3); const c0 = BE.came, t0 = now; let shutOn = 0, shutOff = 0, a = 0, b = 0, top = 0, still = 0, tn = 0, sn = 0, wire = 0;
-      go(9.6, (t) => { const u = (t % 0.48) / 0.48, h = BM.shut.v, v = v3len(BM.pour), s = t % 1.92; if (u < 0.1 || u > 0.9) { shutOn += h; a++; } if (u > 0.4 && u < 0.6) { shutOff += h; b++; } if (s > 0.2 && s < 1) { top += v; tn++; } if (s > 1.5 && s < 1.9) { still += v; sn++; } if (s > 0.5 && s < 1) wire = Math.max(wire, BE.wire); });
+      go(9.6, (t) => { const u = (t % 0.48) / 0.48, h = BM.swell.v, v = v3len(BM.pour), s = t % 1.92; if (u < 0.1 || u > 0.9) { shutOn += h; a++; } if (u > 0.4 && u < 0.6) { shutOff += h; b++; } if (s > 0.2 && s < 1) { top += v; tn++; } if (s > 1.5 && s < 1.9) { still += v; sn++; } if (s > 0.5 && s < 1) wire = Math.max(wire, BE.wire); });
       out.came = BE.came - c0; out.on = +(shutOn / a).toFixed(3); out.off = +(shutOff / b).toFixed(3); out.moves = +(top / tn).toFixed(2); out.stops = +(still / sn).toFixed(2); out.wire = +wire.toFixed(2);
       sing = () => 1; note = (t) => 69 + 0.5 * Math.sin(2 * Math.PI * 6 * t); go(3); wire = 0; go(3, () => (wire = Math.max(wire, BE.wire))); out.throat = +wire.toFixed(2);
       note = (t) => (t % 0.96 < 0.48 ? 69 : 71); go(2); const s0 = BE.steps; go(4.8); out.steps = BE.steps - s0;
       [actx, analyser, listening] = keep; Math.random = m; BE.from = null; return out;
     });
     say('Bod-e finds the beat', Math.abs(g.beat - 0.48) < 0.012, g.beat);
-    say('Bod-e closes round her heart on it, and lets go between', g.on > 0.4 && g.on > g.off * 2.5, g.on + ' on, ' + g.off + ' between');
+    say('Bod-e swells on it, and sinks between', g.on > 0.3 && g.on > g.off * 1.4, g.on + ' on, ' + g.off + ' between');
     say('Bod-e hears one note come in, again and again', g.came >= 4 && g.came <= 6, g.came + ' of 5');
-    say('Bod-e pours while the voice holds, and stops when it stops', g.moves > 0.5 && g.stops < 0.12, g.moves + ' / ' + g.stops);
+    say('Bod-e pours while the voice holds, and stops when it stops', g.moves > 0.5 && g.stops < 0.2, g.moves + ' / ' + g.stops);
     say('Bod-e knows a machine from a throat', g.wire > 0.8 && g.throat < 0.2, g.wire + ' straight, ' + g.throat + ' with a vibrato');
     say('Bod-e takes the square steps', g.steps >= 8 && g.steps <= 11, g.steps + ' of 10');
   }

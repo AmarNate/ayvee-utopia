@@ -27,7 +27,6 @@ const BB_NODES = 9,
   BB_FLOOR = -1.2;
 const BB = {
   t: 0,
-  idle: 0, // the clock of her slow wave: it waits when her voice does
   run: 0, // how far the currents have run
   turn: 0,
   shift: 0, // how far her colours have wandered
@@ -43,13 +42,15 @@ const BB = {
   lost: Array.from({ length: BB_LOST }, () =>
     Object.assign({ on: false, a: 0, y: 0.5, w: 0.3, c: 0, age: 0, stay: 0 }, { open: 0, out: 0, vo: 0, heal: 0, big: 0 }),
   ),
-  grip: { v: 0.2, s: 0, k: 90, c: 9 },
+  grip: { v: 0.2, s: 0, k: 60, c: 14 },
   burst: { v: 0, s: 0, k: 150, c: 13 },
-  tall: { v: 1, s: 0, k: 95, c: 9 },
+  tall: { v: 1, s: 0, k: 38, c: 12 },
   hold: 1,
   near: 1, // how close we stand
   core: 0.6,
   room: 0,
+  said: 0.6, // how the voice drives her currents
+  wire: 0,
   pelvy: 0,
 };
 function bbSpring(q, to, h) {
@@ -65,7 +66,7 @@ function bbLose(a, y, big) {
   if (q.on && q.big > big) return null;
   Object.assign(q, { on: true, a: a, y: y, w: 0.2 + 0.2 * big, big: big, c: Math.random() });
   Object.assign(q, { age: 0, stay: 0.16 + 1.25 * big, heal: 0, vo: 1 + 5.4 * big });
-  if (big > 0.4) bmPush(a, y, 0.75 * big); // the light goes one way, she goes the other
+  if (big > 0.4) bmPush(a, y, 0.8 * big); // the light goes one way, she goes the other
   if (LY.bursts && big > 0.25) for (let i = Math.round(16 * big); i > 0; i--) bbSpark(q, 0.8 + 1.7 * big);
   return q;
 }
@@ -81,13 +82,7 @@ function bbLostStep(q, h) {
   if (before < q.stay && !open) {
     q.heal = 0.35 + 0.65 * q.big;
     if (q.big > 0.4) {
-      // the pull goes through all of her: she whips round it
-      BB.spine.forEach((n, i) => {
-        const f = Math.abs(i / (BB_NODES - 1) - q.y) * q.big * 4.2;
-        n.vx -= Math.cos(q.a) * f;
-        n.vz -= Math.sin(q.a) * f;
-      });
-      BB.grip.s += 6 * q.big;
+      BB.grip.s += 4 * q.big; // the pull goes through all of her
     }
   }
   if (!open) q.heal *= Math.exp(-h * 3.4);
@@ -139,10 +134,10 @@ function bbPoke(mx, my) {
 }
 
 /* what the song does to her:
-     the bass     she closes round her heart and lets go, and it carries her
-     the voice    it draws light out of her, and she goes after it; it holds, she pours on; it stops, she hangs there
+     the bass     it swells her, out from her heart to both her ends
+     the voice    it draws light out of her, and she leans and bends after it, late; it stops, her time all but stops
      every hit    a place on her rims flickers out for a moment
-     the strain   it mounts with the song, and on a hit she loses a place for real: light out, dragged, hauled back, closed
+     the strain   it mounts with the song, and on a hit she loses a place for real: light out, she gives way, hauls it back, closes it
      the build    she loses nothing. she closes, narrows, trembles, and all of it stays inside
      the drop     she crumples, then everything goes at once, on every side
      the hush     she hangs still, barely lit
@@ -169,9 +164,8 @@ function bbListen() {
     // the drop, once she has crumpled: all round her
     for (let i = 0; i < 5; i++) bbLose(i * 1.257 - 0.5 + Math.random() * 0.5, 0.25 + 0.14 * ((i * 2) % 5), 0.95);
     if (LY.bursts) for (let i = 0; i < 170; i++) bbSpark(null, 1.8 + Math.random() * 1.9);
-    // and she is thrown back from us, turning over
-    BM.v[2] += 0.7;
-    v3add(BM.w, v3any(), 2.6);
+    // and it sinks her back, away from us
+    BM.give.to = [0.5 * (Math.random() - 0.5), -0.2, 1];
     bmFace(1);
     BB.strain = 0;
     BB.pulse += 1;
@@ -198,7 +192,7 @@ function bbStep(d) {
     BB.strain = 0;
     bbLose(Math.random() * 6.283, 0.2 + 0.6 * Math.random(), 0.7);
   }
-  const live = 0.1 * (0.5 + 0.5 * Ii) * (1 - MO.hush) * (1 - 0.5 * shut) * (1 + 0.5 * soft),
+  const live = 0.26 * (0.6 + 0.4 * Math.min(1, BM.loud)) * (1 - MO.hush) * (1 - 0.5 * shut) * (1 + 0.5 * soft),
     // a build holds her tighter, but it never stops her; a held note and a hush let her down; a Focus is its own thing
     much =
       (1 - MO.hush * 0.8) *
@@ -207,22 +201,18 @@ function bbStep(d) {
       (1 - 0.4 * soft) *
       (1 - BODY.fade * 0.6) *
       (inFocus ? Math.pow(1 - FF.w, 2) : 1),
-    shake = 0.012 * shut * shut + 0.004 * clamp(BB.strain - 0.75, 0, 0.5);
+    shake = 0.007 * shut * shut; // only a build makes her tremble
   BM.much += (much - BM.much) * (1 - Math.exp(-d * 6));
   const n = Math.max(1, Math.ceil(d / 0.006)),
     h = d / n;
   for (let i = 0; i < n; i++) {
     BB.t += h;
-    BB.idle += h * (1 - 0.95 * BE.stop);
     bbSpring(BB.grip, 0.12 + 0.4 * clamp(BB.strain, 0, 1) + shut * 0.9 - open, h);
     bbSpring(BB.burst, open * 0.62 - crumple * 0.06 + (inFocus ? FF.b * 0.5 : 0), h);
-    // closing makes her long, the light pulling at one end longer still
-    const drawn = v3dot(bmAxis(), BM.pour);
-    bbSpring(
-      BB.tall,
-      clamp(1 + 0.15 * BM.shut.v + 0.26 * Math.abs(drawn) - 0.1 * shut - crumple * 0.3 + open * 0.1, 0.62, 1.32) * (1 - BM.up) + BM.up,
-      h,
-    );
+    // the light drawn out at one end makes her longer, slowly
+    const drawn = Math.abs(v3dot(bmAxis(), BM.late)),
+      long = 1 + 0.05 * Math.sin(BM.clock * 0.83) + 0.22 * drawn - 0.1 * shut - crumple * 0.3 + open * 0.1;
+    bbSpring(BB.tall, lerp(clamp(long, 0.62, 1.25), 1, BM.up), h);
     for (const l of BB.lost) bbLostStep(l, h);
     bmStep(h, inFocus, clamp(shut + 0.6 * MO.hush, 0, 1));
     bmLine(h, shake, live);
@@ -230,13 +220,15 @@ function bbStep(d) {
   bmHair(d);
   // the harder she fights, the closer we stand; when it all goes, we are thrown back
   const fight = Math.max(0, ...BB.lost.map((l) => l.open * l.big)),
-    near = inFocus ? 1 : 1 + 0.13 * clamp(Math.max(fight, MO.rise, BB.strain - 0.35), 0, 1) - 0.12 * open;
-  BB.near += (near - BB.near) * (1 - Math.exp(-d * (near < BB.near ? 2.6 : 1.5)));
+    near = inFocus ? 1 : 1 + 0.1 * clamp(Math.max(0.6 * fight, MO.rise), 0, 1) - 0.1 * open;
+  BB.near += (near - BB.near) * (1 - Math.exp(-d * 1.1));
   /* her currents go with the voice: they rush as it comes in, run while it holds, and all but stand still when it stops.
      in a Focus they run as they always did */
-  const said = lerp(0.35 + 1.1 * BE.voice + 1.7 * BE.syllable + 0.7 * BE.thump, 0.12, BE.stop),
+  const said = lerp(0.4 + 1 * BE.voice + 0.7 * BE.syllable + 0.6 * BE.thump, 0.15, BE.stop),
     talk = BB.room > 0 ? 1 - BB.room : 1;
-  BB.run += d * swing * (lerp(0.75, listening ? said : 0.6, talk) + open * 1.6 + shut * 0.8);
+  BB.said += (said - BB.said) * (1 - Math.exp(-d * 4)); // they speed up and slow down, they never jerk
+  BB.wire += (BE.wire - BB.wire) * (1 - Math.exp(-d * 6));
+  BB.run += d * swing * (lerp(0.75, listening ? BB.said : 0.6, talk) + open * 1.6 + shut * 0.8);
   BB.turn += d * swing * (0.42 + open * 1.2 + (inFocus ? FF.w * (0.1 + 0.1 * ff.level) : 0));
   BB.shift += d * (0.1 + highs * 0.22 + Ii * 0.1);
   BB.wander += d * (0.8 + syn * 1.1);
@@ -287,14 +279,14 @@ function bbTell(u, pic) {
   const round = lerp(wide / Math.sqrt(BB.tall.v), wide, BB.room);
   gl.uniform4f(u.uPose, 0, BB.tall.v, round, clamp(0.28 + 0.55 * BB.grip.v - BB.burst.v * 0.9, 0, 1));
   gl.uniform4fv(u.uSpine, bbFlat.spine);
-  gl.uniform3f(u.uPlace, BM.p[0] + BM.square[0], BM.p[1] + BM.square[1], BM.p[2] + BM.square[2]);
+  gl.uniform3f(u.uPlace, BM.p[0], BM.p[1], BM.p[2]);
   gl.uniformMatrix3fv(u.uFrame, false, BM.m);
   const pour = bmIn(BM.pour),
     late = bmIn(BM.late);
   gl.uniform4f(u.uPour, ...v3unit(pour), Math.min(1.5, v3len(pour)) * (1 - BB.room));
   gl.uniform3f(u.uLate, ...v3unit(late.map((v, i) => v + pour[i] * 0.02 + 1e-5)));
-  gl.uniform4f(u.uFace, BM.face[3].v, BM.face[4].v, BB.t * 0.13, BB.t * -0.09);
-  gl.uniform1f(u.uWire, BE.wire * (1 - BB.room));
+  gl.uniform4f(u.uFace, BM.face[3], BM.face[4], BM.clock * 0.17, BM.clock * -0.12);
+  gl.uniform1f(u.uWire, BB.wire * (1 - BB.room));
   gl.uniform4f(u.uPush, press, BB.wander, BB.swing.x, BB.swing.z);
   gl.uniform4fv(u.uAt, bbFlat.at);
   gl.uniform4fv(u.uGo, bbFlat.go);
@@ -325,7 +317,7 @@ function bbLines(pic, glass) {
   for (const [kind, on, seg, n] of [
     [3, LY.swirl, 44, Math.round(BODE_LINES.veil * some)],
     [0, LY.swirl, 40, Math.round((room > 0 ? BODE_LINES.open : BODE_LINES.current) * some)],
-    [1, LY.edge, BE.wire > 0.02 ? 900 : 150, BODE_LINES.rim],
+    [1, LY.edge, BB.wire > 0.02 ? 900 : 150, BODE_LINES.rim],
     [2, LY.floor && !glass && room > 0, 40, BODE_LINES.root],
     [4, LY.swirl && room < 1, 44, BODE_LINES.hair],
   ]) {
