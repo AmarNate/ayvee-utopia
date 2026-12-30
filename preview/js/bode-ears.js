@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · BOD-E · WHAT SHE DANCES TO (α1.6 sketch)
+   AY-VEE · BOD-E · WHAT SHE MOVES TO (α1.6 sketch)
    her own ears, finer than the four bands. on a loud song the bands sit at their ceiling and stop moving; these never do,
    because everything here is measured against the song's own last few seconds and nothing is cut off at the top.
 

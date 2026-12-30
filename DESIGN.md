@@ -169,10 +169,16 @@ they do with a song. These rules come out of the first three (Gali, Bod-e, Wren)
     her place's colour. Nothing fades for looks.
   - *She loses one place at a time.* The strain mounts with the song and gives on a hit, so a loud song reads as one long fight
     and not as a flicker. In a build she loses nothing; on the drop, everything at once.
-  - *She is rooted.* Her foot never moves; the light drags her line, and she throws herself back.
-  - *She dances, in two parts* (29 Dec, later). Her hips have the bass and the beat, and land on it. Her chest and crown have the
-    voice as it is delivered: it comes in, she goes somewhere new, on the same note too; it holds, she reaches on; it stops,
-    she stops and her currents with her. The stop is as much a move as the move.
+  - *Nothing holds her but herself* (30 Dec, in place of the root and the dance in two parts). A foot on the floor took the fluidity
+    out of her, and a swing from side to side is a metronome, not a body. She hangs in the room like in deep water: no up, no down.
+    What moves her is the song getting hold of her: the bass closes her round her heart and that carries her (closed fast, let go
+    slowly); the voice draws light out of her, any way it likes, and the rest of her follows in a curve; when it stops she hangs.
+  - *What breaks, pushes.* Where the light gets out, all of her goes the other way, and turns.
+  - *She can't keep one face.* Her shape is five numbers on springs, and every push of the song leaves her in another. She is round
+    nowhere for long and pointed at both ends.
+  - *Every end of her is late.* Her line lags where she turns, the light inside sloshes, and her roots are loose ends now: veils
+    that come off her edge, lie along her and trail.
+  - *Only a Focus stands her up.* She comes upright, reaches down to the floor as she opens, and it is the same Focus as before.
   - *She hears for herself* (`bode-ears.js`). On a loud song the four bands sit at their ceiling and say nothing, so everything
     she moves to is held against the song's own last few seconds, and the voice is found in the middle of the mix.
   - *A note held by a machine looks like one.* Straight, square steps, and a ripple and beads so fine that from a distance the

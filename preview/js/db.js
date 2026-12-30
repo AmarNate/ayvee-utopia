@@ -18,11 +18,11 @@ const AV = Object.freeze({
     {
       v: 'α1.6 sketch',
       name: 'Three stand up',
-      day: '29 Dec 2026',
+      day: '30 Dec 2026',
       what: [
         'A test copy. Bod-e, Gali and Wren are drawn by the graphics card now: real bodies, with real light. Tap them.',
         'Bod-e is light, and her body is her holding it in. Watch her rims: where they fade she has lost hold, and she has to haul it back. Tap her and she loses it right there. In a Focus she lets go of all of it.',
-        'And she dances: hips to the bass, chest and crown to the voice. It comes in, she moves; it holds, she reaches on; it stops, she stops. When a machine holds the note, her lines go straight and step square.',
+        'Nothing holds her but herself: she floats, turns and never keeps one shape. The bass closes her and carries her, the voice draws the light out of her. When a machine holds the note, her lines go straight and step square.',
         'Gali is a body of water. The lamp\u2019s light goes through her onto the floor.',
         'Wren is the only light in a room of black stone. How he flies has not changed.',
         'The frame readout is in the Lab, under numbers.',
