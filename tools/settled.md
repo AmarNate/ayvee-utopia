@@ -205,7 +205,7 @@ that he kept are proven here too.
 | what is settled | what proves it holds | result |
 |---|---|---|
 | Start from the old Bod-e and her lore, not from a new body | NEXT.md, 1 Jan | to build |
-| She is not fighting the room, she enjoys it; her fight is whether to burst or not | his eyes, on the sketch | to build |
+| She is not fighting; whether to spread across the room is a question she enjoys, and she flows through the states until she goes all out | his eyes, on the sketch | to build |
 | The mirror gave her a body: two halves that belong together, and the spread opens them equally on both sides | the sketch next to the 22hrs reel | to build |
 | The circles around her stay | a line in `bodies_lines.mjs`, with the build | to build |
 | She registers the song the way the old one did, and you can tell what answers what | old and new side by side, sound by sound | to build |

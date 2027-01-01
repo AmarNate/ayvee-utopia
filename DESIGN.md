@@ -163,8 +163,8 @@ they do with a song. These rules come out of the first three (Gali, Bod-e, Wren)
 - **A Focus changes where you are, not how bright it is.** You see Pelvy through Gali; Bod-e lets go and goes
   round you; Wren leaves nobody in
   charge of the room.
-- **Bod-e is being thought through again** (1 Jan 2027, NEXT.md). Her movement below was turned down, and the fight is no longer with the
-  room; it is whether to burst. Her shape, the breaking and her Focus stand.
+- **Bod-e is being thought through again** (1 Jan 2027, NEXT.md). Her movement below was turned down, and there is no fight in her any
+  more: whether to spread across the room is a question she enjoys. Her shape, the breaking and her Focus stand.
 - **Bod-e's body is an act, not a thing** (29 Dec, in place of the woven one). There is no material: her rims and her skin are the
   hold, and they are only as bright as she is holding. Three things follow:
   - *A rim that fades is her losing.* It comes apart into its threads, the light goes out there, and it lands on the room in

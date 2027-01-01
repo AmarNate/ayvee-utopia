@@ -14,11 +14,14 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
     **Turned down on 1 Jan 2027:** static, not dancing, too many strings to tell what answers what.
   - **1 Jan 2027 · Bod-e, thought through again. START HERE.** The old Bod-e (`js/bode.js`, `js/body.js`, the live app) plus who she is.
     Nothing is built until he has seen a short sketch of her moving (on 22hrs, next to the old one) and says it is her.
-    - *Who she is:* she is not fighting the room. She enjoys every bit of it. Her only fight is one question: do I burst, or do I not.
-      She holds herself in by staying in motion, because it feels that good.
+    - *Who she is:* she is not fighting the room. She enjoys every bit of it, the question too: spread across the room, or not yet.
+      It is a pleasure to think about, never a struggle. She holds herself in by staying in motion, because it feels that good.
+    - *How she stands in it:* head down and inside herself, arms up and open, hands loose. Inward at the top of her, open at the sides.
+      Reread her page in the lore doc (private) before building.
     - *Her body:* two halves that belong together, as the mirror in his 22hrs reel made them, and they never stop moving. Her height barely
       changes, her width does. Pressed together she is pointed at both ends (not yet); parting, she is wide with a small dent at the top and
-      bottom where the halves meet (maybe). Each time she opens a little further before she catches herself.
+      bottom where the halves meet (maybe). She flows through these states, back and forth, with no steps and no strain,
+      until at one point she goes all out.
     - *The spread:* rare, and hers to decide. Cuts go across her, strips slide sideways, white (a placed Blind), then she streaks out equally
       to both sides, and gathers herself back in afterwards.
     - *The circles come back.* The test copy had dropped them. They are the part of her that leaves: each one comes from a sound you can
