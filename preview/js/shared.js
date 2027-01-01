@@ -54,13 +54,13 @@ const LY = {
 };
 const LYSETS = {
   bode: [
-    ['swirl', 'Her currents'],
-    ['edge', 'Her rims'],
-    ['bursts', 'Bursts'],
-    ['grit', 'Grit'],
-    ['lights', 'Light in the air'],
+    ['swirl', 'Her light'],
+    ['edge', 'Her two lines'],
+    ['bursts', 'Her circles'],
+    ['grit', 'The quiet things'],
+    ['lights', 'Lights and rays'],
     ['lamp', 'Her heart'],
-    ['floor', 'Her light on the room'],
+    ['floor', 'The floor'],
   ],
   tyde: [
     ['gwater', 'Water'],

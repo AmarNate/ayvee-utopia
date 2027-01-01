@@ -1424,7 +1424,7 @@ async function recordOnce(page, c, start, stop, markWith) {
   if (!c.is('a file is saved', !!file)) return;
   const j = JSON.parse(fs.readFileSync(file.path, 'utf8'));
   c.is('it is named for the song', file.name === 'ayvee-hears-test_one.wav.json', file.name);
-  c.is('it says what made it', /^Ay-Vee Utopia α\d+\.\d+(\.\d+)?[a-z]?$/.test(j.app) && /* α1.3.2: any α1.3 build, lettered or not, keeps the same check */ j.source === 'track' && j.name === 'test one.wav', j.app);
+  c.is('it says what made it', /^Ay-Vee Utopia α\d+\.\d+(\.\d+)?[a-z]?( sketch)?$/.test(j.app) && /* α1.3.2: any α1.3 build, lettered or not, keeps the same check */ j.source === 'track' && j.name === 'test one.wav', j.app);
   c.is('ten steps a second of the song', j.step === 0.1 && j.n >= least - 3 && j.n <= most + 3, j.n + ' steps; ' + least.toFixed(0) + ' to ' + most.toFixed(0) + ' wanted');
   c.is('all four layers have every step', [j.low, j.synth, j.voice, j.highs].every((a) => a.length === j.n));
   c.is('the bass was heard', Math.max(...j.low) > 0.2, 'bass up to ' + Math.max(...j.low));

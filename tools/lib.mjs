@@ -65,7 +65,7 @@ export async function open(browser, url, o = {}) {
     performance.now = () => now;
     window.setTimeout = (f, ms, ...a) => add(() => f(...a), ms); window.setInterval = (f, ms, ...a) => add(() => f(...a), ms, Math.max(1, ms || 1));
     window.clearTimeout = window.clearInterval = window.cancelAnimationFrame = (i) => q.delete(i);
-    window.requestAnimationFrame = (f) => add(f, 16 - (now % 16), 0, true);
+    window.requestAnimationFrame = (f) => { const T = window.__tick || 16; return add(f, window.__tick ? (Math.floor(now / T + 1e-6) + 1) * T - now : 16 - (now % 16), 0, true); }; // __tick: milliseconds from one frame to the next
     window.__pass = (ms) => { const end = now + ms; for (;;) { let k = 0, b = null; for (const [i, t] of q) if (t.at <= end && (!b || t.at < b.at)) { b = t; k = i; } if (!b) break; now = Math.max(now, b.at); if (b.every) b.at = now + b.every; else q.delete(k); b.fn(b.raf ? now : undefined); } now = end; };
   });
   await page.addInitScript(({ keep, firstVisit, proven, passHome, pre }) => {

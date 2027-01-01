@@ -162,7 +162,9 @@ function pelvyMotes(dt, hostFF, hb, lx, ly, k) {
       mx = lerp(m.x, lx, e) + Math.sin(m.q * Math.PI) * m.arc * 0.4,
       my = lerp(m.y, ly, e) - Math.sin(m.q * Math.PI) * m.arc;
     ex.fillStyle = 'rgba(200,236,255,' + (0.85 * Math.sin(m.q * Math.PI)).toFixed(3) + ')';
-    ex.fillRect(mx - 0.8 * k, my - 0.8 * k, 1.6 * k, 1.6 * k);
+    ex.beginPath();
+    ex.arc(mx, my, 0.9 * k, 0, 2 * Math.PI); // round: in her dark room a square shows
+    ex.fill();
   }
 }
 /* where he is heading: the nearest Echo still in the air, or a lazy point somewhere in the room.
@@ -355,7 +357,7 @@ function pelvyLantern(dt, hostFF, floorY, now) {
   // inside Wren he is gone into her cascade; inside Gali he is under the water (dimmer, through it)
   const seen =
     hostFF && drawnIn
-      ? 1 - (inGali ? gbPelvy().is : BB.pelvy || 0)
+      ? 1 - (inGali ? gbPelvy().is : BD.pelvy || 0)
       : hostFF && shape === 'cyn'
         ? clamp(1 - (ff.t - 1.2) / 0.3, 0, 1) + clamp((ff.t - ff.dur + 2) / 1.5, 0, 1)
         : 1;

@@ -157,6 +157,7 @@ function arcReset(fromFile) {
   arcWaited = 0;
   arcFound = false;
   arcClock = performance.now();
+  bhForget();
 }
 // one listen of the arc. returns where the intensity should head.
 function autoArc(raw, earsDt) {

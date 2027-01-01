@@ -6,8 +6,7 @@
    CONTENTS
      · the ear itself: the middle of the sound, and its sides
      · a reading held against its own recent range
-     · the voice: it comes in, it holds, it stops, it fades. that is what she moves to, even when the note stays the same
-     · the melody: how high it is singing, and whether a machine is holding the note
+     · the melody: how high it is singing
      · the beat: how far apart, and where in it we are, so she can land on it and not after it
    ====================================================================== */
 
@@ -22,35 +21,12 @@ const BE = {
   buf: null,
   sides: null,
   bass: 0, // 0..1, in its own range right now
-  thump: 0, // jumps to 1 as the bass lands, and falls
   voice: 0,
   sung: 0, // the melody: -1 low, 0 in its middle, 1 high
   sure: 0, // how clearly there is one
-  clear: 0, // the same, right this moment
-  // the voice, as it is delivered
-  syllable: 0, // jumps as it comes in (as much as it came in by), and falls
-  came: 0, // how many times it has come in
-  force: 0, // how hard, the last time
-  held: 0, // how long it has been held since, in seconds
-  gone: 0, // how long it has been silent
-  stop: 0, // 1: it stopped, clean. she stops with it
-  on: false,
-  top: 0,
-  low: 0,
-  apart: 1, // seconds between the last two times it came in
-  // the note a machine holds: a line with no bend in it, that gets from one note to the next in a square step
-  wire: 0, // 0 a throat, 1 a machine
-  steps: 0, // how many square steps so far
-  leap: 0, // the last one, in piano keys, up or down
-  fine: 0, // the note to a hundredth of a key
-  bend: 40, // how much it has been bending, in hundredths of a key
-  sat: 67, // the key it was sitting on
   bassR: { lo: -60, hi: -30 },
   voiceR: { lo: -60, hi: -30 },
-  soft: 0,
   hit: 0,
-  moved: 0,
-  hop: false,
   note: 67,
   mid: 67,
   wide: 3,
@@ -79,7 +55,7 @@ function beHitNow(bin) {
 /* a singer stands in the middle of a mix and most of the rest is spread to the sides. so: one ear on everything, one on
    what differs between left and right, and what is left when the second is taken from the first is mostly the voice (and
    the bass). a sound with no sides loses nothing by it */
-function beEar() {
+function beEar(d) {
   if (BE.from !== analyser) {
     const ear = () => {
       const a = actx.createAnalyser();
@@ -107,6 +83,7 @@ function beEar() {
   BE.side.getFloatFrequencyData(BE.sides);
   const bin = actx.sampleRate / BE.an.fftSize;
   BE.hit = beHitNow(bin);
+  bdHear(bin, d); // what lands in her (bode-hear.js)
   // from here on BE.buf is the middle alone, in decibels
   for (let i = 1; i < Math.min(BE.buf.length, 3400 / bin); i++) {
     const all = Math.pow(10, Math.max(-120, BE.buf[i]) / 10),
@@ -130,35 +107,6 @@ function beLoud(lo, hi, bin) {
   for (let i = Math.max(1, Math.floor(lo / bin)); i <= Math.ceil(hi / bin); i++) s += Math.pow(10, Math.max(-120, BE.buf[i]) / 10);
   return 10 * Math.log10(s);
 }
-/* how the voice is delivered. v: how much of it there is, 0..1. coming in is a rise from the last quiet moment; a stop is a
-   fall that takes no time; anything slower is a fade, and a fade does not freeze her, it lets her down */
-function beVoice(v, d) {
-  BE.soft += (v - BE.soft) * beEase(d, 0.012);
-  const e = BE.soft;
-  if (!BE.on) {
-    BE.gone += d;
-    BE.low = Math.min(BE.low + d * 0.12, e);
-    // a drum is loud but has no note in it: only something that sings counts as the voice coming in
-    if (e > BE.low + 0.17 && e > 0.24 && BE.clear > 0.25) {
-      BE.on = true;
-      BE.force = clamp((e - BE.low) * 1.5, 0.35, 1);
-      BE.apart = Math.min(2, BE.held);
-      Object.assign(BE, { syllable: BE.force, came: BE.came + 1, held: 0, gone: 0, stop: 0, top: e });
-    } else if (BE.gone > 0.2 && e > 0.16 && e > BE.low - 0.05 && BE.clear > 0.5) {
-      // it never left: a drum was only louder for a moment
-      Object.assign(BE, { on: true, gone: 0, stop: 0, top: e });
-    }
-  } else {
-    // still in: the top follows it up at once, and comes down slower than a stop does
-    BE.top = Math.max(e, BE.top - d * 0.9);
-    // less of it, and no note left in it: gone. a great deal less of it: gone too, whatever still rings behind it
-    if ((e < BE.top - 0.13 && BE.clear < 0.3) || e < BE.top - 0.27 || e < 0.1) {
-      BE.on = false;
-      BE.low = e;
-      if (e < BE.top - 0.13) BE.stop = clamp((BE.top - e) * 3, 0.4, 1);
-    }
-  }
-}
 /* the note that stands out most, with its own overtones counted in, and a pull toward the note before it: a melody moves in
    steps more than in leaps */
 function beMelody(bin, d) {
@@ -181,59 +129,13 @@ function beMelody(bin, d) {
     }
   }
   const clear = clamp((best - all - 12) / 22, 0, 1);
-  BE.clear = clear;
   BE.sure += (clear - BE.sure) * beEase(d, 0.12);
   BE.note += (at - BE.note) * beEase(d, 0.035);
   BE.mid += (BE.note - BE.mid) * beEase(d, 3);
   BE.wide += (Math.abs(BE.note - BE.mid) - BE.wide) * beEase(d, 4);
   const v = clamp((BE.note - BE.mid) / (1.5 * BE.wide + 1.2), -1, 1) * clamp(BE.sure * 1.6, 0, 1);
   BE.sung += (v - BE.sung) * beEase(d, 0.05);
-  beWire(at, bin, d);
 }
-/* is a machine holding this note? a throat bends a note all the time, by a tenth of a key and more; tuned hard, it sits still
-   to within a few hundredths, and goes to the next one without passing through what is between them */
-function beWire(at, bin, d) {
-  // its strongest overtone shows the bend best: read where that peak truly is, between the steps the ear hears in
-  let top = -200,
-    cents = BE.fine;
-  for (let k = 1; k <= 4; k++) {
-    const f = (440 * Math.pow(2, (at - 69) / 12) * k) / bin;
-    let i = Math.round(f);
-    for (let j = Math.floor(f * 0.972); j <= Math.ceil(f * 1.029); j++) if (BE.buf[j] > BE.buf[i]) i = j;
-    const a = BE.buf[i - 1],
-      b = BE.buf[i],
-      c = BE.buf[i + 1];
-    if (b <= top || b < a || b < c) continue;
-    top = b;
-    cents = 1200 * Math.log2(((i + (0.5 * (a - c)) / (a - 2 * b + c || 1)) * bin) / k / 440) + 6900;
-  }
-  const off = Math.abs(cents - BE.fine);
-  if (off > 65) {
-    // it is somewhere else already
-    BE.fine = cents;
-    BE.moved = 0;
-    BE.hop = true;
-  } else {
-    BE.moved += d;
-    BE.fine += (cents - BE.fine) * beEase(d, 0.06);
-    BE.bend += (off - BE.bend) * beEase(d, 0.07);
-    const sat = Math.round(BE.fine / 100);
-    if (BE.moved > 0.04) {
-      // it left one key and sat down on another with nothing in between
-      if (sat !== BE.sat && BE.hop && BE.on && Math.abs(sat - BE.sat) < 8 && BE.bend < 18) {
-        BE.steps++;
-        BE.leap = sat - BE.sat;
-      }
-      BE.sat = sat;
-      BE.hop = false;
-    }
-  }
-  // in the middle of a step there is nothing to read: what it was a moment ago still holds
-  if (BE.on && BE.moved < 0.05) return;
-  const is = BE.on ? clamp((19 - BE.bend) / 9, 0, 1) * clamp(BE.sure * 1.5 - 0.35, 0, 1) : 0;
-  BE.wire += (is - BE.wire) * beEase(d, is > BE.wire ? 0.045 : 0.1);
-}
-
 /* ---- the beat ----
    the last eight seconds of hits are laid over themselves at every distance a beat can have; the distance where they fall
    on each other is the beat. then: where in it are we? */
@@ -260,7 +162,7 @@ function beFindBeat() {
     // a beat sits best around 110 a minute; one already found is not given up lightly
     const like = Math.exp(-Math.pow(Math.log2(l / 54) / 0.75, 2)),
       kept = Math.abs(l * BE_TICK - BE.period) < 0.025 ? 1.15 : 1,
-      s = (same(l) + 0.6 * same(l * 2) + 0.4 * same(l * 4)) * like * kept;
+      s = (same(l) + 0.6 * same(l * 2) + 0.5 * same(l * 3) + 0.4 * same(l * 4)) * like * kept; // the third: a dotted rhythm is not the beat
     if (s > best) {
       best = s;
       lag = l;
@@ -288,29 +190,23 @@ function beFindBeat() {
 }
 // what only passes with time, once a frame: how far into the beat, how long since. d: real seconds
 function beClock(d) {
-  BE.thump *= Math.exp(-d * 8);
-  BE.syllable *= Math.exp(-d * 6);
-  BE.stop *= Math.exp(-d * 2.2);
-  BE.held += d;
   BE.beats += d / BE.period;
   if (listening) return;
   // nothing playing: she sways to herself
   BE.steady += (0 - BE.steady) * beEase(d, 0.8);
-  for (const k of ['bass', 'voice', 'sung', 'sure', 'wire']) BE[k] += (0 - BE[k]) * beEase(d, 0.3);
+  for (const k of ['bass', 'voice', 'sung', 'sure']) BE[k] += (0 - BE[k]) * beEase(d, 0.3);
 }
 /* one listen. it goes with Ay-Vee's own ears (analyse), about eighty times a second whatever the screen manages: on a slow
    machine she drops frames, never a word */
 function beListen(d) {
-  const bin = beEar(),
+  const bin = beEar(d),
     low = beLoud(35, 130, bin),
     mid = beLoud(220, 3000, bin),
     b = beRange(BE.bassR, low, d, 7),
     v = beRange(BE.voiceR, mid, d, 9);
-  if (b > BE.bass + 0.3) BE.thump = Math.max(BE.thump, b);
   BE.bass += (b - BE.bass) * beEase(d, b > BE.bass ? 0.018 : 0.09);
   BE.voice += (v - BE.voice) * beEase(d, v > BE.voice ? 0.03 : 0.12);
   beMelody(bin, d);
-  beVoice(v, d);
   const n = Math.floor((BE.left + d) / BE_TICK);
   BE.left += d - n * BE_TICK;
   for (let i = 0; i < n; i++) {

@@ -12,41 +12,13 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
     twitchy. Now she hangs in the middle and long waves go through her, as in his recording of her from before
     (`preview/js/bode-move.js`; DESIGN.md, 13). The breaking, the thrown light, the straight lines and her Focus stayed.
     **Turned down on 1 Jan 2027:** static, not dancing, too many strings to tell what answers what.
-  - **1 Jan 2027 · Bod-e's sketch is loved. START HERE.** Five rounds, and the last one is the one to build from: `tools/sketches/bod-e/`
-    (its README says what is what). She goes into the test copy once he says it is her.
-    - *What the sketch is:* a real rig in a real room. A kick lands in her hips, folds her knees, runs up nine small bones in her back, and
-      her head, arms and hair come after. One slow roll travels up her, four beats long. Arms and legs are soft chains, no hinge to see.
-    - *Hands:* never raised and kept there, never stiff, never on top of her body. They are always on a path, loose, and bump with the beat.
-    - *She reads as her:* narrow shoulders, a waist, hips that carry it, long hair, a skirt of light. Two lines say she has a body. Never a closed skin.
-    - *The release:* she keeps no form. Her light fills the room from far behind her to past your eye, carried and never placed, and how it is
-      carried changes with the song: thrown out, a tilted wheel, a fountain, a tunnel, two wings, a breath on the voice, home.
-    - *The thread:* a quiet held line (a violin) is one thin magenta thread where her two halves meet. The cuts, the white and the black never cut it.
-    - *The quiet hits:* each one is a thin hoop that slips off her at its own height, low at her hips, highest round her head.
-    - *What the build still has to solve:* in the sketch her dance is written for one song and her ears heard the whole song beforehand. In the app she picks her own
-      moves on any song, live, and hears the held line and the quiet hits live. Then frames on his card at 120, which the sketch says nothing about.
-  - **1 Jan 2027 · Bod-e, thought through again (before the sketch).** The old Bod-e (`js/bode.js`, `js/body.js`, the live app) plus who she is.
-    Nothing is built until he has seen a short sketch of her moving (on 22hrs, next to the old one) and says it is her.
-    - *Who she is:* she is not fighting the room. She enjoys every bit of it, the question too: spread across the room, or not yet.
-      It is a pleasure to think about, never a struggle. She holds herself in by staying in motion, because it feels that good.
-    - *How she stands in it:* head down and inside herself, arms up and open, hands loose. Inward at the top of her, open at the sides.
-      The two sides are one body, never copies: one reaches up long and stays in the shadow, the other bends and catches the light, and they
-      trade. Only in the spread are they equal. She is the brightest thing in a dark room; its lights are small, soft and far off.
-      Reread her page in the lore doc (private) before building.
-    - *Her body:* two halves that belong together, as the mirror in his 22hrs reel made them, and they never stop moving. Her height barely
-      changes, her width does. Pressed together she is pointed at both ends (not yet); parting, she is wide with a small dent at the top and
-      bottom where the halves meet (maybe). She flows through these states, back and forth, with no steps and no strain,
-      until at one point she goes all out.
-    - *The spread:* rare, and hers to decide. Cuts go across her, strips slide sideways, white (a placed Blind), then she streaks out equally
-      to both sides, and gathers herself back in afterwards.
-    - *The circles come back.* The test copy had dropped them. They are the part of her that leaves: each one comes from a sound you can
-      hear, only a few at a time, and they are the steady thing her shape is read against.
-    - *Every move starts somewhere, travels through her and leaves as a circle.* Bass: low, the hips first, then up. Voice: the chest opens
-      and stays open while the word is held. Melody: the swirl. A build: gathered in, tall and narrow, no circles. The drop: a crumple, then
-      the spread. The song stops: frozen mid-move, only the heart lit, then the exhale. A held note: she fades, snaps back, echoes as circles.
-      Her thread: at peace, slow and open.
-    - *Focus:* the one time the question is gone. Kept as it is.
-    - *Order:* old Bod-e's movement and everything she heard, in the new room, first. Then what he loves (the pointed shape, the breaking, the
-      Focus), one at a time; whatever costs her the flow goes. Far fewer lines, with dark between them. Compared with the old one sound by sound.
+  - **1 Jan 2027 · Bod-e is in the test copy. START HERE.** The sketch he loved (`tools/sketches/bod-e/`), built so that she chooses for herself, live, on any song:
+    `bode-hear.js` (what lands), `bode-rig.js` (her bones), `bode-dance.js` (what she means to do), `bode-light.js` (her sparks), `bode-around.js` (circles,
+    hoops, thread, lines, hair), `bode-draw.js` (how it gets on the screen). DESIGN.md, 13 has her rules; who she is: her page in the private lore doc.
+    - *Checked 1 Jan:* the whole function list on the test copy (172 runs: 157 pass, 15 need his hands), `bode_lines.mjs`, `bodies_lines.mjs`, `gali_lines.mjs`,
+      `bode_time.mjs`, the linters, and a cold reader (20 findings; the ones that change anything are fixed, most with a line in `bode_lines.mjs`). Left from it: her
+      rig still makes some hundred small arrays a step; worth a look only if his card shows hitches.
+    - *Waits for:* his eyes, and the frames on his card at 120. If it is too much for it, the guard takes sparks away first (`sparksNow`).
     After her: her ears for the others, and a cold reviewer.
   - **Found on the way, for all of them:** on a loud master the bass band sits at its ceiling most of the time, so Gali, Wren and
     Hingez get a flat line there too. Bod-e's ears could serve everybody. It changes how all of them move and what Auto hears, so it

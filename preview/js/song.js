@@ -164,6 +164,7 @@ function momentsFade(dt) {
     MO.rise *= fade120(0.9);
     MO.hush *= fade120(0.9);
     MO.still *= fade120(0.98);
+    MO.thread *= fade120(0.98);
   }
 }
 

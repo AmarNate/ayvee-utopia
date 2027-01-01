@@ -18,11 +18,13 @@ const AV = Object.freeze({
     {
       v: 'α1.6 sketch',
       name: 'Three stand up',
-      day: '30 Dec 2026',
+      day: '1 Jan 2027',
       what: [
         'A test copy. Bod-e, Gali and Wren are drawn by the graphics card now: real bodies, with real light. Tap them.',
-        'Bod-e is light, and her body is her holding it in. Watch her rims: where they fade she has lost hold, and she has to haul it back. Tap her and she loses it right there. In a Focus she lets go of all of it.',
-        'Nothing holds her but herself: she hangs in the middle of the room, turns, leans and never keeps one shape. The bass swells her, the voice draws the light out of her. When a machine holds the note, her lines go straight and step square.',
+        'Bod-e has a body to move now: a kick lands in her hips, rolls up her back, and her arms and hair come after. She picks her own moves, live, on any song.',
+        'Two lines say where she is; the rest of her is light. A quiet note that holds is a thin thread down the middle of her, and nothing cuts it. Small things at the back of a song slip off her as hoops.',
+        'In a Focus she lets go: her light fills the whole room, from far behind her to past your eye, and the song decides how it is carried. Now and then a big drop does it too.',
+        'She stands in the part of the window that is free, and grows when you slide the controls away or Immerse.',
         'Gali is a body of water. The lamp\u2019s light goes through her onto the floor.',
         'Wren is the only light in a room of black stone. How he flies has not changed.',
         'The frame readout is in the Lab, under numbers.',

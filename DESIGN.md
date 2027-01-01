@@ -156,43 +156,31 @@ Small sounds touch the light; only kicks and claps push the body. Bod-e's sketch
 On 28 Dec 2026 every look an embodiment had before was set aside. What stays is who they are: their names, their colours, what
 they do with a song. These rules come out of the first three (Gali, Bod-e, Wren).
 
-- **A body is made of something, and it is what its name already says.** Gali is water. Bod-e is light holding
-  itself in a shape.
+- **A body is made of something, and it is what its name already says.** Gali is water. Bod-e is light
+  that dances.
   Wren is a spark. The material decides everything after it.
 - **One light, and it does real work.** Every body has one light, and that light lands on something: through Gali onto the floor, out
-  of Bod-e's gaps over the whole room, from Wren over the stones. If a light is only drawn and lands nowhere, it goes.
-- **The three relate to light differently:** Gali bends it, Bod-e fights to hold it in, Wren carries it through the dark. The next one needs a fourth way.
+  of Bod-e's heart over the whole room, from Wren over the stones. If a light is only drawn and lands nowhere, it goes.
+- **The three relate to light differently:** Gali bends it, Bod-e is it, and lets it go, Wren carries it through the dark. The next one needs a fourth way.
 - **Depth is shadow.** What the light does not reach stays black. Nothing is lifted to be seen.
 - **The song moves the material, not a size.** Bass, voice, build, drop, hush each do what that material would do.
 - **A Focus changes where you are, not how bright it is.** You see Pelvy through Gali; Bod-e lets go and goes
   round you; Wren leaves nobody in
   charge of the room.
-- **Bod-e is being thought through again** (1 Jan 2027, NEXT.md). Her movement below was turned down, and there is no fight in her any
-  more: whether to spread across the room is a question she enjoys. Her shape, the breaking and her Focus stand.
-- **Bod-e's body is an act, not a thing** (29 Dec, in place of the woven one). There is no material: her rims and her skin are the
-  hold, and they are only as bright as she is holding. Three things follow:
-  - *A rim that fades is her losing.* It comes apart into its threads, the light goes out there, and it lands on the room in
-    her place's colour. Nothing fades for looks.
-  - *She loses one place at a time.* The strain mounts with the song and gives on a hit, so a loud song reads as one long fight
-    and not as a flicker. In a build she loses nothing; on the drop, everything at once.
-  - *She hangs, and her heart never leaves the middle* (30 Dec, later, out of a recording of her from before). No root, no swing from
-    side to side, and no swimming about either: whatever carries her about the room or kicks her on a word reads as a glide and a
-    twitch. She turns, leans and lets one long wave after another go through her.
-  - *She has one clock.* Everything that moves her runs on it. A full song runs it faster, a silence all but stops it, and it never
-    jumps. A new movement goes on that clock or it does not go in.
-  - *The song gets at the light, and her body answers late.* The light is quick: her heart, her currents, what breaks. The body is
-    slow: the bass swells her from the heart outward, the voice leans and bends her after the light it draws out.
-  - *A hit hurries her, it never moves her.* Her face is five slow waves that never line up twice. A hit makes them run faster for a
-    moment; it does not set a new shape.
-  - *Every spring in her body stops where it is going.* Nothing swings past and comes back. Only the light may do that.
-  - *She comes to a point at both ends,* and her roots are loose ends now: veils that come off her edge, lie along her and trail.
-  - *Only a Focus stands her up.* She comes upright, reaches down to the floor as she opens, and it is the same Focus as before.
-  - *She hears for herself* (`bode-ears.js`). On a loud song the four bands sit at their ceiling and say nothing, so everything
-    she moves to is held against the song's own last few seconds, and the voice is found in the middle of the mix.
-  - *A note held by a machine looks like one.* Straight, square steps, and a ripple and beads so fine that from a distance the
-    rim is one line. A throat never sets it off.
-  In a Focus the same currents, on the same round (up the middle, over, down, back to the root), open until they go round the
-  whole room.
+- **Bod-e is light with a body to move** (1 Jan 2027; it replaces everything said here about her from 28 to 30 Dec: the woven body, the fight, the
+  hanging wave). She enjoys the room, and the question whether to let go. What holds for her:
+  - *She chooses, the song moves her.* What she means to do is slow and hers (`bode-dance.js`: a way for her arms, a side to face, a turn, for four or
+    eight beats). What happens in the song lands in her rig and travels (`bode-rig.js`). The two never mix: no hit sets a pose.
+  - *A hit is a push.* It takes three hundredths of a second to arrive, and the more she is already thrown about, the less the next one adds.
+  - *Her hands are on a way, never in a place,* loose, and beside her head, never over it or lying on her.
+  - *Her light is late, her heart is not.* Her heart is the smallest and the clearest thing in the room, and everything streams from it.
+  - *Two lines, never a skin.* They turn with her outline, and the note she hears is a light on them.
+  - *Every kind of sound has one answer:* a kick is the hips and a circle; a clap a shoulder; a quiet hit a hoop at its own height; a held line the
+    thread; the voice opens her chest and carries the light out of her hands. So you can tell what answers what.
+  - *When she lets go she keeps no form.* The same light fills a real room, from behind her to past your eye, and is carried: thrown, a wheel, a
+    fountain, a tunnel, two wings, a breath. No two in a row the same. Three rings stay, as what all of it is read against.
+  - *The cuts, the white and the black come once,* at the moment she lets go, never in calm light; the thread goes on through all three.
+  - *She stands where nothing lies over her:* between the top of the window and the song's controls, and grows when they go.
 - **Nothing goes white, nothing is a square, nothing is a drawn outline.** The brightest channel bends under 0.92.
 - **Movement that was already right is not touched.** Wren is on the same spot of the screen as before, to the pixel.
 

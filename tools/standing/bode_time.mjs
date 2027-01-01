@@ -1,19 +1,32 @@
 // Bod-e does the same in the same time at 30, 60, 120 and 144 frames a second
 import { startBrowser, startServer, open } from '../lib.mjs';
-const b = await startBrowser(), srv = await startServer(new URL('../../preview/index.html', import.meta.url).pathname);
-const p = await open(b, srv.url + '/build.html', { size: { width: 320, height: 180 }, proven: true, init: () => { window.__byHand = true; } });
-for (const f of [30, 60, 120, 144]) console.log(JSON.stringify(await p.evaluate((fps) => {
-  Math.random = () => 0.37;
-  for (const [k, v] of [['grip', 0.2], ['burst', 0], ['tall', 1]]) Object.assign(BB[k], { v, s: 0 });
-  for (const q of BB.spine) Object.assign(q, { x: 0, z: 0, a: 0, vx: 0, vz: 0, va: 0 });
-  BE.steady = 1; BE.period = 0.5; BE.beats = 0; BE.voice = 0.6; BE.bass = 0.6; BE.came = 0; BM.came = 0; Object.assign(BM, { clock: 0, faces: 0, hurry: 0, round: 0, pace: 0.6, loud: 0, lift: 0, way: [0, 1, 0], to: [0, 1, 0], pour: [0, 0, 0], late: [0, 0, 0], tick: 0, much: 1, up: 0, hairOn: false, hairDue: 0, swell: { v: 0, s: 0 }, give: { v: [0, 0, 0], s: [0, 0, 0], to: [0, 0, 0] } });
-  for (const l of BB.lost) Object.assign(l, { on: false, open: 0, out: 0, vo: 0, heal: 0, big: 0 });
-  Object.assign(BB.swing, { x: 0, z: 0, vx: 0, vz: 0 });
-  Object.assign(BB, { t: 0, run: 0, turn: 0, wander: 0, idle: 0, strain: 0.3, core: 0.6, was: { slam: 0, punch: 0 } }); BB.sparks.length = 0;
-  dt = 1 / fps; synth = 0.5; highs = 0; Ii = 0.6; vox = 0; punch = 0; MO.slam = MO.rise = MO.hush = 0; ff.on = false;
-  BE.thump = BE.syllable = BE.stop = BE.held = 0;
-  let far = 0, shut = 0, pour = 0, burst = 0, grip = 0, out = 0, fights = 0, was = 0;
-  for (let i = 1; i <= 6 * fps; i++) { const t = i / fps, w = (i - 1) / fps; punch *= Math.exp(-7 * dt); MO.slam = Math.max(0, MO.slam - dt / 1.1); for (const h of [0.5, 1.1, 1.7]) if (w < h && t >= h) punch = 0.9; if (w < 1 && t >= 1) bbLose(0, 0.6, 0.9); MO.rise = t > 2.6 && t < 3.6 ? 1 : 0; if (w < 3.6 && t >= 3.6) MO.slam = 1; BE.beats += dt / BE.period; BE.thump *= Math.exp(-8 * dt); BE.held += dt; BE.syllable *= Math.exp(-6 * dt); for (const h of [0.4, 1.3, 2.2]) if (w < h && t >= h) { BE.came++; BE.on = true; BE.held = 0; BE.syllable = BE.force = 1; BE.apart = 0.9; BE.thump = 1; } bbStep(dt); far = Math.max(far, Math.abs(BM.give.v[0])); shut = Math.max(shut, BM.swell.v); pour = Math.max(pour, v3len(BM.pour)); burst = Math.max(burst, BB.burst.v); grip = Math.max(grip, BB.grip.v); if (t < 2.6) out = Math.max(out, ...BB.lost.map((l) => l.out)); }
-  return { fps, far: +far.toFixed(3), at: BM.p.map((v) => +v.toFixed(2)), turned_to: +BM.m[4].toFixed(2), swell: +shut.toFixed(3), pour: +pour.toFixed(3), hair: +BM.hairNow[30].toFixed(2), light_out: +out.toFixed(3), grip: +grip.toFixed(3), burst: +burst.toFixed(3), run: +BB.run.toFixed(2), round: +BB.turn.toFixed(2), light: +BB.core.toFixed(3) };
-}, f)));
+const b = await startBrowser(), srv = await startServer(new URL('../../preview/index.html', import.meta.url).pathname), rows = [];
+for (const fps of [30, 60, 120, 144]) {
+  const p = await open(b, srv.url + '/build.html', { size: { width: 320, height: 180 }, proven: true, init: () => { window.__byHand = true; } });
+  rows.push(await p.evaluate((fps) => {
+    document.querySelector('#shapes [data-shape=bode]').click(); window.__pass(300); paused = true;
+    // the same start, the same luck, the same song: three kicks, a clap, a held note; then she lets go
+    Math.random = () => 0.37; RIG.at = null; RIG.mem.length = 0; RIG.clock = RIG.ring = RIG.busy = 0; RIG.elbow = [null, null]; RIG.chains = [null, null, null, null]; RIG.kicks = RIG.claps = 0;
+    for (const q of [RIG.hips, RIG.turned, RIG.back, RIG.head, ...RIG.arms, RIG.chest, RIG.place, RIG.face, RIG.voice, RIG.bass, RIG.open]) { q.v.fill(0); q.d.fill(0); q.push.fill(0); } RIG.arm.v = PATHS.hug.slice(); RIG.arm.d.fill(0);
+    Object.assign(DANCE, { beat: 0, free: 0, gather: 0, since: 0, path: 'hug', rested: 0, loud: 0.6, calm: 0.2, alive: 1, face: 0, x: 0, z: 0, spin: null, spun: 0, way: 'throw', wayFor: 0, carry: {} }); DANCE.out.on = false;
+    Object.assign(LT, { t: 0, due: 0 }); SP.here.fill(0); SP.held.fill(0);
+    listening = true; for (const k in MO) MO[k] = 0; ff.on = false; Ii = 0.8; synth = 0.8; BE.steady = 0; BE.voice = 0.5; BE.bass = 0.5; BH.held = 0; BH.out.length = 0;
+    const out = { fps }, n = (v) => v.map((q) => +q.toFixed(2)), d = 1 / fps;
+    for (let i = 1; i <= Math.round(9 * fps); i++) {
+      const t = i / fps, was = (i - 1) / fps, at = (s) => was < s && t >= s - 1e-9;
+      for (const s of [0.5, 1, 1.5]) if (at(s)) BH.out.push(['kick', 1, 0, performance.now()]); if (at(1.25)) BH.out.push(['clap', 1, 0, performance.now()]);
+      BH.held = t > 2 && t < 4 ? 1 : 0;
+      if (at(5)) { DANCE.rested = 99; arcWaited = 99; MO.slam = 1; } MO.slam = Math.max(0, MO.slam - d / 1.1); dt = realDt = d; bodeMoves(d);
+      if (at(1.75)) Object.assign(out, { heart: n(RIG.at.heart), head: n(RIG.at.head), hand: n(RIG.at.arm[0][9]) });
+      if (at(3.5)) Object.assign(out, { thread: +seam.a.toFixed(2), long: +seam.long.toFixed(2), hair: n([...HAIR[3].at.slice(33)]) });
+      if (at(8)) { let r = 0, k = 0, tail = 0; for (let m = 0; m < SP_ALL; m++) if (SP.here[m]) { r += Math.hypot(SP.x[m], SP.y[m], SP.z[m]); k++; tail += SP.held[m]; } Object.assign(out, { free: +DANCE.free.toFixed(2), light_out: +(r / k).toFixed(2), tails: +(tail / k).toFixed(1) }); }
+    }
+    return out;
+  }, fps));
+  await p.close();
+}
+for (const r of rows) console.log(JSON.stringify(r));
+const far = (k) => Math.max(...rows.map((r) => Math.hypot(...[].concat(r[k]).map((v, i) => v - [].concat(rows[2][k])[i]))));
+const ok = far('heart') < 0.06 && far('head') < 0.09 && far('hand') < 0.12 && far('thread') < 0.05 && far('light_out') < 0.35 && far('free') < 0.03 && far('tails') < 2;
+console.log(ok ? 'PASS' : 'FAIL', 'the same at 30, 60, 120 and 144', ['heart', 'head', 'hand', 'thread', 'hair', 'light_out', 'tails'].map((k) => k + ' ' + far(k).toFixed(3)).join(', '));
 await b.close(); srv.close(); process.exit(0);

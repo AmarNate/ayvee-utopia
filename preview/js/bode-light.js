@@ -1,524 +1,566 @@
 /* ======================================================================
    AY-VEE · BOD-E · HER LIGHT (α1.6 sketch)
-   what the graphics card draws of her. bode-body.js decides how she moves.
-
-   She is light, and her body is her holding it in. Currents of light rise through her middle and come down along her
-   edge; her rims are the hold. Where she loses it, the rim frays and fades, the light goes out through there, and it
-   lands on the room. Nothing else holds her: she hangs in the room, turned any way. In a Focus nothing is held: the same
-   currents open until they go round the whole room.
+   she is made of sparks. each has its own place on her rig and twirls round it, some stream out of her heart along her arms
+   and off her hands, and a third kind is only there when she lets go: then all of them are the room, from far behind her to
+   past your eye, carried by something and never placed. bode-draw.js puts on the screen what this decides.
 
    CONTENTS
-     · her shape: the line through her, her outline, where the light presses, where she has lost hold
-     · THE LINES: currents, rims and roots, each worked out by the card from a number (no list is sent)
-     · the light she throws: through what she has lost hold of, onto the room
-     · THE AIR: a picture at half the size
-     · HER: the room, her skin, and everything put together
+     · what she feels right now (FEEL): hits rise over a few frames, they never switch on
+     · her sparks, and the tables of bones they sit on
+     · where a spark belongs on her
+     · what carries it when she is the room
+     · one spark, one step; the trail it leaves
+     what comes off her, her lines, her hair and the thread: bode-around.js
    ====================================================================== */
 
-const BODE_LINES = { veil: 80, current: 840, open: 2300, rim: 26, root: 84, hair: 150 };
+// how long a way is. thousands of these a frame, and the browser's own is several times slower
+const farOff = (a, b, c = 0) => Math.sqrt(a * a + b * b + c * c);
 
-const BODE_SELF = `
-const float FLOOR = -1.2, SPAN = 2.62, LEN = 2.1, PI = 3.14159265;
-const int LOST = 6;
-uniform vec4 uPose;         // where a Focus roots her (x), how long, how wide, how tight she holds herself
-uniform vec3 uPlace;        // where she is in the room
-uniform mat3 uFrame;        // how she is turned: her own three directions
-uniform vec4 uSpine[9];     // the line through her, end to end (x, z), how far she is twisted there, how full she is there
-uniform vec4 uPour;         // the light the voice draws out of her: which way (as she feels it), how much
-uniform vec3 uLate;         // the same way, a moment ago
-uniform vec4 uFace;         // how two-sided and three-sided she is round herself, and which way that faces
-uniform float uWire;        // a machine is holding the note: her lines go straight, step square, and rub against themselves
-float turn_ = 0.0;          // how far she is twisted at the height last asked for
-float full_ = 1.0;          // and how full she is there
-uniform vec4 uPush;         // the light pressing: how hard, where it wanders; which way it is thrown (x, z)
-uniform vec4 uAt[LOST];     // a place where she loses hold: which way (x, z), how high, how wide
-uniform vec4 uGo[LOST];     // how far the hold is gone there, how far the light gets out, how it closes again, its colour
-uniform vec4 uHold;         // the hold itself: how much of it there is, how tight, how far everything bursts, how bright she is
-uniform vec4 uRoom;         // a Focus: how far she has opened, how many stacks, a wave running out (how far, how strong)
-uniform vec3 uInk;
-uniform vec3 uPal[10];      // her colours, in the order of the rainbow
-vec3 pal(float v) {
-  v = mod(v, 10.0);
-  int i = int(v), j = i == 9 ? 0 : i + 1;
-  return mix(uPal[i], uPal[j], smoothstep(0.1, 0.9, v - float(i)));
+const INK = COLS_RGB.map((c) => c.map((v) => Math.pow(v / 255, 2.2)));
+const SP_KIND = { chest: 0, head: 1, arm: 2, leg: 3, skirt: 4, flow: 5, free: 6 },
+  SP_MANY = { body: 760, flow: 250, free: 1250 },
+  SP_ALL = SP_MANY.body + SP_MANY.flow + SP_MANY.free,
+  TRAIL = 30, // places a spark remembers, sixty a second
+  SP_BOX = [3.5, 2.15, 4.3, -5.2]; // the space she fills: to the sides, up and down, toward you, away
+const FEEL = {
+  voice: 0,
+  bass: 0,
+  tone: 0.5,
+  echo: 0,
+  rung: 0,
+  punch: 0,
+  clap: 0,
+  hitP: 0,
+  hitC: 0,
+  hat: 0,
+  flash: 0,
+  low: [0, 0, 0, 0],
+};
+const heart = { ci: 0, hit: 0, ink: null, hueAt: -9, kickAt: -9 };
+const SP = {};
+for (const k of [
+  'x',
+  'y',
+  'z',
+  'vx',
+  'vy',
+  'vz',
+  'tx',
+  'ty',
+  'tz',
+  'u',
+  'r',
+  'a',
+  'ph',
+  'size',
+  'quick',
+  'far',
+  'lit',
+  'off',
+  'fade',
+  'born',
+  'room',
+]) {
+  SP[k] = new Float32Array(SP_ALL);
 }
-vec2 spine(float t) {
-  float f = clamp(t, 0.0, 1.0) * 8.0;
-  int i = min(int(f), 7);
-  float u = f - float(i), v = 1.0 - u;
-  vec4 a = uSpine[max(i - 1, 0)], b = uSpine[i], c = uSpine[i + 1], d = uSpine[min(i + 2, 8)];
-  vec4 l = (a * v * v * v + b * (3.0 * u * u * u - 6.0 * u * u + 4.0) + c * (3.0 * v * v * v - 6.0 * v * v + 4.0) + d * u * u * u) / 6.0;
-  turn_ = l.z;
-  full_ = l.w;
-  return l.xy;
-}
-float span() { return mix(LEN, SPAN, uRoom.x) * uPose.y; }
-// a place in the room, as she has it; and one of hers, in the room
-vec3 local(vec3 p) { return (p - uPlace) * uFrame; }
-vec3 inRoom(vec3 p) { return uPlace + uFrame * p; }
-float bell(float t) { return sin(PI * clamp(t, 0.0, 1.0)); }
-/* her outline at a height (0 one end of her, 1 the other): round at both ends, as full as she is there. a Focus stands her on
-   the floor: hips, a waist, a chest, a crown */
-float outline(float t) {
-  t = clamp(t, 0.0, 1.0);
-  float loose = 0.76 * pow(max(4.0 * t * (1.0 - t), 0.0), 0.9) * full_ * uPose.z * (1.0 - 0.1 * min(uHold.y, 1.2));
-  if (uRoom.x <= 0.0) return max(loose, 0.004);
-  float shut = sqrt(max(1.0 - pow(t, 5.0), 0.0));
-  float egg = 0.64 * smoothstep(-0.12, 0.5, t) * (1.0 - 0.2 * smoothstep(0.5, 1.0, t)) * shut;
-  float fig = 0.2 + 0.36 * exp(-pow((t - 0.34) / 0.15, 2.0)) + 0.28 * exp(-pow((t - 0.74) / 0.15, 2.0));
-  fig *= smoothstep(-0.06, 0.16, t) * shut;
-  return max(mix(loose, mix(egg, fig, uPose.w) * uPose.z + 0.1 * exp(-t * 26.0), uRoom.x), 0.004);
-}
-/* how near a place on her is to where she has lost hold */
-float near(int i, vec2 dir, float t) {
-  float up = (t - uAt[i].z) * span();
-  return exp(-(2.0 * (1.0 - dot(dir, uAt[i].xy)) * 0.2 + up * up) / (uAt[i].w * uAt[i].w));
-}
-// how much of the voice's light goes out just here
-float poured(vec2 dir, float t) {
-  vec3 n = normalize(vec3(dir * 0.68, (t - 0.5) * LEN).xzy);
-  return min(uPour.w, 1.2) * smoothstep(0.35, 0.98, dot(n, uPour.xyz));
-}
-// how far her edge stands from her line, in a direction
-float edgeAt(vec2 dir, float t) {
-  float two = 2.0 * dir.x * dir.y, twin = dir.x * dir.x - dir.y * dir.y, b = bell(t);
-  float three = dir.x * (twin * 2.0 - 1.0);
-  /* two-sided here, three-sided there, and that goes round her: from no side does she look the same twice */
-  float c2 = cos(2.0 * (uFace.z + turn_)), s2 = sin(2.0 * (uFace.z + turn_)), c3 = cos(3.0 * uFace.w), s3 = sin(3.0 * uFace.w);
-  float third = dir.y * (4.0 * dir.x * dir.x - 1.0);
-  float body = 1.0 + ((0.1 + uFace.x) * (twin * c2 + two * s2) + uFace.y * (three * c3 + third * s3) * sin(t * 5.0 + 0.6)) * b * (1.0 - uRoom.x);
-  float o = outline(t) * body * (1.0 + b * (0.12 * three * sin(uPush.y * 0.6 + t * 4.0) + 0.1 * (twin * sin(uPush.y * 0.37) + dir.x * sin(uPush.y * 0.53 + t * 5.0)) + uPush.x * 0.15 * (two * cos(uPush.y) + twin * sin(uPush.y)) * sin(t * 8.0 - uPush.y * 0.8) + 0.9 * dot(uPush.zw, dir)));
-  o += 0.16 * poured(dir, t);
-  for (int i = 0; i < LOST; i++) o += min(uGo[i].y, 0.55) * 0.38 * near(i, dir, t) * min(1.0, o * 6.0);
-  return max(o, 0.004);
-}
-// how much of her edge she still holds there: 1 all of it, 0 gone
-float held(vec2 dir, float t) {
-  /* it is work, so it is never even: it tightens here and thins there, and that wanders over her */
-  float give = 0.5 + 0.5 * sin(dir.x * 2.3 + t * 6.5 - uPush.y * 1.1) * sin(dir.y * 2.6 - t * 4.1 + uPush.y * 0.7);
-  float h = uHold.x * mix(1.0, 0.12, smoothstep(mix(0.3, 0.42, uRoom.x), mix(0.78, 0.9, uRoom.x), give) * (1.0 - 0.75 * min(uHold.y, 1.0)));
-  h *= 1.0 - 0.72 * min(poured(dir, t), 1.0);
-  for (int i = 0; i < LOST; i++) h *= 1.0 - uGo[i].x * smoothstep(0.12, 0.72, near(i, dir, t));
-  return h;
-}
-vec3 heart() {
-  float t = mix(0.5, 0.62, uRoom.x);
-  return inRoom(vec3(spine(t) + uPush.zw * 0.35, (t - 0.5) * span()).xzy);
-}
-`;
+for (const k of ['kind', 'side', 'armed', 'ci', 'litBy', 'here', 'aimed', 'boom', 'held']) SP[k] = new Int8Array(SP_ALL);
+SP.trail = new Float32Array(SP_ALL * TRAIL * 3);
+const LT = {
+  t: 0,
+  slot: 0,
+  due: 0,
+  pulses: [],
+  rings: [],
+  hoops: [],
+  hoopGap: [0, 0, 0, 0],
+  ringGap: 0,
+  ticks: 0,
+  spin: 0,
+  yaw: 0,
+  eye: [1, 0, 0],
+};
+const BD = { pelvy: 0, room: 0 }; // what the others ask about her: how far Pelvy is inside her, how far she is the room
 
-const BODE_VS_LINES = `#version 300 es
-precision highp float;
-precision highp int;
-uniform float uT;
-uniform vec2 uRes;
-uniform vec4 uCam;
-uniform vec2 uPitch;
-uniform vec4 uFlow;         // how far the currents have run, how far they have turned, how long they are, 1: seen in the floor
-uniform int uKind;          // 0 currents, 1 rims, 2 roots (a Focus), 3 veils: currents as wide as cloth, 4 her loose ends
-uniform float uSeg;
-uniform vec4 uRim;          // how bright, the echo ringing off them (how far), 1: loose in the room, the pull through her roots
-uniform float uShift;       // how far her colours have wandered
-uniform vec3 uHair[77];     // seven strands, eleven knots each
-${BODE_SELF}
-out vec2 vIn;
-out vec4 vInk;
-flat out int vKind;
-float roll(int n, int k) {
-  uint h = uint(n) * 747796405u + uint(k) * 2891336453u + 277803737u;
-  h = ((h >> ((h >> 28u) + 4u)) ^ h) * 277803737u;
-  h = (h >> 22u) ^ h;
-  return float(h & 0xffffffu) / 16777215.0;
+/* ---- the tables of bones ----
+   a line of places, and for every piece of it two directions across. they are carried along from step to step, so nothing
+   that twirls round a bone ever jumps when the bone turns over */
+function boneTable(n) {
+  return { n, at: new Float32Array(n * 3), e1: new Float32Array(n * 3), e2: new Float32Array(n * 3) };
 }
-vec3 stand(vec2 at, float t) { return inRoom(vec3(at.x, (t - 0.5) * span(), at.y)); }
-int id;
-bool cloth;                 // as wide as cloth: the veils, and some of her loose ends
-float seen, tone;
-/* one current. it rises through her middle, turns over at the top and comes down along her edge: round and round (psi).
-   opened, the same way round goes through the whole room */
-vec3 current(float psi) {
-  float a = roll(id, 1), b = roll(id, 2), c = roll(id, 3), d = roll(id, 4), e = roll(id, 5);
-  float up = sin(psi), out_ = 0.5 - 0.5 * cos(psi);
-  /* they run in streams, side by side like hair, with dark between one stream and the next */
-  float many = 12.0, w0 = fract(a * many) * 2.0 - 1.0;
-  int k = 900 + int(a * many);
-  float sb = roll(k, 1), sc = roll(k, 2), sd = roll(k, 3), se = roll(k, 4);
-  /* held by a machine they climb straight up and go across in square steps, the way the note does */
-  float st = psi * 3.2, wound = mix(psi, (floor(st) + smoothstep(0.4, 0.6, fract(st))) / 3.2, uKind == 3 ? 0.0 : uWire);
-  float phi = 2.0 * PI * (floor(a * many) + 0.5 + 0.52 * w0 * abs(w0)) / many + uFlow.y * (0.55 + 0.6 * sb) + wound * (0.8 + 1.0 * sc + 0.1 * (b - 0.5)) + 0.25 * (1.0 - uWire) * sin(psi * 2.0 + uT * 0.7 + 6.0 * sd + 0.5 * d);
-  float mid = mix(0.34, 0.66, mix(sc, c, 0.25)), half_ = min(mid, 1.0 - mid) * mix(0.6, 0.985, sqrt(mix(sd, d, 0.35)));
-  float t = clamp(mid + half_ * up, 0.0, 1.0), far = smoothstep(0.03, 0.42, out_);
-  spine(t);
-  vec2 dir = vec2(cos(phi + turn_), sin(phi + turn_));
-  float edge = edgeAt(dir, t), r = edge * mix(0.14 + 0.24 * b, mix(0.42, 0.97, pow(mix(se, e, 0.3), 0.6)), far);
-  /* where the hold is gone the light goes out through it, and is hauled back in */
-  float lost = 0.0;
-  for (int i = 0; i < LOST; i++) {
-    float n = near(i, dir, t);
-    lost += uGo[i].x * n;
-    r += uGo[i].y * pow(n, 1.35) * far * (0.15 + 1.35 * b * b);
-    t += uGo[i].y * n * n * far * 0.1 * (c - 0.3);
+const TB = {
+  back: boneTable(10),
+  skirt: boneTable(13),
+  arm: [boneTable(10), boneTable(10)],
+  leg: [boneTable(7), boneTable(7)],
+  out: [boneTable(13), boneTable(13)],
+  down: [boneTable(13), boneTable(13)],
+};
+function boneSet(tb, pts) {
+  for (let i = 0; i < tb.n; i++) tb.at.set(pts[i], i * 3);
+  for (let i = 0; i < tb.n - 1; i++) {
+    const n = v3.unit(v3.sub(pts[i + 1], pts[i])),
+      was = [tb.e1[i * 3], tb.e1[i * 3 + 1], tb.e1[i * 3 + 2]];
+    let a = v3.sub(was, v3.mul(n, v3.dot(was, n)));
+    if (v3.len(a) < 0.05) a = v3.cross(n, Math.abs(n[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]);
+    a = v3.unit(a);
+    tb.e1.set(a, i * 3);
+    tb.e2.set(v3.cross(n, a), i * 3);
   }
-  r += uHold.z * (0.15 + 1.1 * b) * (0.35 + 0.65 * far);
-  t += uHold.z * (t - 0.5) * 0.35 * b;
-  vec2 line = spine(t);
-  float gone = poured(dir, clamp(t, 0.0, 1.0)) * far;
-  vec3 own = vec3(line.x + dir.x * r, (t - 0.5) * span(), line.y + dir.y * r);
-  /* the voice draws it out: the further out, the more it still lies the way she was going a moment ago */
-  float out2 = gone * (0.06 + 1.15 * b * b);
-  own += normalize(mix(uPour.xyz, uLate, min(out2 * 0.8, 0.75)) + 1e-4) * out2;
-  lost += gone * 0.8;
-  vec3 p = inRoom(own);
-  p.y = max(p.y, FLOOR + 0.01);
-  seen = mix(0.3, 1.0, far) * (1.0 + 1.5 * min(lost, 1.0));
-  tone = (k & 3) < 1 ? 0.8 * sin(phi + t * 4.0) + 0.2 - uShift : float(k & 3) * 2.5 + 0.9 * sin(phi) + t * 1.8 + b * 0.7;
-  float open = smoothstep(0.0, 1.0, uRoom.x * 1.7 - e * 0.7);
-  if (open > 0.0) {
-    /* opened: out of the root, over, round whoever is watching, and back into the root */
-    float L = mix(0.7, 5.4 + uRoom.y * 0.7, pow(b, 1.25)) * (1.0 + 0.12 * uPush.x * sin(psi)), H = 0.75 + L * 0.42;
-    float turned = 2.0 * PI * a + uFlow.y * (0.3 + 0.35 * c) * (uRoom.y > 2.5 && c > 0.62 ? -1.0 : 1.0) + psi * 0.55;
-    vec2 w = vec2(cos(turned), sin(turned));
-    float rr = 0.05 + 0.1 * c + L * out_, y = FLOOR + 0.55 + H * 0.62 + H * up + 0.12 * sin(uT * 0.8 + a * 9.0 + psi * 2.0);
-    y = FLOOR + 0.02 + 0.1 * d + log(1.0 + exp((y - FLOOR) * 5.0)) / 5.0;
-    vec3 q = vec3(uPose.x * (1.0 - open) + w.x * rr, y, w.y * rr);
-    p = mix(p, q, open);
-    float wave = exp(-pow((rr - uRoom.z * 6.0) * 1.3, 2.0));
-    seen = mix(seen, mix(0.5, 1.25, smoothstep(0.0, 0.25, out_)) + uRoom.w * wave * 3.2, open);
-    tone = mix(tone, a < 0.33 ? 0.8 * sin(turned + psi) - uShift : turned * 0.8 + psi * 0.35 + b * 2.0, open);
+}
+function bonesSet(J) {
+  const thighs = v3.add(v3.mix(J.knees[0], J.knees[1], 0.5), [0, 0.12, 0]);
+  boneSet(TB.back, J.back);
+  boneSet(TB.skirt, [...J.back, ...[1 / 3, 2 / 3, 1].map((f) => v3.mix(J.hips, thighs, f))]);
+  for (const i of [0, 1]) {
+    boneSet(TB.arm[i], J.arm[i]);
+    boneSet(TB.leg[i], J.leg[i]);
+    boneSet(TB.out[i], [J.heart, ...[0.3, 0.6, 0.85].map((f) => v3.mix(J.heart, J.shoulder[i], f)), ...J.arm[i].slice(1)]);
+    boneSet(TB.down[i], [...J.back.slice(3, 9), ...J.leg[i]]);
   }
-  return p;
 }
-/* her rims: two frames, each on its own slow turn, and three that go round her, hip, waist and chest. each is four threads:
-   held, they lie as one line; where she loses it they come apart and fade */
-vec3 rim(float s) {
-  bool echo = id >= 20;
-  int n = echo ? (id - 20) % 2 : id / 4;
-  float f = echo ? 0.0 : float(id % 4) - 1.5, a = s * 2.0 * PI, t;
-  vec2 dir;
-  if (n < 2) {
-    float ty = n == 0 ? sin(uT * 0.19) * 0.85 : 1.5708 + sin(uT * 0.14) * 0.75, tx = n == 0 ? sin(uT * 0.11) * 0.3 : cos(uT * 0.09) * 0.36;
-    vec3 e = vec3(cos(a) * cos(ty), sin(a), -cos(a) * sin(ty));
-    e = vec3(e.x, e.y * cos(tx) - e.z * sin(tx), e.y * sin(tx) + e.z * cos(tx));
-    t = 0.5 + mix(0.475, 0.496, uRoom.x) * e.y;
-    dir = normalize(e.xz + 1e-4);
-  } else {
-    float k = float(n - 2);
-    /* she has her arms round herself: they cross her on the slant, one over the other */
-    t = (n == 2 ? 0.44 : n == 3 ? 0.56 : 0.7) + (n == 3 ? -0.2 : n == 2 ? 0.17 : 0.09) * cos(a - 0.5 * sin(uT * 0.21 + k) + 0.15 * k);
-    dir = vec2(cos(a), sin(a));
+// a place on a table: u from 0 to 1 along it, r out from it, a round it. the answer is in PUT
+const PUT = new Float32Array(3);
+function bonePut(tb, u, r, a) {
+  const f = clamp(u, 0, 0.9999) * (tb.n - 1),
+    i = Math.floor(f) * 3,
+    k = f - i / 3,
+    c = Math.cos(a) * r,
+    s = Math.sin(a) * r;
+  for (let m = 0; m < 3; m++) PUT[m] = tb.at[i + m] + (tb.at[i + 3 + m] - tb.at[i + m]) * k + tb.e1[i + m] * c + tb.e2[i + m] * s;
+}
+
+/* ---- her sparks ---- */
+function sparksInit() {
+  const where = [
+    [0.17, SP_KIND.chest],
+    [0.235, SP_KIND.head],
+    [0.42, SP_KIND.arm],
+    [0.58, SP_KIND.leg],
+    [1, SP_KIND.skirt],
+  ];
+  for (let i = 0; i < SP_ALL; i++) {
+    const r = Math.random(),
+      body = i < SP_MANY.body,
+      flow = !body && i < SP_MANY.body + SP_MANY.flow;
+    SP.kind[i] = body ? where.find((w) => r < w[0])[1] : flow ? SP_KIND.flow : SP_KIND.free;
+    SP.side[i] = Math.random() < 0.5 ? 0 : 1;
+    SP.armed[i] = Math.random() < 0.84 ? 1 : 0;
+    SP.ci[i] = Math.floor(Math.random() * 10);
+    SP.litBy[i] = -3;
+    SP.u[i] = Math.random();
+    SP.r[i] = flow ? 0.3 + Math.random() * 0.9 : Math.sqrt(0.08 + 0.92 * Math.random());
+    SP.a[i] = Math.random() * 6.283;
+    SP.ph[i] = Math.random() * 6.283;
+    SP.size[i] = 0.65 + Math.random() * 0.9;
+    SP.quick[i] = 0.72 + Math.random() * 0.62;
+    SP.far[i] = Math.pow(Math.random(), 0.62) * 1.08 + 0.05;
+    SP.born[i] = 1;
   }
-  spine(t);
-  dir = vec2(dir.x * cos(turn_) - dir.y * sin(turn_), dir.x * sin(turn_) + dir.y * cos(turn_));
-  float h = held(dir, t), edge = edgeAt(dir, t), gone = 1.0 - h;
-  float wild = sin(a * 7.0 + uT * 3.1 + f * 2.7) + 0.6 * sin(a * 13.0 - uT * 4.3 + f * 5.1);
-  /* the second frame never quite fits her: it hangs round her, looser, in a shape of its own */
-  float off = n == 1 ? (0.09 + 0.055 * sin(3.0 * a + uT * 0.43) + 0.03 * sin(5.0 * a - uT * 0.31)) * (1.0 - 0.8 * min(uHold.y, 1.0)) * (1.0 - uRoom.x) : 0.0;
-  float r = edge * (1.02 + 0.02 * uHold.y + off) + f * (0.0028 + 0.0016 * uWire) * (1.0 - uRoom.x) + gone * f * (0.035 + 0.045 * wild) * (1.0 - uRoom.x) + uHold.z * 0.5;
-  t = clamp(t + gone * f * 0.012 * wild, 0.0, 1.0);
-  /* the rub: a ripple so close that the rim reads as one straight line, until you are near enough to see it shiver on itself */
-  float rub = uWire * (1.0 - uRoom.x) * 0.0027 * sin(a * 140.0 + f * 2.2 + uT * 165.0), bead = uWire * (1.0 - uRoom.x) * sin(a * 140.0 + f * 2.2 + uT * 165.0 + 1.57);
-  r += rub;
-  t = clamp(t + rub * 0.4 * cos(f), 0.0, 1.0);
-  /* and it is not one line but a string of small sharp beads */
-  seen = uRim.x * h * h * (0.6 + 0.4 * h) * (n < 2 ? 1.0 : 0.55) * (1.0 + 0.95 * bead + 0.35 * uWire);
-  /* where it closes again, it closes burning */
-  for (int i = 0; i < LOST; i++) seen += uGo[i].z * near(i, dir, t) * 1.8 * uRim.x;
-  float grow = 1.0;
-  if (echo) {
-    float late = float((id - 20) / 2) * 0.12, q = clamp((uRim.y - late) / (1.0 - late), 0.0, 1.0);
-    grow = 1.0 + (0.3 + 0.25 * float((id - 20) / 2)) * smoothstep(0.0, 1.0, q) * 1.6;
-    seen = q > 0.0 ? 1.5 * (1.0 - q) * (1.0 - q) * (1.0 - 0.28 * float((id - 20) / 2)) : 0.0;
+}
+sparksInit();
+// which of them there are right now, as from and to, three times. when the machine cannot keep up there are fewer of each
+const SP_NOW = [0, 0, 0, 0, 0, 0];
+function sparksNow() {
+  const some = [1, 0.8, 0.62, 0.46][cardNotch()],
+    flow = SP_MANY.body,
+    free = flow + SP_MANY.flow;
+  SP_NOW[1] = Math.round(SP_MANY.body * some);
+  SP_NOW[2] = flow;
+  SP_NOW[3] = flow + Math.round(SP_MANY.flow * some);
+  SP_NOW[4] = free;
+  SP_NOW[5] = free + Math.round(SP_MANY.free * some);
+  return SP_NOW;
+}
+function sparkGone(i) {
+  SP.here[i] = 0;
+  SP.held[i] = 0;
+  SP.aimed[i] = 0;
+}
+
+/* ---- where a spark belongs on her ---- */
+const neckToHips = (u) =>
+  u < 0.33
+    ? lerp(0.07, 0.165, smooth01(u * 3))
+    : u < 0.66
+      ? lerp(0.165, 0.095, smooth01(u * 3 - 1))
+      : lerp(0.095, 0.215, smooth01(u * 3 - 2));
+// the swirl she always had: it lies on her hips and opens when she turns
+function skirtPut(i, h, J) {
+  const d = DANCE,
+    ph = SP.ph[i],
+    u = SP.u[i],
+    churn = 0.55 + 0.9 * Math.sin(LT.t * 0.43 + ph * 1.7);
+  SP.a[i] += h * ((1.1 + 2.2 * FEEL.bass + 1.2 * FEEL.punch) * churn * 1.7 * SP.quick[i] * d.alive + LT.spin * 0.6);
+  const e = Math.pow(u, 0.75),
+    wide = u < 0.3 ? lerp(0.2, 0.15, u / 0.3) : lerp(0.15, 0.4 + 0.3 * Math.min(1, Math.abs(LT.spin) / 5), (u - 0.3) / 0.7),
+    r = wide * (0.7 + 0.5 * SP.r[i]) * (1 + 0.5 * FEEL.punch + 0.35 * FEEL.bass) * (1 - 0.72 * d.gather),
+    A = e < 0.5 ? J.atChest : J.atHips,
+    x1 = Math.cos(SP.a[i]) * r,
+    y1 = Math.sin(SP.a[i] + ph) * r * 0.18 + Math.abs(J.chest) * 0.25 * u,
+    z1 = Math.sin(SP.a[i]) * r;
+  bonePut(TB.skirt, e, 0, 0);
+  for (let m = 0; m < 3; m++) PUT[m] += A[0][m] * x1 + A[1][m] * y1 + A[2][m] * z1;
+}
+function headPut(i, J) {
+  const e = SP.u[i] * 2 - 1,
+    up = J.atHead[1],
+    r = 0.108 * Math.sqrt(Math.max(0.02, 1 - e * e)) * (0.55 + 0.45 * SP.r[i]),
+    c = Math.cos(SP.a[i]) * r,
+    s = Math.sin(SP.a[i]) * r;
+  for (let m = 0; m < 3; m++) PUT[m] = J.head[m] + up[m] * e * 0.135 + J.atHead[0][m] * c + J.atHead[2][m] * s;
+}
+// her light on its way out: from her heart along an arm and off the hand, or down to a foot. false: it has left her
+function flowPut(i, h, J) {
+  const d = DANCE,
+    arm = SP.armed[i];
+  if (SP.off[i] > 0) {
+    SP.off[i] -= h * SP.fade[i];
+    if (SP.off[i] > 0) return false;
+    SP.off[i] = 0;
+    SP.u[i] = 0;
+    sparkGone(i);
   }
-  float loose = smoothstep(0.0, 1.0, uRoom.x * 1.25);
-  grow *= 1.0 + loose * (1.6 + 1.1 * float(n));
-  seen *= mix(1.0, uRim.z * 0.5, smoothstep(0.1, 0.75, uRoom.x));
-  vec3 p = stand(spine(t) + dir * r * grow, 0.5 + (t - 0.5) * (1.0 + (grow - 1.0) * 0.8));
-  p.y = max(p.y, FLOOR + 0.01);
-  tone = f;
-  return p;
-}
-/* her loose ends. each lies between two of the seven that lead, and wanders off on its own the further out it is */
-vec3 knot(int g, int i) { return uHair[(g % 7) * 11 + clamp(i, 0, 10)]; }
-vec3 strand(int g, float f) {
-  int i = min(int(f), 9);
-  float u = f - float(i), v = 1.0 - u;
-  return (knot(g, i - 1) * v * v * v + knot(g, i) * (3.0 * u * u * u - 6.0 * u * u + 4.0) + knot(g, i + 1) * (3.0 * v * v * v - 6.0 * v * v + 4.0) + knot(g, i + 2) * u * u * u) / 6.0;
-}
-vec3 hair(float s) {
-  float a = roll(id, 11), b = roll(id, 12), c = roll(id, 13), f = s * mix(5.0, 10.0, sqrt(b)), w = a * 7.0;
-  int g = int(w);
-  vec3 p = mix(strand(g, f), strand(g + 1, f), fract(w));
-  /* they come off her edge all along her, lie against her and only then trail: a veil more than a tail */
-  float u = mix(0.12, 0.82, c), ang = 2.0 * PI * a, along = smoothstep(0.0, 0.42, s);
-  vec2 dir = vec2(cos(ang), sin(ang)), line = spine(u);
-  p = mix(stand(line + dir * edgeAt(dir, u) * 1.03, u), p, along);
-  vec3 off = vec3(sin(s * 4.0 + c * 40.0 + uT * 0.6), sin(s * 3.4 + a * 60.0 - uT * 0.5), sin(s * 4.6 + b * 50.0 + uT * 0.4));
-  p += off * (0.02 + 0.24 * s) * (0.3 + c);
-  float run = fract(c + uRim.w * (0.6 + 0.5 * b));
-  seen = smoothstep(0.0, 0.5, s) * pow(1.0 - s, 0.8) * (0.26 + 1.1 * exp(-pow((s - run) * 7.0, 2.0)) * min(uHold.w, 1.6)) * (1.0 - smoothstep(0.0, 0.5, uRoom.x));
-  tone = 0.8 * sin(a * 12.0) + s * 2.6 + b * 1.5 - uShift * 0.6;
-  p.y = max(p.y, FLOOR + 0.008);
-  return p;
-}
-/* and in a Focus her roots, over the floor. what she pulls against the floor runs through them */
-vec3 root(float s) {
-  float a = roll(id, 11), b = roll(id, 12), c = roll(id, 13), L = mix(0.4, 2.5, b * b) * (1.0 + uRoom.x * 0.9);
-  float phi = 2.0 * PI * a + (0.5 * sin(s * 5.0 + c * 20.0) + 0.3 * sin(s * 11.0 + a * 40.0)) * s;
-  float r = 0.03 + L * s, t = 0.13 * exp(-s * 26.0) * (0.4 + c);
-  vec2 lean_ = spine(t);
-  float run = fract(c + uRim.w * (0.6 + 0.5 * b));
-  r *= smoothstep(0.0, 0.6, uRoom.x);
-  seen = smoothstep(0.0, 0.5, uRoom.x) * pow(1.0 - s, 1.6) * (0.34 + 2.4 * exp(-pow((s - run) * 7.0, 2.0)) * min(uHold.w, 1.6));
-  tone = a * 5.0 + s * 2.0;
-  return vec3(uPose.x + lean_.x + cos(phi) * r, FLOOR + 0.006 + t * SPAN, lean_.y + sin(phi) * r);
-}
-vec3 at(float s) {
-  if (uKind == 1) return rim(s);
-  if (uKind == 2) return root(max(s, 0.0));
-  if (uKind == 4) return hair(max(s, 0.0));
-  float a = roll(id, 6), b = roll(id, 7), len = uFlow.z * (0.45 + 0.9 * b);
-  return current(2.0 * PI * a + uFlow.x * (0.55 + 0.9 * roll(id, 8)) - len * (1.0 - s));
-}
-vec3 eyed(vec3 p) {
-  if (uFlow.w > 0.5) p.y = 2.0 * FLOOR - p.y;
-  return vec3(p.x, p.y * uPitch.x + p.z * uPitch.y, -p.y * uPitch.y + p.z * uPitch.x + uCam.w);
-}
-void main() {
-  id = gl_InstanceID + (uKind == 3 ? 5000 : 0);
-  cloth = uKind == 3 || (uKind == 4 && id < 34);
-  float s = float(gl_VertexID >> 1) / uSeg, side = float(gl_VertexID & 1) * 2.0 - 1.0;
-  vec3 Q = eyed(at(s + 0.6 / uSeg)), P = eyed(at(s));
-  // near and far on her are measured from her own middle, wherever that is
-  float mid_ = mix(eyed(heart()).z, uCam.w, uRoom.x);
-  vIn = vec2(side, s * 3.0 + float(id) * 7.3);
-  vKind = cloth ? 3 : uKind;
-  if (P.z < 0.22 || Q.z < 0.22) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vInk = vec4(0.0); return; }
-  float k = uCam.z * uCam.w;
-  vec2 a = P.xy / P.z * k, b = Q.xy / Q.z * k, way = b - a;
-  way = length(way) > 1e-4 ? normalize(way) : vec2(1.0, 0.0);
-  /* a line is as wide as it is, but never thinner than the picture can show: then it is fainter instead */
-  float fat = uKind == 0 ? 0.0078 * (0.2 + 0.9 * pow(roll(id, 9), 5.0)) * (0.25 + 0.75 * sin(PI * pow(s, 1.7) * 0.86)) : uKind == 1 ? 0.0042 : 0.005 * (1.0 - 0.7 * s);
-  float w = fat * 2.6 * k / P.z, least = 1.7 * uRes.y / 901.0, thin = min(1.0, w / least);
-  w = clamp(w, least, mix(12.0, 5.0, uRoom.x) * uRes.y / 901.0);
-  if (cloth) {
-    /* cloth turns as it goes: wide, then on its edge, then wide */
-    w = (0.03 + 0.07 * roll(id, 9)) * (0.12 + abs(sin(s * 4.0 + uT * 0.4 + float(id) * 2.0))) * mix(1.0, 4.5, uRoom.x) * sin(PI * s) * k / P.z;
-    thin = 1.0;
+  const back = d.gather > 0.05 ? -1.6 * d.gather : 1;
+  SP.u[i] += h * (0.42 + 0.75 * FEEL.voice + 0.9 * FEEL.punch + 0.8 * J.open) * (1 - 0.6 * d.calm) * SP.quick[i] * back * d.alive;
+  SP.a[i] += h * 6;
+  if (SP.u[i] < 0) {
+    SP.u[i] = Math.random() * 0.5 + 0.4;
+    sparkGone(i);
   }
-  vec2 px = uCam.xy + a + vec2(-way.y, way.x) * w * side;
-  gl_Position = vec4(px / uRes * 2.0 - 1.0, 0.0, 1.0);
-  vec3 ink = uKind == 1 ? mix(vec3(0.8, 0.98, 0.9), uInk, 0.22) : pal(tone + uShift);
-  /* and its threads part into the colours of a screen, a hair from each other */
-  if (uKind == 1 && id < 20) ink = mix(ink, tone < -1.0 ? vec3(1.0, 0.25, 0.45) : tone < 0.0 ? vec3(0.3, 1.0, 0.5) : tone < 1.0 ? vec3(0.3, 0.6, 1.0) : ink, 0.75 * uWire * (1.0 - uRoom.x));
-  float bright = seen * thin;
-  if (cloth) bright *= sin(PI * s) * uHold.w * (uKind == 4 ? 0.62 : 0.3) * mix(1.0, 1.7, uRoom.x) * mix(1.15, 0.5, smoothstep(-0.45, 0.45, (P.z - mid_) * (1.0 - uRoom.x))) * smoothstep(0.3, 1.4, P.z);
-  else if (uKind == 0) {
-    bright *= smoothstep(0.0, 0.55, s) * (1.0 + 1.6 * smoothstep(0.93, 0.98, s)) * smoothstep(1.0, 0.985, s);
-    ink = mix(ink, vec3(0.92, 0.97, 0.9), 0.4 * smoothstep(0.92, 1.0, s));
-    /* what is behind her middle is further away in the light, too */
-    bright *= mix(mix(1.15, 0.42, smoothstep(-0.45, 0.45, P.z - mid_)), 1.9 / (1.0 + 0.05 * P.z * P.z), uRoom.x) * uHold.w * 0.62;
-    bright *= smoothstep(0.22, mix(0.9, 2.2, uRoom.x), P.z);
-    /* opened, there is more of her to see: the rest comes in as she goes */
-    if (id >= ${BODE_LINES.current}) bright *= smoothstep(0.0, 0.4, uRoom.x);
-  } else if (uKind == 1) bright *= mix(1.1, 0.5, smoothstep(-0.5, 0.5, P.z - mid_)) * (id >= 20 ? 1.0 : 0.42) * smoothstep(0.22, 0.9, P.z);
-  else bright *= 0.5;
-  vInk = vec4(ink * bright, 1.0);
-}`;
-const BODE_FS_LINES = `#version 300 es
-precision highp float;
-precision highp int;
-in vec2 vIn;
-in vec4 vInk;
-flat in int vKind;
-out vec4 o;
-float hash(float p) { return fract(sin(p * 127.1) * 43758.5453); }
-float noise(float p) { float i = floor(p), f = p - i; return mix(hash(i), hash(i + 1.0), f * f * (3.0 - 2.0 * f)); }
-void main() {
-  float v = min(abs(vIn.x), 1.0);
-  if (vKind == 3) {
-    /* cloth of light: one clean edge, fading to the other, drawn in fine folds */
-    float u = clamp(vIn.x * 0.5 + 0.5, 0.0, 1.0), fold = noise(u * 9.0 + vIn.y * 0.6) * 0.6 + noise(u * 31.0 - vIn.y) * 0.4;
-    float c = smoothstep(0.0, 0.05, u) * pow(1.0 - u, 1.4) * (0.3 + 1.3 * fold * fold) + 0.5 * smoothstep(0.0, 0.02, u) * smoothstep(0.07, 0.02, u);
-    o = vec4(vInk.rgb * c, 0.0);
+  if (SP.u[i] >= 1 && !arm) {
+    SP.u[i] = 0;
+    sparkGone(i);
+  }
+  if (SP.u[i] >= 1) {
+    // off the hand, into the room
+    const A = J.arm[SP.side[i]],
+      way = v3.unit(v3.sub(A[9], A[7])),
+      go = lerp(0.5, 1.9, J.open) * (0.5 + Math.random()) * 0.6;
+    SP.off[i] = 1;
+    SP.fade[i] = lerp(2.2, 0.75, J.open) * (0.8 + Math.random() * 0.5);
+    SP.vx[i] = SP.vx[i] * 0.8 + way[0] * go;
+    SP.vy[i] = SP.vy[i] * 0.8 + way[1] * go;
+    SP.vz[i] = SP.vz[i] * 0.8 + way[2] * go;
+    return false;
+  }
+  const u = SP.u[i],
+    r = (arm ? 0.06 : 0.08) * SP.r[i] * Math.sin(Math.PI * Math.min(1, u * 1.1 + 0.05));
+  bonePut((arm ? TB.out : TB.down)[SP.side[i]], u, r, SP.a[i]);
+  return true;
+}
+// false: it has no place on her right now
+function sparkPlace(i, h, J) {
+  const kind = SP.kind[i],
+    d = DANCE,
+    u = SP.u[i],
+    r = SP.r[i],
+    s = SP.side[i];
+  if (kind === SP_KIND.free) return false;
+  if (kind === SP_KIND.flow) return flowPut(i, h, J);
+  if (kind === SP_KIND.skirt) {
+    skirtPut(i, h, J);
+    return true;
+  }
+  const twist = (0.5 + 1.1 * FEEL.voice + 1.5 * FEEL.punch + 0.9 * FEEL.bass) * (1 - 0.4 * d.calm) * SP.quick[i] * d.alive,
+    much = kind === SP_KIND.chest ? 3.1 * (1.25 - 0.5 * r) : 5;
+  SP.a[i] += h * twist * much * (0.75 + 0.4 * Math.sin(LT.t * 0.9 + SP.ph[i]));
+  if (kind === SP_KIND.chest) {
+    const wide = neckToHips(u) * r * (1 + 0.22 * FEEL.punch + (u > 0.5 ? 0.35 * FEEL.bass : 0.25 * FEEL.voice)) * (1 - 0.45 * d.gather);
+    bonePut(TB.back, u, wide, SP.a[i]);
+  } else if (kind === SP_KIND.head) headPut(i, J);
+  else if (kind === SP_KIND.arm) {
+    SP.u[i] += h * 0.1 * SP.quick[i];
+    if (SP.u[i] >= 1) {
+      SP.u[i] -= 1;
+      sparkGone(i);
+    }
+    bonePut(TB.arm[s], SP.u[i], lerp(0.06, 0.028, SP.u[i]) * r, SP.a[i]);
+  } else bonePut(TB.leg[s], u, lerp(0.155, 0.035, Math.pow(u, 0.62)) * r, SP.a[i]);
+  return true;
+}
+
+/* ---- what carries it when she is the room ----
+   each way adds its own pull at a place (x, y, z). the answer is in PULL. go: how hard the song drives it */
+const PULL = new Float32Array(3);
+const WAYS = {
+  // everything away from her heart
+  throw(k, go, i, x1, y1, z1) {
+    const r = farOff(x1, y1, z1) + 1e-3;
+    PULL[0] += (x1 / r) * 1.5 * k * go;
+    PULL[1] += (y1 / r) * 0.9 * k * go;
+    PULL[2] += (z1 / r) * 1.5 * k * go;
+    wheel(k * 0.35, 0.3, 1, go, i, x1, y1, z1);
+  },
+  // a wheel of light, tilted, falling in toward her heart and round again
+  round(k, go, i, x1, y1, z1) {
+    const tilt = 0.5 + 0.2 * Math.sin(LT.t * 0.5),
+      c = Math.cos(tilt),
+      s = Math.sin(tilt),
+      up = y1 * c - z1 * s,
+      away = y1 * s + z1 * c,
+      r = farOff(x1, away) + 0.2,
+      pull = (1.7 + 1.1 * Math.sin(SP.ph[i]) - r) * 1.1 * k * (0.6 + FEEL.bass);
+    wheel(k, tilt, 1.5, go, i, x1, y1, z1);
+    PULL[0] += (x1 / r) * pull;
+    PULL[1] += -up * 2.6 * k * c + (away / r) * pull * s;
+    PULL[2] += up * 2.6 * k * s + (away / r) * pull * c;
+  },
+  round2(k, go, i, x1, y1, z1) {
+    wheel(k, -0.7 + 0.5 * Math.sin(LT.t * 0.6), -1.25, go, i, x1, y1, z1);
+  },
+  // up through the middle, over, and down the sides
+  over(k0, go, i, x1, y1, z1) {
+    const k = k0 * go * 1.15,
+      r = farOff(x1, z1) + 1e-3,
+      q = r - 1.15,
+      d = farOff(q, y1 * 0.85) + 0.15,
+      run = 2.1 * k * Math.min(1, d * 1.6),
+      pull = (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(SP.ph[i] * 3)) - d) * 1.5 * k,
+      out = ((y1 * 0.85) / d) * run + (q / d) * pull;
+    PULL[1] += (-q / d) * run * 1.15 + ((y1 * 0.85) / d) * pull;
+    PULL[0] += (x1 / r) * out - (z1 / r) * 0.5 * k;
+    PULL[2] += (z1 / r) * out + (x1 / r) * 0.5 * k;
+  },
+  // toward you, and round
+  tunnel(k0, go, i, x1, y1) {
+    const k = k0 * go,
+      r = farOff(x1, y1) + 0.2;
+    PULL[2] += 2.9 * k * SP.quick[i];
+    PULL[0] += ((-y1 / r) * 1.3 + (x1 / r) * (1.15 - r) * 1.1) * k;
+    PULL[1] += ((x1 / r) * 1.3 + (y1 / r) * (0.95 - r) * 1.1) * k;
+  },
+  // two halves, each turning its own way
+  wings(k0, go, i, x1, y1, z1) {
+    const k = k0 * go * 1.1,
+      s = x1 < 0 ? -1 : 1,
+      wide = Math.abs(x1),
+      c = 0.8525,
+      n = 0.5227, // the lean of a wing
+      qx = ((wide - 1.35) * c - y1 * n) * 0.62,
+      qy = (wide - 1.35) * n + y1 * c,
+      r = farOff(qx, qy) + 0.2,
+      pull = (0.3 + 0.75 * (0.5 + 0.5 * Math.sin(SP.ph[i] * 3)) - r) * 1.5 * k,
+      a = (qy / r) * 2.1 * k + (qx / r) * pull,
+      b = (-qx / r) * 2.1 * k + (qy / r) * pull;
+    PULL[0] += s * (a * c + b * n);
+    PULL[1] += -a * n + b * c;
+    PULL[2] += (-0.5 * wide * (0.6 + 0.9 * FEEL.voice) + 0.3 - z1) * 1.6 * k;
+  },
+  // the voice breathes her out and in
+  breath(k, go, i, x1, y1, z1) {
+    const r = farOff(x1, y1, z1) + 1e-3,
+      b = ((FEEL.voice - 0.45) * 2.6 + 1.2 * FEEL.punch) * k;
+    PULL[0] += (x1 / r) * b;
+    PULL[1] += (y1 / r) * b * 0.7 + 0.5 * k;
+    PULL[2] += (z1 / r) * b;
+    wheel(k * 0.35, 0.9, 0.8, go, i, x1, y1, z1);
+  },
+  // home
+  in(k, go, i, x1, y1, z1) {
+    PULL[0] -= x1 * 0.85 * k;
+    PULL[1] -= y1 * 0.7 * k;
+    PULL[2] -= z1 * 0.85 * k;
+    wheel(k * 1.1, 0.7, 1.3, go, i, x1, y1, z1);
+  },
+};
+const WAY_NAMES = Object.keys(WAYS);
+function wheel(k, tilt, quick, go, i, x1, y1, z1) {
+  const c = Math.cos(tilt),
+    s = Math.sin(tilt),
+    up = y1 * c - z1 * s,
+    away = y1 * s + z1 * c,
+    r = farOff(x1, away) + 0.25,
+    v = (k * quick * go * SP.quick[i] * 1.7) / Math.pow(r, 0.45);
+  PULL[0] += (-away / r) * v;
+  PULL[1] += (x1 / r) * s * v - up * 0.25 * k * c;
+  PULL[2] += (x1 / r) * c * v;
+}
+function carryAt(i, x1, y1, z1) {
+  const t1 = LT.t * 0.5,
+    C = DANCE.carry,
+    sin = Math.sin,
+    cos = Math.cos,
+    loose = C.breath > 0.3 || C.throw > 0.3 ? 0.7 : 0.38, // calm air, so what carries her can be seen
+    go = (0.55 + 0.9 * FEEL.bass + 1.5 * FEEL.punch + 0.5 * FEEL.voice) * (1 + 0.16 * ((ff.on && ff.level) || 1) - 0.16);
+  PULL[0] = loose * (0.55 * (sin(1.35 * z1 + t1) + cos(1.75 * y1 - t1)) + 0.22 * sin(3.1 * y1 + SP.ph[i]));
+  PULL[1] = loose * (0.45 * (sin(1.48 * x1 - t1 * 0.7) + cos(1.21 * z1 + t1)) + 0.2 * sin(3.1 * z1 + LT.t));
+  PULL[2] = loose * (0.55 * (sin(1.62 * y1 + t1 * 1.3) + cos(1.35 * x1 - t1)) + 0.22 * sin(3.1 * x1 - LT.t));
+  for (let n = 0; n < WAY_NAMES.length; n++) {
+    const w = WAY_NAMES[n],
+      k = C[w];
+    if (k > 0.02) WAYS[w](k, go, i, x1, y1, z1);
+  }
+  const r = farOff(x1, z1) + 1e-3;
+  if (DANCE.line > 0.05) {
+    // while the held line sounds, she goes round the thread
+    const k = DANCE.line * Math.exp(-r * 0.55);
+    PULL[0] += (-z1 / r) * 1.9 * k - x1 * 0.5 * k;
+    PULL[2] += (x1 / r) * 1.9 * k - z1 * 0.5 * k;
+  }
+  PULL[1] += 0.5 * (FEEL.tone - 0.5) * cos(x1 * 1.1) * FEEL.voice;
+  // a clap slides her in layers, near ones one way, far ones the other
+  if (FEEL.clap > 0.02) PULL[0] += (Math.floor((z1 + 9) * 1.3) % 2 ? 4.2 : -4.2) * FEEL.clap;
+  carryPulses(x1, y1, z1);
+}
+function carryPulses(x1, y1, z1) {
+  const d = farOff(x1, y1, z1) + 1e-3;
+  for (const u of LT.pulses) {
+    const g = (d - u.age * u.sp) / 0.45;
+    if (g < -2 || g > 2) continue;
+    const p = (u.a * u.push * 13 * Math.exp(-g * g - u.age * 0.8)) / d;
+    PULL[0] += x1 * p;
+    PULL[1] += y1 * p * 0.8;
+    PULL[2] += z1 * p;
+  }
+}
+// it left the space: it comes in again where this way of moving begins
+function carryBack(i) {
+  const C = DANCE.carry,
+    rnd = Math.random,
+    a = rnd() * 6.283,
+    wide = () => rnd() * 2 - 1;
+  let p = [wide() * SP_BOX[0] * 0.95, wide() * SP_BOX[1] * 0.9, -4 + rnd() * 6.5];
+  if (C.tunnel > 0.5) p = [wide() * 1.3, wide() * 1.2, -4.8 + rnd() * 2];
+  else if (C.round > 0.5 || C.round2 > 0.5) p = [Math.cos(a) * (1 + 2 * rnd()), (rnd() - 0.5) * 0.8, Math.sin(a) * (1 + 2 * rnd())];
+  else if (C.wings > 0.5) p = [(rnd() < 0.5 ? -1 : 1) * (0.4 + rnd() * 2), wide() * 1.3, -rnd()];
+  else if (C.over > 0.5) {
+    const b = rnd() * 6.283,
+      r = 0.45 + 0.6 * rnd(),
+      far = 1.15 + r * Math.cos(b);
+    p = [Math.cos(a) * far, r * Math.sin(b), Math.sin(a) * far];
+  }
+  [SP.x[i], SP.y[i], SP.z[i]] = p;
+  SP.vx[i] *= 0.3;
+  SP.vy[i] *= 0.3;
+  SP.vz[i] *= 0.3;
+  SP.held[i] = 0;
+  SP.born[i] = 0;
+}
+function carryStep(i, h, k) {
+  carryAt(i, SP.x[i], SP.y[i], SP.z[i]);
+  const a = 1 - Math.exp(-h * 5.5 * k);
+  SP.vx[i] += (PULL[0] - SP.vx[i]) * a;
+  SP.vy[i] += (PULL[1] - SP.vy[i]) * a;
+  SP.vz[i] += (PULL[2] - SP.vz[i]) * a;
+  const z1 = SP.z[i],
+    back = Math.max(0, -z1);
+  if (z1 > SP_BOX[2] || z1 < SP_BOX[3] || Math.abs(SP.x[i]) > SP_BOX[0] + back * 0.7 || Math.abs(SP.y[i]) > SP_BOX[1] + back * 0.4)
+    carryBack(i);
+}
+
+/* ---- one spark, one step ---- */
+const HOLD_ON = [22, 22, 24, 22, 9, 24, 22], // how tight each kind sits on her
+  GOES_WITH = [0.85, 0.9, 0.7, 0.8, 0.25, 0.6, 0]; // and how much of her own speed it takes along: the looser, the later
+function sparkHold(i, h, fm) {
+  const kind = SP.kind[i],
+    O = DANCE.out,
+    near = HOLD_ON[kind] + (kind === SP_KIND.skirt ? 8 * (1 - SP.u[i]) : 0),
+    // coming home: slowly at first, round and round, then all at once hers
+    w = (O.on && O.home >= 0 ? Math.min(near, 2.2 + 26 * Math.pow(ramp01(O.home, 0.6, 2.6), 2)) : near) * (1 - fm),
+    k = SP.aimed[i] ? GOES_WITH[kind] / h : 0;
+  let gx = (PUT[0] - SP.tx[i]) * k,
+    gy = (PUT[1] - SP.ty[i]) * k,
+    gz = (PUT[2] - SP.tz[i]) * k;
+  const fast = farOff(gx, gy, gz);
+  if (fast > 9) {
+    gx *= 9 / fast;
+    gy *= 9 / fast;
+    gz *= 9 / fast;
+  }
+  const a = w * w * h,
+    b = 1.7 * w * h;
+  SP.vx[i] += a * (PUT[0] - SP.x[i]) - b * (SP.vx[i] - gx);
+  SP.vy[i] += a * (PUT[1] - SP.y[i]) - b * (SP.vy[i] - gy);
+  SP.vz[i] += a * (PUT[2] - SP.z[i]) - b * (SP.vz[i] - gz);
+  SP.tx[i] = PUT[0];
+  SP.ty[i] = PUT[1];
+  SP.tz[i] = PUT[2];
+  SP.aimed[i] = 1;
+}
+function sparkThrown(i) {
+  const a = [(Math.random() * 2 - 1) * 1.6, (Math.random() * 2 - 1) * 0.55, (Math.random() * 2 - 1) * 1.25],
+    v = v3.mul(v3.unit(a), 3.5 + 5.5 * Math.random());
+  SP.vx[i] = (SP.vx[i] * 0.2 + v[0]) * 1.35;
+  SP.vy[i] = SP.vy[i] * 0.2 + v[1];
+  SP.vz[i] = SP.vz[i] * 0.2 + v[2];
+  SP.boom[i] = 0;
+}
+function sparkLight(i, h, H1, fm) {
+  SP.lit[i] *= Math.exp(-h / 0.13);
+  const dx = SP.x[i] - H1[0],
+    dy = SP.y[i] - H1[1],
+    dz = SP.z[i] - H1[2],
+    d = farOff(dx, dy, dz);
+  let most = SP.lit[i],
+    by = SP.litBy[i];
+  for (const u of LT.pulses) {
+    const g = (d - u.age * u.sp) / (0.055 + 0.05 * fm);
+    if (g < -2 || g > 2) continue;
+    const l = 0.8 * u.a * Math.exp(-g * g - u.age * 0.9);
+    if (l > most) {
+      most = l;
+      by = u.ci;
+    }
+  }
+  // what passes close to the thread catches its light
+  const near = dx * dx + dz * dz;
+  if (seam.a > 0.05 && fm > 0.5 && near < 0.2) {
+    const l = 0.75 * seam.a * Math.exp(-near * 16);
+    if (l > most) {
+      most = l;
+      by = 6;
+    }
+  }
+  SP.lit[i] = most;
+  SP.litBy[i] = by;
+}
+function sparkStep(i, h, J) {
+  const fm = smooth01(DANCE.free * 1.5 - Math.min(1, SP.far[i]) * 0.5);
+  SP.room[i] = fm;
+  SP.born[i] = Math.min(1, SP.born[i] + h * 2.2);
+  if (SP.kind[i] === SP_KIND.free && fm <= 0.001) {
+    sparkGone(i);
     return;
   }
-  o = vec4(vInk.rgb * (smoothstep(0.52, 0.2, v) * 0.92 + pow(1.0 - v, 2.5) * 0.22), 0.0);
-}`;
-
-/* the light she throws. what she holds only glows; what gets out through a place she has lost goes in a straight cone with
-   an edge, streaked by the threads it came through */
-const BODE_THROW = `
-vec3 cones(vec3 p, vec3 from, float streaks) {
-  vec3 l = p - from, sum = vec3(0.0);
-  float d = length(l);
-  l /= d;
-  for (int i = 0; i < LOST; i++) {
-    if (uGo[i].x < 0.004) continue;
-    vec3 way = uFrame * normalize(vec3(uAt[i].x, (uAt[i].z - mix(0.5, 0.62, uRoom.x)) * SPAN * 1.5, uAt[i].y));
-    float c = dot(l, way), wide = 0.93 - 0.22 * uGo[i].x * uAt[i].w;
-    float cone = smoothstep(wide, wide + 0.05, c);
-    if (cone <= 0.0) continue;
-    vec3 side = normalize(cross(way, uFrame[1] + 0.01)), up = cross(side, way);
-    vec2 q = vec2(dot(l, side), dot(l, up)) / c;
-    float line = noise(vec2(atan(q.y, q.x) * 5.0 + uGo[i].w * 7.0, uT * 0.9 + uGo[i].w)) * 0.65 + noise(vec2(atan(q.y, q.x) * 15.0, uT * 1.7)) * 0.35;
-    sum += mix(uInk, pal(uGo[i].w * 10.0), 0.88) * cone * uGo[i].x * mix(1.0, 0.25 + 1.5 * line * line, streaks);
+  const has = fm < 0.999 && sparkPlace(i, h, J);
+  if (!SP.here[i]) {
+    const p = has ? PUT : J.heart;
+    SP.x[i] = p[0];
+    SP.y[i] = p[1];
+    SP.z[i] = p[2];
+    SP.vx[i] = SP.vy[i] = SP.vz[i] = 0;
+    SP.here[i] = 1;
   }
-  return sum;
+  if (SP.boom[i] && !(DANCE.out.on && DANCE.out.t < 0.3)) SP.boom[i] = 0; // it was not there when she let go
+  if (SP.boom[i]) sparkThrown(i);
+  else if (fm > 0.001) carryStep(i, h, fm * ramp01(DANCE.out.t, 0.1, 0.9) + 0.02);
+  else if (!has) {
+    carryAt(i, SP.x[i], SP.y[i], SP.z[i]);
+    const a = 1 - Math.exp(-h * 1.6);
+    SP.vx[i] += (PULL[0] * 0.45 - SP.vx[i]) * a;
+    SP.vy[i] += (PULL[1] * 0.45 - SP.vy[i]) * a;
+    SP.vz[i] += (PULL[2] * 0.45 - SP.vz[i]) * a;
+  }
+  if (has) sparkHold(i, h, fm);
+  else SP.aimed[i] = 0;
+  SP.x[i] += SP.vx[i] * h;
+  SP.y[i] += SP.vy[i] * h;
+  SP.z[i] += SP.vz[i] * h;
+  sparkLight(i, h, J.heart, fm);
 }
-`;
-
-const BODE_FS_AIR = `${CARD_EYE}${BODE_SELF}${BODE_THROW}
-uniform vec4 uLight;        // the light inside, the air, the room, her skin: the Layers switches and how strong
-out vec4 o;
-void main() {
-  vec3 ro, rd, from = heart(), sum = vec3(0.0);
-  eye(ro, rd);
-  float end = rd.y < -0.001 ? min(9.0, (FLOOR - ro.y) / rd.y) : 9.0, begin = 1.1;
-  const float N = 26.0;
-  float step_ = max(end - begin, 0.0) / N, off = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-  for (float i = 0.0; i < N; i++) {
-    vec3 p = ro + rd * (begin + (i + off) * step_), l = p - from;
-    float d2 = dot(l, l);
-    sum += cones(p, from, 0.8) * exp(-d2 * 0.14) / (0.3 + d2) * 0.75;
+// sixty times a second, on every screen, each spark leaves a place behind
+function trailStep(h) {
+  LT.due += h;
+  if (LT.due < 1 / 60) return false;
+  LT.due = Math.min(LT.due - 1 / 60, 1 / 60);
+  LT.slot = (LT.slot + 1) % TRAIL;
+  for (let i = 0; i < SP_ALL; i++) {
+    if (!SP.here[i]) continue;
+    const o = (i * TRAIL + LT.slot) * 3;
+    SP.trail[o] = SP.x[i];
+    SP.trail[o + 1] = SP.y[i];
+    SP.trail[o + 2] = SP.z[i];
+    if (SP.held[i] < TRAIL) SP.held[i]++;
   }
-  sum *= step_;
-  /* her own glow lies close to her line, and ends */
-  float tm = dot(from - ro, rd);
-  vec3 p = local(ro + rd * tm);
-  float t = p.y / span() + 0.5, r = length(p.xz - spine(t));
-  float past = max(max(-t, t - 1.0), 0.0) * 5.0;
-  sum += (uInk * 0.17 * exp(-(r * r * 11.0 + past * past)) + mix(uInk, uPal[9], 0.6) * 0.05 * exp(-(r * r * 2.6 + past * past * 0.3))) * (1.0 - uRoom.x);
-  o = vec4(sum * uLight.y * uHold.w * (1.0 - 0.8 * uRoom.x), 1.0);
-}`;
-
-const BODE_FS_HER = `${CARD_EYE}${BODE_SELF}${BODE_THROW}
-uniform sampler2D uLines;
-uniform sampler2D uGlass;   // the same lines, seen in the floor
-uniform sampler2D uAir;
-uniform vec4 uLight;
-uniform vec4 uPelvy;
-uniform vec3 uPelvyInk;
-out vec4 o;
-const float SIDE = 3.5, BACK = 3.7, HIGH = 3.6;
-float map(vec3 p) {
-  p = local(p);
-  float t = p.y / span() + 0.5, u = clamp(t, 0.0, 1.0);
-  vec2 q = p.xz - spine(u);
-  float r = length(q), e = edgeAt(q / max(r, 1e-4), u), d = r - e;
-  /* toward her ends her edge runs in steeply: there the way to it is shorter than straight across */
-  float steep = e * 0.9 * (1.0 - 2.0 * u) / max(u * (1.0 - u), 0.004) / span();
-  d /= sqrt(1.0 + steep * steep);
-  return t == u ? d * 0.6 : length(vec2(max(d, 0.0), (t - u) * span())) * 0.6;
+  return true;
 }
-vec3 slope(vec3 p) {
-  vec2 k = vec2(1.0, -1.0) * 0.004;
-  return normalize(k.xyy * map(p + k.xyy) + k.yyx * map(p + k.yyx) + k.yxy * map(p + k.yxy) + k.xxx * map(p + k.xxx));
-}
-/* her skin: it is nothing but the hold. thin, bright only where it turns away from the eye, and gone where she has lost it */
-vec3 skin(vec3 p, vec3 rd, bool front, float most) {
-  vec3 n = slope(p);
-  p = local(p);
-  float t = clamp(p.y / span() + 0.5, 0.0, 1.0);
-  vec2 q = p.xz - spine(t), dir = normalize(q + 1e-5);
-  float f = min(1.0 - abs(dot(n, rd)), most), h = held(dir, t);
-  vec3 film = mix(vec3(0.55, 0.98, 0.72), pal(f * 1.6 + t * 1.8 + dir.x * 1.2 + uT * 0.05 + 7.6), 0.42);
-  vec3 c = film * (pow(f, 2.6) * 0.16 + pow(f, 9.0) * 0.75 * (1.0 + 0.5 * uHold.y)) * h;
-  /* pulled tight, it creases */
-  float crease = pow(0.5 + 0.5 * sin(t * 46.0 + dir.x * 5.0 + 3.0 * sin(dir.y * 3.0 + t * 7.0)), 14.0);
-  c += film * crease * (0.05 + 0.3 * uHold.y) * h * (0.35 + f) * bell(t);
-  if (front) for (int i = 0; i < LOST; i++) {
-    if (uGo[i].x < 0.01 && uGo[i].z < 0.01) continue;
-    /* the lips of it: a thin burning line round what she has lost, and the skin strained toward it */
-    float e = near(i, dir, t), lip = exp(-pow((e + 0.06 * sin(t * 60.0 + dir.x * 23.0) - 0.4) * uAt[i].w / 0.0062, 2.0)) * (1.0 - smoothstep(0.02, 0.2, uHold.z));
-    vec2 w = vec2((dir.x * uAt[i].y - dir.y * uAt[i].x) * 0.45, (t - uAt[i].z) * span());
-    float pull = pow(0.5 + 0.5 * sin(atan(w.y, w.x) * 13.0 + uGo[i].w * 40.0 + 2.0 * sin(length(w) * 20.0)), 10.0);
-    vec3 hot = mix(pal(uGo[i].w * 10.0), vec3(0.86, 0.98, 0.9), 0.45);
-    c += hot * (lip * 0.85 * uGo[i].x + pull * smoothstep(0.02, 0.16, e) * smoothstep(0.62, 0.3, e) * 0.5 * uGo[i].x);
-    c += hot * uGo[i].z * smoothstep(0.1, 0.8, e) * (0.12 + 0.8 * pow(f, 2.0));
-  }
-  return c * (front ? 1.0 : 0.4);
-}
-/* the room: a floor, walls, a ceiling, cut into squares. all of it is black until her light lands there */
-vec3 room(vec3 ro, vec3 rd, vec3 from) {
-  float tf = (rd.y < 0.0 ? FLOOR - ro.y : HIGH - ro.y) / (abs(rd.y) < 1e-4 ? 1e-4 : rd.y);
-  float ts = (sign(rd.x) * SIDE - ro.x) / (abs(rd.x) < 1e-4 ? 1e-4 * sign(rd.x + 1e-9) : rd.x), tb = (BACK - ro.z) / max(rd.z, 1e-3);
-  float t = min(tf, min(ts, tb));
-  vec3 p = ro + rd * t, n = t == tf ? vec3(0.0, -sign(rd.y), 0.0) : t == ts ? vec3(-sign(rd.x), 0.0, 0.0) : vec3(0.0, 0.0, -1.0);
-  vec2 g = t == tf ? p.xz : t == ts ? p.zy : p.xy;
-  bool ground = t == tf && rd.y < 0.0;
-  vec3 l = from - p;
-  float d2 = dot(l, l);
-  l /= sqrt(d2);
-  /* the cut between two squares: dark in the cut, and its far lip takes the light */
-  vec2 cell = abs(fract(g / 0.62) - 0.5) * 0.62;
-  float px = t / (uCam.z * uCam.w), cut = min(cell.x, cell.y), wide = 0.008 + px * 0.6;
-  float groove = 1.0 - smoothstep(wide * 0.5, wide * 1.2, cut), lip = smoothstep(wide * 3.4, wide * 1.4, cut) * (1.0 - groove);
-  float grain = 0.72 + 0.28 * noise(g * 34.0) + 0.16 * (hash(floor(g / 0.62)) - 0.5);
-  float face = max(dot(n, l), 0.0);
-  float ring = 1.0 + uRoom.w * uRoom.x * 1.6 * exp(-pow((sqrt(d2) - uRoom.z * 6.0) * 1.3, 2.0));
-  vec3 light = uInk * mix(0.24, 0.5, uRoom.x) / (0.5 + d2 * 0.5) * ring;
-  light += pal(atan(p.x, p.z) * 1.6 + uT * 0.12) * 0.55 * uRoom.x / (0.8 + d2 * 0.16) * ring;
-  light += cones(p, from, 1.0) * 2.8 / (0.9 + d2 * 0.42);
-  vec3 c = light * (0.25 + 0.75 * face) * grain * (1.0 - 0.75 * groove + 0.7 * lip) * uHold.w * uLight.z;
-  if (ground) {
-    /* polished: she hangs over herself */
-    vec2 uv = gl_FragCoord.xy / uRes;
-    float away_ = max(p.z + 1.4, 0.0), rough = 0.0016 + 0.0035 * smoothstep(0.0, 1.0, abs(uv.y - (uCam.y + uCam.z * FLOOR) / uRes.y) * 4.0);
-    vec3 seen = vec3(0.0);
-    for (int i = -2; i <= 2; i++) seen += texture(uGlass, uv + vec2(float(i) * 0.4, float(i)) * rough * (0.8 + 0.4 * hash(floor(g / 0.62)))).rgb * (i == 0 ? 0.3 : i * i == 1 ? 0.22 : 0.13);
-    c += seen * 0.42 * (1.0 - 0.7 * groove) * uLight.z;
-  }
-  /* two stacks and up: the walls let go */
-  if (!ground) c *= 1.0 - smoothstep(1.4, 2.0, uRoom.y) * uRoom.x * 0.85;
-  return c;
-}
-void main() {
-  vec3 ro, rd, from = heart();
-  eye(ro, rd);
-  vec3 c = vec3(0.0018, 0.003, 0.005) + room(ro, rd, from);
-  float px = 1.0 / (uCam.z * uCam.w), keep = 1.0 - smoothstep(0.0, 0.3, uRoom.x);
-  vec3 mid = uPlace - ro;
-  float along = dot(mid, rd), wide = length(mid - rd * along);
-  if (uLight.w > 0.0 && keep > 0.0 && wide < 0.5 * span() + 0.6) {
-    float t = max(along - 1.75, 0.3), end = along + 1.75, d = 1.0, best = 1e3, at = t;
-    for (int i = 0; i < 80; i++) {
-      d = map(ro + rd * t);
-      if (d / t < best) { best = d / t; at = t; }
-      if (d < 0.0008 * t || t > end) break;
-      t += max(d * 0.85, 0.002);
-    }
-    bool hit = d < 0.0008 * t;
-    float cover = hit ? 1.0 : clamp(1.0 - best / (px * 1.5), 0.0, 1.0);
-    if (cover > 0.0) {
-      vec3 s = skin(ro + rd * (hit ? t : at), rd, true, hit ? 0.97 : 0.6);
-      if (hit) {
-        float u = t + 0.03;
-        for (int i = 0; i < 40; i++) {
-          d = -map(ro + rd * u);
-          if (d < 0.0012) break;
-          u += max(d, 0.008);
-        }
-        if (u - t > 0.045) s += skin(ro + rd * u, rd, false, 0.9);
-      }
-      c += s * cover * keep * uLight.w * min(uHold.w, 1.3);
-    }
-  }
-  /* the light itself: a small round heart with an edge */
-  vec3 m = from - ro;
-  float tm = dot(m, rd), off = length(m - rd * tm), big = mix(1.0, 0.8, uRoom.x) * (0.85 + 0.15 * uHold.w);
-  c += (mix(uInk, vec3(0.93, 1.0, 0.88), 0.6) * smoothstep(0.052 * big, 0.036 * big, off) + uInk * (exp(-off / big * 15.0) * 0.75 + exp(-off / big * 5.0) * 0.1)) * uLight.x;
-  if (uPelvy.w > 0.001) for (int i = 0; i < 3; i++) {
-    float a = uT * (0.5 + 0.17 * float(i)) + float(i) * 2.1;
-    vec3 n = normalize(vec3(sin(a) * 0.8, 1.0, cos(a) * 0.8));
-    float dn = dot(rd, n), tt = dot(m, n) / (abs(dn) < 0.02 ? 0.02 : dn);
-    if (tt < 0.0) continue;
-    float e = length(rd * tt - m) - (0.12 + 0.06 * float(i)) * (1.0 + 0.08 * sin(uT * 6.0));
-    c += uPelvyInk * (exp(-e * e * 26000.0) * 0.9 + exp(-abs(e) * 60.0) * 0.14) * uPelvy.w;
-  }
-  vec2 e = 2.0 / uRes, uv = gl_FragCoord.xy / uRes;
-  vec3 air = vec3(0.0);
-  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) air += texture(uAir, uv + vec2(i, j) * e).rgb;
-  c += air / 9.0 + texture(uLines, uv).rgb;
-  c = tame(c * mix(lashes(), 1.0, uRoom.x * 0.45) * nearDark()) + (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
-  o = vec4(max(c, 0.0), 1.0);
-}`;
