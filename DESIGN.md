@@ -176,7 +176,10 @@ they do with a song. These rules come out of the first three (Gali, Bod-e, Wren)
   - *Her light is late, her heart is not.* Her heart is the smallest and the clearest thing in the room, and everything streams from it.
   - *Louder is sharper, never hazier* (his ruling, 1 Jan). While she is herself, a loud song makes her two lines brighter and finer. Nothing of her
     stays in the air but her hands and her hair, thin and soon gone: no echo of her body, no old copies of her lines, and the string behind each spark
-    is the way it went on her, not the way she went. The light of her heart stays inside her chest. The haze is saved for letting go (`haze()`).
+    is the way it went on her, not the way she went. What echoes on a hard bass is her outline, as three clean lines, never a soft copy. The light of her heart stays inside her chest. The haze is saved for letting go (`haze()`).
+  - *The gaps are dark* (1 Jan). He reads depth from light against shadow, so nothing may lie between her strings: soft light stays close to what is
+    bright, and ten colours spread over each other are a grey film. What is behind her is darker, what is before her brighter. A line that shines gets
+    more colour, never paler, its colours run into each other, and every string is fine at both ends.
   - *Two lines, never a skin.* They turn with her outline, and the note she hears is a light on them.
   - *Every kind of sound has one answer:* a kick is the hips and a circle; a clap a shoulder; a quiet hit a hoop at its own height; a held line the
     thread; the voice opens her chest and carries the light out of her hands. So you can tell what answers what.

@@ -66,6 +66,7 @@ function aroundAges(h) {
     };
   old(LT.pulses, 2.2);
   old(LT.hoops, 0.75);
+  old(LT.echoes, ECHO_LONG + 0.2);
   old(LT.rings, 2);
   if (!O.on || O.home > 2) LT.rings = LT.rings.filter((g) => !g.stay);
   LT.ringGap -= h;
@@ -263,6 +264,12 @@ function pulse(a, sp, push, ci) {
   LT.pulses.push({ age: 0, a, sp, push, ci });
   if (LT.pulses.length > 14) LT.pulses.shift();
 }
+// her outline as it is right now. one at a time has to be a good way out before the next
+const ECHO_LONG = 0.75;
+function echoOut(a) {
+  if (a < 0.55 || !sideLine[0].at || DANCE.free > 0.02 || (LT.echoes.length && LT.echoes[LT.echoes.length - 1].age < 0.3)) return;
+  LT.echoes.push({ age: 0, a: 1.05 * a, ci: heart.ci, lines: sideLine.map((L) => L.at.map((q) => q.v.slice())) });
+}
 function landKick(a) {
   FEEL.hitP = Math.max(FEEL.hitP, a);
   FEEL.rung = Math.max(FEEL.rung, a);
@@ -270,6 +277,7 @@ function landKick(a) {
   rigKick(1.22 * a);
   pulse(1.3 * a, 3.1, 0.62, -1);
   Object.assign(heart, { hit: a, ci: (heart.ci + 3) % 10, kickAt: LT.t });
+  echoOut(a);
   circle(1, 0.95 * a, heart.ci);
   LAMPS[(RIG.kicks * 5) % 9].hit = a;
 }
@@ -361,7 +369,7 @@ function bdSpread() {
 function bdForget() {
   Object.assign(DANCE.out, { on: false, home: -1 });
   Object.assign(DANCE, { free: 0, gather: 0, spin: null });
-  for (const list of [LT.pulses, LT.rings, LT.hoops, BH.out]) list.length = 0;
+  for (const list of [LT.pulses, LT.rings, LT.hoops, LT.echoes, BH.out]) list.length = 0;
 }
 
 /* ---- one step of it all ---- */

@@ -24,6 +24,7 @@ const AV = Object.freeze({
         'Bod-e has a body to move now: a kick lands in her hips, rolls up her back, and her arms and hair come after. She picks her own moves, live, on any song.',
         'Two lines say where she is; the rest of her is light. A quiet note that holds is a thin thread down the middle of her, and nothing cuts it. Small things at the back of a song slip off her as hoops.',
         'Louder is sharper: her lines get brighter and finer, every string stays by itself, and her heart keeps its light inside her chest. Only her hands and her hair trail.',
+        'The gaps between her strings are dark, so her colours stay clean, and what is behind her is darker than what is before her. On a hard bass her outline leaves her, three clean lines going out into the room.',
         'In a Focus she lets go: her light fills the whole room, from far behind her to past your eye, and the song decides how it is carried. Now and then a big drop does it too.',
         'She stands in the part of the window that is free, and grows when you slide the controls away or Immerse.',
         'Gali is a body of water. The lamp\u2019s light goes through her onto the floor.',

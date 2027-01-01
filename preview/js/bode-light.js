@@ -72,6 +72,7 @@ const LT = {
   pulses: [],
   rings: [],
   hoops: [],
+  echoes: [], // her outline, leaving her on a hard bass
   hoopGap: [0, 0, 0, 0],
   ringGap: 0,
   ticks: 0,

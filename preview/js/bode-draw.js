@@ -34,12 +34,17 @@ out vec3 vInk;
 out float vSide;
 out float vWide;
 out float vHow;
+out float vAlong;
+out float vLong;
 void main() {
   vec2 q = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1) * 2.0 - 1.0);
   vec2 d = b.xy - a.xy;
-  d /= max(length(d), 0.001);
+  vLong = length(d);
+  d /= max(vLong, 0.001);
+  // half a pixel longer at both ends, and there it fades: two pieces that meet add up to one line, with no bead and no gap
+  vAlong = mix(-0.5, vLong + 0.5, q.x);
   float w = mix(a.z, b.z, q.x), e = w * 2.4 + 1.2;
-  vec2 p = mix(a.xy - d * 0.3, b.xy + d * 0.3, q.x) + vec2(-d.y, d.x) * q.y * e;
+  vec2 p = a.xy + d * vAlong + vec2(-d.y, d.x) * q.y * e;
   vSide = q.y * e;
   vWide = w;
   vHow = mix(a.w, b.w, q.x);
@@ -53,10 +58,12 @@ in vec3 vInk;
 in float vSide;
 in float vWide;
 in float vHow;
+in float vAlong;
+in float vLong;
 out vec4 o;
 void main() {
-  float w = max(vWide, 0.55);
-  o = vec4(vInk * vHow * exp(-vSide * vSide / (w * w)) * min(1.0, vWide / 0.55), 1.0);
+  float w = max(vWide, 0.55), ends = clamp(vAlong + 0.5, 0.0, 1.0) - clamp(vAlong - vLong + 0.5, 0.0, 1.0);
+  o = vec4(vInk * vHow * ends * exp(-vSide * vSide / (w * w)) * min(1.0, vWide / 0.55), 1.0);
 }`;
 const DRAW_VS_GLOW = `#version 300 es
 precision highp float;
@@ -135,9 +142,13 @@ uniform float uHaze;        // 1: she is the room, and light lies in the air. ne
 uniform vec4 uOut;          // how far the cuts are, the white, the black, and a little noise's own number
 out vec4 o;
 float h(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+/* soft light goes round what is bright. while she is herself it stays close to it and never lies in the gaps between her
+   strings: ten colours spread over each other are a grey film, and a film takes the colour out of everything under it */
 vec3 look(vec2 p) {
-  return texture(uRoom, p).rgb + texture(uGlow, p).rgb * 0.4 + texture(uSoft1, p).rgb * mix(0.22, 0.3, uHaze) + texture(uSoft2, p).rgb * 0.22 * uHaze
-    + texture(uSoft3, p).rgb * 0.2 * uHaze;
+  vec3 near = texture(uSoft1, p).rgb;
+  float m = max(near.r, max(near.g, near.b));
+  return texture(uRoom, p).rgb + texture(uGlow, p).rgb * 0.4 + near * mix(0.3 * smoothstep(0.05, 0.42, m), 0.3, uHaze)
+    + (texture(uSoft2, p).rgb * 0.22 + texture(uSoft3, p).rgb * 0.2) * uHaze;
 }
 /* the knife: cuts right across her, every strip slides the same way out on both sides, and her light comes through */
 vec3 cuts(vec2 p, float cut) {
@@ -193,6 +204,7 @@ const DRAW = {
   my: 0,
   x: 0,
   away: 5,
+  heartFar: 5, // how far her heart is from the eye
   near: 0,
   m: [1, 0, 1, 0, 1, 0],
   now: 0, // real seconds, for what keeps its own time here
@@ -394,7 +406,7 @@ function drawRoom(ink) {
     }
   }
   // she lights the room
-  const light = (0.008 + 0.01 * FEEL.voice + 0.032 * FEEL.flash + 0.012 * BD.room) * (1 - 0.4 * DANCE.calm) * lerp(0.4, 1, haze());
+  const light = (0.008 + 0.01 * FEEL.voice + 0.032 * FEEL.flash + 0.012 * BD.room) * (1 - 0.4 * DANCE.calm) * lerp(0.22, 1, haze());
   glow(hx, hy, k * (1.7 + 0.5 * FEEL.voice + BD.room * 0.8), k * (1.5 + BD.room * 0.5), ink, light, 1.9);
   if (LY.lights) for (const q of RAYS) if (q.max) drawRay(q, h1, u);
 }
@@ -529,6 +541,12 @@ function lineLight(k, p, tone) {
     if (u.ci >= 0 && q > 0.2) LINE_BY[k] = u.ci;
   }
 }
+// the colour between two knots: one runs into the other, it never changes at a border
+const LINE_INK = new Float64Array(LINE_AT * 3);
+function lineInk(j, f) {
+  for (let m = 0; m < 3; m++) MIXED[m] = LINE_INK[j * 3 + m] * (1 - f) + LINE_INK[j * 3 + 3 + m] * f;
+  return MIXED;
+}
 // where an easy curve through four numbers is, between the middle two
 const between = (a, b, c, d, f) => 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f * f * f);
 function drawSideLine(K, how, ink, heartInk, tone) {
@@ -539,6 +557,7 @@ function drawSideLine(K, how, ink, heartInk, tone) {
     LINE_X[k] = SEE[0];
     LINE_Y[k] = SEE[1];
     lineLight(k, K[k], tone);
+    LINE_INK.set(mixed(ink, LINE_BY[k] < 0 ? heartInk : INK[LINE_BY[k]], clamp(LINE_LIT[k] * how.more, 0, 1)), k * 3);
   }
   penUp();
   for (let k = 0; k <= n; k++) {
@@ -549,16 +568,11 @@ function drawSideLine(K, how, ink, heartInk, tone) {
       d0 = Math.min(last, j + 2),
       near = Math.min(last, Math.round(k / 3)),
       l = LINE_LIT[near] * how.more,
-      by = LINE_BY[near],
       e = smooth01(u * 3) * Math.min(1, (1 - u) * 5 + 0.05);
     SEE[0] = between(LINE_X[a0], LINE_X[j], LINE_X[j + 1], LINE_X[d0], f);
     SEE[1] = between(LINE_Y[a0], LINE_Y[j], LINE_Y[j + 1], LINE_Y[d0], f);
     SEE[3] = 5;
-    penTo(
-      (0.72 + 0.5 * Math.sin(Math.PI * u)) * how.thin * DRAW.u,
-      how.a * e + l * 0.8 * e,
-      mixed(ink, by < 0 ? heartInk : INK[by], clamp(l, 0, 1)),
-    );
+    penTo((0.72 + 0.5 * Math.sin(Math.PI * u)) * how.thin * DRAW.u, how.a * e + l * 0.8 * e, lineInk(j, f));
   }
 }
 // an easy curve through places in the room
@@ -573,8 +587,9 @@ function curveThrough(pts, f0) {
 function drawLines(ink, black) {
   const bodily = Math.pow(1 - DANCE.free, 1.6);
   if (bodily < 0.01) return;
-  const own = v3.mix(v3.mix([1, 0.8, 0.92], INK[6], 0.4), ink, 0.3),
-    loud = loudNow(),
+  const loud = loudNow(),
+    // the brighter, the more colour: they never go pale
+    own = v3.mix(v3.mix([1, 0.8, 0.92], INK[6], 0.4), ink, 0.35 + 0.5 * loud),
     how = {
       a: (0.5 + 2 * loud) * (1 - 0.15 * DANCE.calm) * (1 - black * 0.9) * bodily,
       more: bodily,
@@ -586,6 +601,50 @@ function drawLines(ink, black) {
     const K = L.at.map((q) => q.v);
     drawSideLine(K, { ...how, a: how.a * 0.3, more: how.more * 0.3, thin: 2.5 }, own, ink, tone);
     drawSideLine(K, how, own, ink, tone);
+  }
+}
+/* a hard bass: how she stands right then leaves her, three times, as one clean line each, and goes out into the room. never a
+   soft copy of her: that was the fog */
+function drawEchoLine(K, side, out, w, a, c) {
+  const H1 = RIG.at.heart,
+    last = K.length - 1;
+  for (let k = 0; k <= last; k++) {
+    const q = K[k],
+      go = 1 + 0.2 * out;
+    see(
+      H1[0] + (q[0] - H1[0]) * go + LT.eye[0] * side * 0.24 * out,
+      H1[1] + (q[1] - H1[1]) * go,
+      H1[2] + (q[2] - H1[2]) * go + LT.eye[2] * side * 0.24 * out,
+    );
+    LINE_X[k] = SEE[0];
+    LINE_Y[k] = SEE[1];
+  }
+  penUp();
+  for (let k = 0; k <= last * 3; k++) {
+    const u = k / (last * 3),
+      j = Math.min(last - 1, Math.floor(k / 3)),
+      f = k / 3 - j,
+      a0 = Math.max(0, j - 1),
+      d0 = Math.min(last, j + 2);
+    SEE[0] = between(LINE_X[a0], LINE_X[j], LINE_X[j + 1], LINE_X[d0], f);
+    SEE[1] = between(LINE_Y[a0], LINE_Y[j], LINE_Y[j + 1], LINE_Y[d0], f);
+    SEE[3] = 5;
+    penTo(w, a * Math.min(1, u * 6, (1 - u) * 6), c);
+  }
+}
+function drawEchoes() {
+  const bodily = Math.pow(1 - DANCE.free, 2);
+  if (bodily < 0.01) return;
+  for (const q of LT.echoes) {
+    for (let n = 0; n < 3; n++) {
+      const t1 = q.age - n * 0.085;
+      if (t1 <= 0 || t1 > ECHO_LONG) continue;
+      const u = t1 / ECHO_LONG,
+        out = 1.5 * (1 - Math.exp(-t1 * 3.6)),
+        a = q.a * [1, 0.72, 0.5][n] * smooth01(t1 / 0.03) * Math.pow(1 - u, 1.5) * bodily,
+        w = lerp(1.15, 0.7, u) * DRAW.u;
+      q.lines.forEach((K, i) => drawEchoLine(K, i % 2 ? 1 : -1, out, w, a, INK[q.ci]));
+    }
   }
 }
 function drawHair(ink, black) {
@@ -621,8 +680,10 @@ function sparkBright(i, d, fm) {
   if (SP.off[i] > 0) a *= SP.off[i];
   a *= SP.born[i] * (1 - 0.25 * DANCE.gather);
   if (d < 0.3) a *= 0.25 + 0.75 * smooth01(d / 0.3);
-  const back = SP.z[i] - RIG.at.heart[2];
-  return fm < 0.5 && back < 0 ? a * Math.max(0.35, 1 + back * 1.1) : a;
+  // what is behind her is darker and what is before her brighter: that is what makes her round
+  const before = DRAW.heartFar - SEE[3],
+    deep = before < 0 ? Math.max(0.14, 1 + before * 2.4) : 1 + Math.min(0.35, before * 1.1);
+  return a * lerp(deep, 1, fm);
 }
 const spInk = [0, 0, 0];
 function sparkInk(i, fm, ink) {
@@ -662,8 +723,7 @@ function drawSpark(i, dyn, ink) {
     A = heldBy(i) * 3;
   let px = SEE[0],
     py = SEE[1],
-    pk = SEE[2],
-    pu = 1,
+    pw = w * 0.2 * SEE[2],
     pa = a * (1 - Math.min(1, soft * 1.6));
   for (let k = 0; k < many; k += step) {
     const o = (i * TRAIL + ((LT.slot - k + TRAIL) % TRAIL)) * 3,
@@ -676,11 +736,12 @@ function drawSpark(i, dyn, ink) {
       SP.trail[o + 2] + (HELD_NOW[A + 2] - HELD[was + 2]) * stays,
     );
     if (SEE[3] < 0.5) return;
-    stroke(SEE[0], SEE[1], w * (0.35 + 0.65 * u) * SEE[2], e, px, py, w * (0.35 + 0.65 * pu) * pk, pa, spInk);
+    // its tip is fine, like its end: nothing of her is cut off square
+    const wide = w * (0.35 + 0.65 * u) * Math.min(1, 0.2 + (0.34 * k) / step) * SEE[2];
+    stroke(SEE[0], SEE[1], wide, e, px, py, pw, pa, spInk);
+    pw = wide;
     px = SEE[0];
     py = SEE[1];
-    pk = SEE[2];
-    pu = u;
     pa = e;
   }
 }
@@ -912,7 +973,7 @@ function drawAll(ink, outs, counts, d) {
      the room */
   const tail = wiped('bodeTail', Math.ceil(w / 2), Math.ceil(h1 / 2)),
     free = smooth01(DANCE.free),
-    long = lerp(0.055, 0.1, free),
+    long = lerp(0.045, 0.1, free),
     much = 1 - Math.exp(-d / long);
   sendList('strokes', 'dStroke', S1, 11, tail, counts.tail, counts.her);
   const both = [
@@ -921,7 +982,7 @@ function drawAll(ink, outs, counts, d) {
   ];
   fillWith('dAdd', now, both, (g, u) => {
     g.uniform1f(u.uKeep, Math.exp(-d / long));
-    g.uniform1f(u.uTwo, much * 2.4 * (1 - free));
+    g.uniform1f(u.uTwo, much * 1.7 * (1 - free));
   });
   if (free > 0) {
     gl.enable(gl.BLEND);
@@ -949,7 +1010,7 @@ function drawAll(ink, outs, counts, d) {
     g.uniform2f(u.uRes, w, h1);
     g.uniform2f(u.uHeart, at[0], at[1]);
     g.uniform3fv(u.uInk, ink);
-    g.uniform1f(u.uHaze, lerp(0.34, 1, haze()));
+    g.uniform1f(u.uHaze, haze());
     g.uniform4f(u.uOut, outs.cut, outs.white, outs.black, (LT.t * 61) % 97);
   });
 }
@@ -985,6 +1046,8 @@ function bodeFrame() {
   eyeSet(dt);
   if (DRAW.vao !== CARD.vao) drawLists();
   heldNow();
+  see(...RIG.at.heart);
+  DRAW.heartFar = SEE[3];
   const want = INK[heart.ci],
     outs = outsNow();
   heart.ink = heart.ink ? v3.mix(heart.ink, want, 1 - Math.exp(-dt * 10.5)) : want.slice();
@@ -996,6 +1059,7 @@ function bodeFrame() {
   drawPelvy();
   if (LY.lamp) drawHeart(ink);
   counts.room = STROKES.n;
+  if (LY.bursts) drawEchoes();
   if (LY.edge) drawLines(ink, outs.black);
   if (LY.grit) for (const q of LT.hoops) drawHoop(q);
   if (LY.swirl) drawSparks(ink, false);

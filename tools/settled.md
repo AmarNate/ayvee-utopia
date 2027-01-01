@@ -236,5 +236,7 @@ that he kept are proven here too.
 | She lets go by herself on a big drop, rarely (45 s apart at least), and comes back by herself | `bode_lines.mjs`; on two whole songs, at their drops | holds, waits for his eyes |
 | "I love how she moves, don't touch the movement" | the same song with the same luck (`SEED=7 film.mjs`): every bone, every frame, differs by 0 | holds |
 | "Louder should mean sharper and brighter lines, not more haze. Trails only from the hands and hair, thin, fading fast. Save the haze for Focus" | `bode_lines.mjs` (how much of her is edge on a loud song); his song, before and after, same moments: lit area at 0:15 from 42% to 20%, edges doubled; the Focus is unchanged | holds, waits for his eyes |
+| "I feel like there's a film over her" | 0:13 to 0:20 of his song with one layer left out at a time: the soft light lay over half the picture round her. Now a fifth, about what is left with no soft light at all; `bode_lines.mjs` (the gaps are dark) | holds, waits for his eyes |
+| "when the bass hits hard and then she like kind of echoes. That was great" | her outline leaves her on a hard kick; `bode_lines.mjs` | holds, waits for his eyes |
 | No white, no cuts and no black in calm light | `bode_lines.mjs` | holds |
 | Her feet stand on the controls, never behind them, on his window | stills at 1904x901 | holds |
