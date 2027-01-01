@@ -198,4 +198,15 @@ that he kept are proven here too.
 | The breaking and the effects stay | the lines for losing and closing a place; `bodies_lines.mjs` | holds |
 | Her Focus stays exactly as it is | the same moments of the same song, before and after, side by side | holds |
 | Her shape, pointed at both ends and never the same, is loved | `bode-light.js` untouched since; the same five numbers | holds |
-| Her movement: not stiff, not twitchy, not a glide; she floats deliberately | `bodies_lines.mjs`: her heart stays in the middle, no jolt anywhere in two minutes of a hard song | waits for his eyes |
+| Her movement: not stiff, not twitchy, not a glide; she floats deliberately | `bodies_lines.mjs`: her heart stays in the middle, no jolt anywhere in two minutes of a hard song | turned down on 1 Jan: static, and she does not dance |
+
+## 1 Jan 2027 · who Bod-e is (nothing built yet)
+
+| what is settled | what proves it holds | result |
+|---|---|---|
+| Start from the old Bod-e and her lore, not from a new body | NEXT.md, 1 Jan | to build |
+| She is not fighting the room, she enjoys it; her fight is whether to burst or not | his eyes, on the sketch | to build |
+| The mirror gave her a body: two halves that belong together, and the spread opens them equally on both sides | the sketch next to the 22hrs reel | to build |
+| The circles around her stay | a line in `bodies_lines.mjs`, with the build | to build |
+| She registers the song the way the old one did, and you can tell what answers what | old and new side by side, sound by sound | to build |
+| No build before he says it is her | the sketch | open |

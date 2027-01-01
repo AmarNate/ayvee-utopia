@@ -11,7 +11,26 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
   - **30 Dec 2026 · Bod-e off the floor:** the root and the swing from side to side are out, his call. First she swam about the room: stiff and
     twitchy. Now she hangs in the middle and long waves go through her, as in his recording of her from before
     (`preview/js/bode-move.js`; DESIGN.md, 13). The breaking, the thrown light, the straight lines and her Focus stayed.
-    Waits for his eyes. After that: her ears for the others, and a cold reviewer.
+    **Turned down on 1 Jan 2027:** static, not dancing, too many strings to tell what answers what.
+  - **1 Jan 2027 · Bod-e, thought through again. START HERE.** The old Bod-e (`js/bode.js`, `js/body.js`, the live app) plus who she is.
+    Nothing is built until he has seen a short sketch of her moving (on 22hrs, next to the old one) and says it is her.
+    - *Who she is:* she is not fighting the room. She enjoys every bit of it. Her only fight is one question: do I burst, or do I not.
+      She holds herself in by staying in motion, because it feels that good.
+    - *Her body:* two halves that belong together, as the mirror in his 22hrs reel made them, and they never stop moving. Her height barely
+      changes, her width does. Pressed together she is pointed at both ends (not yet); parting, she is wide with a small dent at the top and
+      bottom where the halves meet (maybe). Each time she opens a little further before she catches herself.
+    - *The spread:* rare, and hers to decide. Cuts go across her, strips slide sideways, white (a placed Blind), then she streaks out equally
+      to both sides, and gathers herself back in afterwards.
+    - *The circles come back.* The test copy had dropped them. They are the part of her that leaves: each one comes from a sound you can
+      hear, only a few at a time, and they are the steady thing her shape is read against.
+    - *Every move starts somewhere, travels through her and leaves as a circle.* Bass: low, the hips first, then up. Voice: the chest opens
+      and stays open while the word is held. Melody: the swirl. A build: gathered in, tall and narrow, no circles. The drop: a crumple, then
+      the spread. The song stops: frozen mid-move, only the heart lit, then the exhale. A held note: she fades, snaps back, echoes as circles.
+      Her thread: at peace, slow and open.
+    - *Focus:* the one time the question is gone. Kept as it is.
+    - *Order:* old Bod-e's movement and everything she heard, in the new room, first. Then what he loves (the pointed shape, the breaking, the
+      Focus), one at a time; whatever costs her the flow goes. Far fewer lines, with dark between them. Compared with the old one sound by sound.
+    After her: her ears for the others, and a cold reviewer.
   - **Found on the way, for all of them:** on a loud master the bass band sits at its ceiling most of the time, so Gali, Wren and
     Hingez get a flat line there too. Bod-e's ears could serve everybody. It changes how all of them move and what Auto hears, so it
     is its own pass.
