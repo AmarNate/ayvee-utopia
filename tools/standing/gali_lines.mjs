@@ -1,5 +1,5 @@
 // her own lines on the sketch, by the stepped clock, small: the test machine has no card, so the timed list cannot draw her
-process.env.AVPORT='8177';process.env.AVBUILD=process.argv[2]||new URL('../../preview/index.html',import.meta.url).pathname;
+process.env.AVPORT='8177';process.env.AVBUILD=process.argv[2]||new URL('../../index.html',import.meta.url).pathname;
 const {startBrowser,startServer,open,BUILD}=await import('../lib.mjs');
 const b=await startBrowser(),srv=await startServer(BUILD);let bad=0;const say=(n,ok,g)=>{if(!ok)bad++;console.log(ok?'PASS':'FAIL',n,g)};
 const p=await open(b,srv.url+'/build.html',{size:{width:480,height:270},proven:true,init:()=>{window.__byHand=true}});

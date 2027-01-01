@@ -3,6 +3,8 @@
 Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
 
 ## α1.6
+- **2 Jan 2027 · α1.6 is live.** He wants builds released when they pass; a test copy only when several things could break. Next, in order: Pelvy's new body (his kit
+  stays), then bones for Gali, then Hingez. The iPhone needs his hands.
 - **28 Dec 2026 · the standing bodies.** Bod-e, Gali and Wren are drawn by the graphics card in the test copy (`preview/`, live under
   /preview/); the app itself is untouched. Gali's sketch was approved the same day; Bod-e and Wren followed in one go, with every
   look from before set aside (DESIGN.md, 13). Hingez is the one awake body that is still flat.
@@ -30,7 +32,7 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
   - Checks: `tools/standing/`.
   - **Owed before it ships as α1.6:** frames on his card for all three (loudest song, Focus on three stacks, a clip running); the whole
     function list on a machine with a graphics card; `time_check.py`; a cold reviewer; the guide's words; two or three stacks on
-    Gali; the phone, by hand; then `preview/` becomes the app and the folder goes.
+    Gali; the phone, by hand; `preview/` became the app on 2 Jan 2027 (α1.6).
 - **Next session:** Hingez standing, then waking the asleep ones, one at a time: Zeph, Juno, In-Fil-Ity.
 - Gali and Wren designed fresh by Claude, shown as sketches before any build; the approved 16 Nov sketches are dropped. Gali keeps her cannonball; her flat-water look does not show how quirky she is: a full visual/character rethink plus her Focus with Pelvy. Wren's movement and personality are fine; his look gets a redesign, so his place among the others is solid.
 - Pelvy goes INSIDE each embodiment on Focus, relative to how each is made (e.g. Wren: Pelvy joins him for a sec, then on release Wren cascades into bursts of cinders all around).

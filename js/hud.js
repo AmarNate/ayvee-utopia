@@ -71,7 +71,11 @@ function readout() {
     '<span class="frm"> <i class="dot">&middot;</i> <i>frame</i> <b>' +
     Math.round(fps) +
     '</b> <i>fps</i>' +
-    (shape === 'bode' ? ' <i>&middot; guard</i> <b>' + GOV_NAME[GOV.q] + '</b>' : '') +
+    (cardStands(shape)
+      ? ' <i>&middot; guard</i> <b>' + ['full', '82% as fine', '68% as fine', '55% as fine'][GOV.q] + '</b>'
+      : shape === 'bode'
+        ? ' <i>&middot; guard</i> <b>' + GOV_NAME[GOV.q] + '</b>'
+        : '') +
     '</span>' +
     (rec
       ? '<br><span class="rec"><i class="rec-dot"></i> recording</span> <i>' +
@@ -141,6 +145,14 @@ document.addEventListener('visibilitychange', async () => {
 c.addEventListener('pointerdown', (e) => {
   if (paused) return;
   trickleEarn(0.5);
+  if (shape === 'bode' && cardStands('bode')) {
+    bdPoke(e.clientX, e.clientY);
+    return;
+  }
+  if (shape === 'tyde' && cardStands('tyde')) {
+    gbPoke((e.clientX - cx) / R, (cy - e.clientY) / R);
+    return;
+  }
   if (shape === 'tyde') {
     const u = clamp((e.clientX - W / 2) / (W * lerp(0.55, 1.35, 0.8)) + 0.5, 0, 1);
     const v = clamp(Math.sqrt(Math.max(0, (e.clientY - H * 0.36) / (H * 0.62))), 0.3, 1);

@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · GALI · HER LIGHT (α1.6 sketch)
+   AY-VEE · GALI · HER LIGHT (α1.6)
    what the graphics card draws of her. gali-body.js decides how she moves; this only decides how light meets her.
 
    One body of water, one focused light over her. Everything is in R (the radius the whole stage is measured in),

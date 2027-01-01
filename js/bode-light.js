@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · BOD-E · HER LIGHT (α1.6 sketch)
+   AY-VEE · BOD-E · HER LIGHT (α1.6)
    she is made of sparks. each has its own place on her rig and twirls round it, some stream out of her heart along her arms
    and off her hands, and a third kind is only there when she lets go: then all of them are the room, from far behind her to
    past your eye, carried by something and never placed. bode-draw.js puts on the screen what this decides.

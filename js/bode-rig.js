@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · BOD-E · HER RIG (α1.6 sketch)
+   AY-VEE · BOD-E · HER RIG (α1.6)
    what she hangs together by. every part hangs off the one before it: hips, nine small bones of her back, neck, head;
    chest, shoulder, elbow, hand; hips, knees, feet. a sound lands in one place and everything further out gets it later.
    that is one list of what she did in the last second (RIG.mem), read at a different moment for every bone.

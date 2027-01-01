@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · WREN · HIS LIGHT (α1.6 sketch)
+   AY-VEE · WREN · HIS LIGHT (α1.6)
    what the graphics card draws of him. wren-body.js decides where everything is; how he flies is wren.js, untouched.
 
    He is the only light in a room of black stone. Nothing in there can be seen until he passes it, and every stone he

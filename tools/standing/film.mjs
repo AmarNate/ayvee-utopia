@@ -4,7 +4,7 @@
 //   voice is not told from the rest). a still is drawn with the 0.8 s before it, so what she remembers of herself is there. FIRE: the second a Focus starts, STACKS: on how many. TAG: a name for the stills. PAGE: the stills show the whole page. PHONE: as the phone. PROBE: numbers
 //   to write down instead, every frame, told as a list in the app's own words
 import fs from 'node:fs';import {spawn} from 'node:child_process';
-process.env.AVBUILD=process.env.AVBUILD||new URL('../../preview/index.html',import.meta.url).pathname;process.env.AVPORT=process.env.AVPORT||'8155';
+process.env.AVBUILD=process.env.AVBUILD||new URL('../../index.html',import.meta.url).pathname;process.env.AVPORT=process.env.AVPORT||'8155';
 const {startBrowser,startServer,open,BUILD}=await import('../lib.mjs');
 const [,,W,H,fps,from,to,out,stills]=process.argv;const F=+fps,FIRE=+(process.env.FIRE||1e9),STACKS=+(process.env.STACKS||1);const full=[];
 const b=await startBrowser(),srv=await startServer(BUILD);

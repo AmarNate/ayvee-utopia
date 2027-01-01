@@ -1,7 +1,7 @@
 // what is only Bod-e's: her ears, her choice, her bones, what she does without a card. by the stepped clock, with sounds made here
 import path from 'node:path';
 import { startBrowser, startServer, open } from '../lib.mjs';
-const build = path.resolve(process.argv[2] || new URL('../../preview/index.html', import.meta.url).pathname);
+const build = path.resolve(process.argv[2] || new URL('../../index.html', import.meta.url).pathname);
 const b = await startBrowser(), srv = await startServer(build);
 let bad = 0;
 const say = (n, ok, g = '') => { if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', n, typeof g === 'string' ? g : JSON.stringify(g)); };

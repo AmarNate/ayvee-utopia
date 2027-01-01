@@ -1,5 +1,25 @@
 # Ay-Vee changelog
 
+## α1.6 · 2 Jan 2027 · three stand up
+Base: α1.5.2a. Asked: Gali and Wren designed fresh, Bod-e re-imagined so that she moves like somebody. Made in a test copy
+(`preview/`, 28 Dec to 2 Jan) and released from it on his word; that folder only points here now.
+
+**The card.** Bod-e, Gali and Wren are drawn by the graphics card (`card.js`): one card for everybody, a guard that takes detail
+away when a machine cannot keep up, and the flat selves of α1.5 wherever there is no card, or while a lost one comes back.
+- **Bod-e** has bones, and picks her own moves live, on any song (`bode-hear`, `bode-rig`, `bode-dance`, `bode-light`, `bode-around`,
+  `bode-draw`). A kick lands in her hips and travels; a clap takes a shoulder; a quiet hit slips off her as a hoop; a held line is the
+  thread. Louder is sharper, never hazier, and the gaps between her strings are dark. On a hard bass her outline leaves her as three
+  clean lines. In a Focus, and now and then on a big drop, she keeps no form and is the whole room, then comes home.
+- **Gali** is a body of water. The lamp's light goes through her onto the floor.
+- **Wren** is the only light in a room of black stone. How he flies has not changed.
+- She stands in the part of the window nothing lies over, and grows when the controls slide away, in Immerse and in a clip.
+- Words: the guide for all three, the layers' names, and Wren is a he in his guide.
+
+**Checked:** the function list (`tools/results`), the standing checks (`tools/standing`: her ears on real sound, the same at 30, 60,
+120 and 144 frames a second, two minutes of a hard song, a lost card, no card, calm light), the linters, a cold reader (20 findings,
+fixed), and his own clip: 60 frames a second on his PC, a Focus included.
+**Needs his hands:** the iPhone. None of this could be tried on a real one.
+
 ## α1.5.2a · 23 Dec 2026 · the split
 Base: α1.5.2. Asked: `index.html` into files, before α1.6 rewrites two whole characters. Nothing on the screen changes and
 no control does anything else, so it is a letter.

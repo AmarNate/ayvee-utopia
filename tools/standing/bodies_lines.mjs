@@ -1,7 +1,7 @@
 // the lines of the standing Bod-e and Wren, by the stepped clock (gali_lines.mjs has Gali's; bode_lines.mjs has what is only Bod-e's)
 import { startBrowser, startServer, open } from '../lib.mjs';
 import path from 'node:path';
-const build = path.resolve(process.argv[2] || new URL('../../preview/index.html', import.meta.url).pathname);
+const build = path.resolve(process.argv[2] || new URL('../../index.html', import.meta.url).pathname);
 const b = await startBrowser(), srv = await startServer(build); let bad = 0;
 const say = (n, ok, g = '') => { if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', n, g); };
 const p = await open(b, srv.url + '/build.html', { size: { width: 480, height: 270 }, proven: true, init: () => { window.__byHand = true; } });

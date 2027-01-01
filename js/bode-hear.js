@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · BOD-E · WHAT LANDS IN HER (α1.6 sketch)
+   AY-VEE · BOD-E · WHAT LANDS IN HER (α1.6)
    the hits, the quiet things at the back, and the line that holds. bode-ears.js hears how the song goes; this hears what
    happens in it, the moment it happens. all of it is measured against the song's own last few seconds, so a soft sound in a
    quiet place counts as much as a loud one in a loud place.

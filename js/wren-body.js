@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · WREN · HIS BODY (α1.6 sketch)
+   AY-VEE · WREN · HIS BODY (α1.6)
    one spark that will not sit still. an ember with wings of flame, in a room of black stone that only he lights.
 
    How he flies, what the song does to him, and his whole Focus are wren.js, as they were: the same steps, the same numbers.

@@ -157,6 +157,7 @@ function arcReset(fromFile) {
   arcWaited = 0;
   arcFound = false;
   arcClock = performance.now();
+  bhForget();
 }
 // one listen of the arc. returns where the intensity should head.
 function autoArc(raw, earsDt) {
@@ -212,6 +213,7 @@ function analyse(dt) {
   /* α1.5: what the song is doing (the moments), and the finer ear that listens for his thread */
   moments(dt, raw, binHz);
   threadListen(dt);
+  if (shape === 'bode' && cardStands('bode')) beListen(dt); // Bod-e's own
 }
 // Pelvy's band: 20-60 Hz, the part you feel. its own floor and ceiling, like the four.
 function hearPelvyBand(binHz) {
@@ -318,7 +320,9 @@ function onBeat(flux, thresh) {
     wrenCinders(Math.round(4 + p * 8), 0.5 + p * 0.5);
     if (I > 0.9 && p > 0.65) wrenWildfire(p);
   }
-  if (shape === 'tyde') {
+  if (shape === 'tyde' && cardStands('tyde')) {
+    // she hears the hit herself (gbListen)
+  } else if (shape === 'tyde') {
     galiSwell(0.5 + p * 1.2);
     if (I > 0.8 && p > 0.6 && Math.random() < 0.5) galiSplash(0.2 + Math.random() * 0.6, 0.55 + Math.random() * 0.35, p);
   } else {

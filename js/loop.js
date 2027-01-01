@@ -28,9 +28,9 @@ function frame(now) {
   FF = ffPhases();
   if (calm) FF.b *= CALM.blast;
   frameIntensity();
-  if (shape === 'bode') renderBode();
-  else if (shape === 'tyde') renderTyde();
-  else if (shape === 'cyn') renderCyn();
+  if (shape === 'bode') bodeFrame();
+  else if (shape === 'tyde') galiFrame();
+  else if (shape === 'cyn') wrenFrame();
   else renderHinge();
   postFrame(dt, listening);
 }

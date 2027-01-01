@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · BOD-E · WHAT SHE MEANS TO DO (α1.6 sketch)
+   AY-VEE · BOD-E · WHAT SHE MEANS TO DO (α1.6)
    she picks her own moves, live, on any song. this holds only slow things: which path her arms are on, how she is turned,
    how closed she is, and whether she lets go. the song does the rest, through her rig (bode-rig.js).
 

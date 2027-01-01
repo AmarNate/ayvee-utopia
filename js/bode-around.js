@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · BOD-E · WHAT COMES OFF HER (α1.6 sketch)
+   AY-VEE · BOD-E · WHAT COMES OFF HER (α1.6)
    everything that is hers and is not a spark: the circles that carry what she feels into the room, the hoops of the quiet
    things, the thread, her two lines, her hair, the rays and the small lights far off. and what every sound sets off.
 

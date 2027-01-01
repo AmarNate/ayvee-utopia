@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · BOD-E · ON THE SCREEN (α1.6 sketch)
+   AY-VEE · BOD-E · ON THE SCREEN (α1.6)
    what bode-rig, bode-dance, bode-light and bode-around decide, drawn by the graphics card. everything is light on light: short
    strokes with a bright core and a soft side, and round glows. close to you it is big and soft, far off small and dim.
 

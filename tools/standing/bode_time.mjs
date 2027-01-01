@@ -1,6 +1,6 @@
 // Bod-e does the same in the same time at 30, 60, 120 and 144 frames a second
 import { startBrowser, startServer, open } from '../lib.mjs';
-const b = await startBrowser(), srv = await startServer(new URL('../../preview/index.html', import.meta.url).pathname), rows = [];
+const b = await startBrowser(), srv = await startServer(new URL('../../index.html', import.meta.url).pathname), rows = [];
 for (const fps of [30, 60, 120, 144]) {
   const p = await open(b, srv.url + '/build.html', { size: { width: 320, height: 180 }, proven: true, init: () => { window.__byHand = true; } });
   rows.push(await p.evaluate((fps) => {

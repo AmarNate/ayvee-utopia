@@ -139,7 +139,7 @@ moves with the keyboard. Cards take the keyboard and give it back where it was.
 
 The phone layout keeps α1.4's and moves onto its own system in its own pass.
 
-## 12 · Where it lives (α1.5.2a)
+## 12 · Where it lives (since α1.5.2a)
 
 The palette and the materials: `css/base.css`. The parts every panel is made of: `css/parts.css`. The Eclipse underneath:
 `css/hud.css`. The studio on the computer: `css/computer.css`. The phone: `css/phone.css`. The cards, the tour: `css/cards.css`.

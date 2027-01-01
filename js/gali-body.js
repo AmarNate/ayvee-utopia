@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · GALI · HER BODY (α1.6 sketch)
+   AY-VEE · GALI · HER BODY (α1.6)
    a body of water standing in the room, held together only because she feels like it (internal id: tyde)
 
    How she moves. gali-light.js draws what this decides. Every step here is per second, never per frame.

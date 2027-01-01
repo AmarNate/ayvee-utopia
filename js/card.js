@@ -1,5 +1,5 @@
 /* ======================================================================
-   AY-VEE · THE CARD (α1.6 sketch)
+   AY-VEE · THE CARD (α1.6)
    the graphics card, shared by every standing body. each body brings its own light (gali-light, bode-light, wren-light)
 
    CONTENTS
