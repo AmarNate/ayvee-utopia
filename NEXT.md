@@ -18,7 +18,7 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
     - *Checked 1 Jan:* the whole function list on the test copy (172 runs: 157 pass, 15 need his hands), `bode_lines.mjs`, `bodies_lines.mjs`, `gali_lines.mjs`,
       `bode_time.mjs`, the linters, and a cold reader (20 findings; the ones that change anything are fixed, most with a line in `bode_lines.mjs`). Left from it: her
       rig still makes some hundred small arrays a step; worth a look only if his card shows hitches.
-    - *Waits for:* his eyes, and the frames on his card at 120. If it is too much for it, the guard takes sparks away first (`sparksNow`).
+    - *Approved 2 Jan 2027*, nothing to add. 60 frames a second in his own clip on his PC, Focus included. Next: the ears for Gali, Wren (his look only) and Hingez.
     After her: her ears for the others, and a cold reviewer.
   - **Found on the way, for all of them:** on a loud master the bass band sits at its ceiling most of the time, so Gali, Wren and
     Hingez get a flat line there too. Bod-e's ears could serve everybody. It changes how all of them move and what Auto hears, so it

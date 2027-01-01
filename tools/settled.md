@@ -204,11 +204,11 @@ that he kept are proven here too.
 
 | what is settled | what proves it holds | result |
 |---|---|---|
-| Start from the old Bod-e and her lore, not from a new body | NEXT.md, 1 Jan | built, waits for his eyes |
-| She is not fighting; whether to spread across the room is a question she enjoys, and she flows through the states until she goes all out | his eyes, on the sketch | built, waits for his eyes |
-| The mirror gave her a body: two halves that belong together, and the spread opens them equally on both sides | the sketch next to the 22hrs reel | built, waits for his eyes |
-| The circles around her stay | a line in `bodies_lines.mjs`, with the build | built, waits for his eyes |
-| She registers the song the way the old one did, and you can tell what answers what | old and new side by side, sound by sound | built, waits for his eyes |
+| Start from the old Bod-e and her lore, not from a new body | NEXT.md, 1 Jan | built, he loves it (2 Jan) |
+| She is not fighting; whether to spread across the room is a question she enjoys, and she flows through the states until she goes all out | his eyes, on the sketch | built, he loves it (2 Jan) |
+| The mirror gave her a body: two halves that belong together, and the spread opens them equally on both sides | the sketch next to the 22hrs reel | built, he loves it (2 Jan) |
+| The circles around her stay | a line in `bodies_lines.mjs`, with the build | built, he loves it (2 Jan) |
+| She registers the song the way the old one did, and you can tell what answers what | old and new side by side, sound by sound | built, he loves it (2 Jan) |
 | No build before he says it is her | he loved the sketch and gave the go, 1 Jan 14:01 | holds |
 
 ## 1 Jan 2027 · Bod-e's sketch, five rounds
@@ -229,14 +229,14 @@ that he kept are proven here too.
 
 | what is settled | what proves it holds | result |
 |---|---|---|
-| She picks her own moves on any song, and hears kicks, claps, quiet hits and a held line live | `bode_lines.mjs`; on 22hrs her live ears catch what the sketch knew beforehand | holds, waits for his eyes |
+| She picks her own moves on any song, and hears kicks, claps, quiet hits and a held line live | `bode_lines.mjs`; on 22hrs her live ears catch what the sketch knew beforehand | holds, he loves it (2 Jan) |
 | The same dance at 30, 60, 120 and 144 frames a second | `bode_time.mjs` | holds |
 | Hands stay beside her head, never over it, and never snap | `bode_lines.mjs`, two minutes of a hard song | holds |
 | A hit pushes her, it never jolts her | `bode_lines.mjs` (the fastest a hand ever goes) | holds |
-| She lets go by herself on a big drop, rarely (45 s apart at least), and comes back by herself | `bode_lines.mjs`; on two whole songs, at their drops | holds, waits for his eyes |
+| She lets go by herself on a big drop, rarely (45 s apart at least), and comes back by herself | `bode_lines.mjs`; on two whole songs, at their drops | holds, he loves it (2 Jan) |
 | "I love how she moves, don't touch the movement" | the same song with the same luck (`SEED=7 film.mjs`): every bone, every frame, differs by 0 | holds |
-| "Louder should mean sharper and brighter lines, not more haze. Trails only from the hands and hair, thin, fading fast. Save the haze for Focus" | `bode_lines.mjs` (how much of her is edge on a loud song); his song, before and after, same moments: lit area at 0:15 from 42% to 20%, edges doubled; the Focus is unchanged | holds, waits for his eyes |
-| "I feel like there's a film over her" | 0:13 to 0:20 of his song with one layer left out at a time: the soft light lay over half the picture round her. Now a fifth, about what is left with no soft light at all; `bode_lines.mjs` (the gaps are dark) | holds, waits for his eyes |
-| "when the bass hits hard and then she like kind of echoes. That was great" | her outline leaves her on a hard kick; `bode_lines.mjs` | holds, waits for his eyes |
+| "Louder should mean sharper and brighter lines, not more haze. Trails only from the hands and hair, thin, fading fast. Save the haze for Focus" | `bode_lines.mjs` (how much of her is edge on a loud song); his song, before and after, same moments: lit area at 0:15 from 42% to 20%, edges doubled; the Focus is unchanged | holds, he loves it (2 Jan) |
+| "I feel like there's a film over her" | 0:13 to 0:20 of his song with one layer left out at a time: the soft light lay over half the picture round her. Now a fifth, about what is left with no soft light at all; `bode_lines.mjs` (the gaps are dark) | holds, he loves it (2 Jan) |
+| "when the bass hits hard and then she like kind of echoes. That was great" | her outline leaves her on a hard kick; `bode_lines.mjs` | holds, he loves it (2 Jan) |
 | No white, no cuts and no black in calm light | `bode_lines.mjs` | holds |
 | Her feet stand on the controls, never behind them, on his window | stills at 1904x901 | holds |
