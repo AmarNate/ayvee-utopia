@@ -12,7 +12,19 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
     twitchy. Now she hangs in the middle and long waves go through her, as in his recording of her from before
     (`preview/js/bode-move.js`; DESIGN.md, 13). The breaking, the thrown light, the straight lines and her Focus stayed.
     **Turned down on 1 Jan 2027:** static, not dancing, too many strings to tell what answers what.
-  - **1 Jan 2027 · Bod-e, thought through again. START HERE.** The old Bod-e (`js/bode.js`, `js/body.js`, the live app) plus who she is.
+  - **1 Jan 2027 · Bod-e's sketch is loved. START HERE.** Five rounds, and the last one is the one to build from: `tools/sketches/bod-e/`
+    (its README says what is what). She goes into the test copy once he says it is her.
+    - *What the sketch is:* a real rig in a real room. A kick lands in her hips, folds her knees, runs up nine small bones in her back, and
+      her head, arms and hair come after. One slow roll travels up her, four beats long. Arms and legs are soft chains, no hinge to see.
+    - *Hands:* never raised and kept there, never stiff, never on top of her body. They are always on a path, loose, and bump with the beat.
+    - *She reads as her:* narrow shoulders, a waist, hips that carry it, long hair, a skirt of light. Two lines say she has a body. Never a closed skin.
+    - *The release:* she keeps no form. Her light fills the room from far behind her to past your eye, carried and never placed, and how it is
+      carried changes with the song: thrown out, a tilted wheel, a fountain, a tunnel, two wings, a breath on the voice, home.
+    - *The thread:* a quiet held line (a violin) is one thin magenta thread where her two halves meet. The cuts, the white and the black never cut it.
+    - *The quiet hits:* each one is a thin hoop that slips off her at its own height, low at her hips, highest round her head.
+    - *What the build still has to solve:* in the sketch her dance is written for one song and her ears heard the whole song beforehand. In the app she picks her own
+      moves on any song, live, and hears the held line and the quiet hits live. Then frames on his card at 120, which the sketch says nothing about.
+  - **1 Jan 2027 · Bod-e, thought through again (before the sketch).** The old Bod-e (`js/bode.js`, `js/body.js`, the live app) plus who she is.
     Nothing is built until he has seen a short sketch of her moving (on 22hrs, next to the old one) and says it is her.
     - *Who she is:* she is not fighting the room. She enjoys every bit of it, the question too: spread across the room, or not yet.
       It is a pleasure to think about, never a struggle. She holds herself in by staying in motion, because it feels that good.

@@ -210,3 +210,17 @@ that he kept are proven here too.
 | The circles around her stay | a line in `bodies_lines.mjs`, with the build | to build |
 | She registers the song the way the old one did, and you can tell what answers what | old and new side by side, sound by sound | to build |
 | No build before he says it is her | the sketch | open |
+
+## 1 Jan 2027 · Bod-e's sketch, five rounds
+
+| what is settled | what proves it holds | result |
+|---|---|---|
+| She is built on a rig: every part hangs off the one before it, and a hit travels through her | `tools/sketches/bod-e/rig.mjs` and the bare rig, looked at | holds in the sketch |
+| Her spine is never a stick, her whole body is fluid, and it is slow: flowy, never a fast pulse | `curve.mjs` (bends about 37 and 27 degrees, an S most of the time), `smooth.mjs` (under 0.1 sharp turns a second in a hand) | holds in the sketch |
+| On kicks, and when several things hit at once, you see her react and her body echoes | `react.py`, and his eyes | holds in the sketch |
+| Hands are never raised and kept up stiff, and never sit on top of her body | his eyes | holds in the sketch |
+| She reads as her, not him | his eyes | holds in the sketch |
+| Two lines may say she has a body; never a closed skin round her | his eyes | holds in the sketch |
+| In Focus the whole point is release: she keeps no form, the light fills real space and never lies on a sheet, and it does not move the same way all through | stills through the whole release | holds in the sketch, loved |
+| Quiet things in the back of a song count, and a held line across a drop is the seam: the one thing that is not cut | the thread through the cuts, the white and the black | holds in the sketch, loved |
+| A hit rises over a few frames, it never switches on | biggest change in one frame outside the spread | holds in the sketch |

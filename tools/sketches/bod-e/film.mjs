@@ -1,0 +1,9 @@
+// node film.mjs W H fps from to out.mp4|none [stills]
+import fs from 'node:fs'; import { spawn } from 'node:child_process'; import { createRequire } from 'node:module';
+const { chromium } = createRequire('/opt/npm-tools/')('playwright'); const [, , W, H, fps, from, to, out, st] = process.argv; const F = +fps;
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: +W, height: +H } }); p.on('pageerror', (e) => console.log('ERR', e.message)); p.on('console', (m) => console.log(m.text()));
+await p.goto(`file://${process.cwd()}/index.html?w=${W}&h=${H}`); await p.evaluate((e) => go(e), JSON.parse(fs.readFileSync('ev.json')));
+const t0 = Date.now(); const grab = async (t) => Buffer.from((await p.evaluate(([t, F]) => { run(t); return shot(F); }, [t, F])).split(',')[1], 'base64');
+if (out === 'none') { const all = st.split(',').map(Number); for (const t of all) { await p.evaluate((t) => { run(t - 0.6); }, t); let d; for (let k = 32; k >= 0; k--) d = await grab(t - k / 60); fs.writeFileSync(`s_${t}.jpg`, d); } }
+else { const e = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', fps, '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out]); const a = Math.round(+from * F), z = Math.round(+to * F); await p.evaluate((t) => run(t), Math.max(0, +from - 0.4)); for (let i = a - Math.round(0.4 * F); i < z; i++) { if (i < 0) continue; const d = await grab((i + 1) / F); if (i >= a && !e.stdin.write(d)) await new Promise((o) => e.stdin.once('drain', o)); } e.stdin.end(); await new Promise((o) => e.on('close', o)); }
+console.log('s', ((Date.now() - t0) / 1000).toFixed(0)); await b.close();

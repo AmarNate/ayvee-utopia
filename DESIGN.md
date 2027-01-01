@@ -149,6 +149,10 @@ are missing there is only the home's dark, a little cool light in its middle, an
 
 ## 13 · The standing bodies (α1.6, in the test copy)
 
+**A body in 3D is built like 3D (1 Jan 2027).** Rig first: anchors that hang off each other, each one later the further out it sits. Look at the
+bare rig before any light goes on it. Then a real camera, real places for the floor and the lights, and light that has a near and a far.
+Small sounds touch the light; only kicks and claps push the body. Bod-e's sketch is the reference: `tools/sketches/bod-e/`.
+
 On 28 Dec 2026 every look an embodiment had before was set aside. What stays is who they are: their names, their colours, what
 they do with a song. These rules come out of the first three (Gali, Bod-e, Wren).
 
