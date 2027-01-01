@@ -131,12 +131,13 @@ in vec2 uv;
 uniform sampler2D uRoom, uGlow, uSoft1, uSoft2, uSoft3, uThread;
 uniform vec2 uRes, uHeart;
 uniform vec3 uInk;
+uniform float uHaze;        // 1: she is the room, and light lies in the air. near 0: she is herself, and every line is a line
 uniform vec4 uOut;          // how far the cuts are, the white, the black, and a little noise's own number
 out vec4 o;
 float h(float n) { return fract(sin(n * 127.1) * 43758.5453); }
 vec3 look(vec2 p) {
-  return texture(uRoom, p).rgb + texture(uGlow, p).rgb * 0.4 + texture(uSoft1, p).rgb * 0.3 + texture(uSoft2, p).rgb * 0.22
-    + texture(uSoft3, p).rgb * 0.2;
+  return texture(uRoom, p).rgb + texture(uGlow, p).rgb * 0.4 + texture(uSoft1, p).rgb * mix(0.22, 0.3, uHaze) + texture(uSoft2, p).rgb * 0.22 * uHaze
+    + texture(uSoft3, p).rgb * 0.2 * uHaze;
 }
 /* the knife: cuts right across her, every strip slides the same way out on both sides, and her light comes through */
 vec3 cuts(vec2 p, float cut) {
@@ -206,7 +207,7 @@ const STAND_UNDER = ['title', 'meter'],
   STAND_OVER = ['transport', 'rail'];
 function standClear() {
   const clear = [0, H];
-  if (immersed) return clear;
+  if (immersed || clipCx) return clear; // a clip has no controls in it: she stands in the whole picture
   const inTheWay = (id) => {
     const el = document.getElementById(id),
       r = el && !el.classList.contains('slid') ? el.getBoundingClientRect() : null;
@@ -229,8 +230,8 @@ function standIn(d) {
     DRAW.lookAt = 0.25;
   }
   const [top, low] = DRAW.clear,
-    tall = Math.min((low - top) / (isDesk() ? 3.1 : 2.75), W * 0.52, H * 0.272),
-    mid = (top + low) / 2 - tall * 0.1,
+    tall = Math.min((low - top) / (isDesk() ? 3.3 : 2.75), W * 0.52, H * 0.272),
+    mid = (top + low) / 2 + tall * 0.02, // her hands reach further up than her feet reach down
     k = DRAW.mid && d < 0.5 ? 1 - Math.exp(-d / 0.4) : 1;
   DRAW.px += (tall - DRAW.px) * k;
   DRAW.mid += (mid - DRAW.mid) * k;
@@ -393,7 +394,7 @@ function drawRoom(ink) {
     }
   }
   // she lights the room
-  const light = (0.008 + 0.01 * FEEL.voice + 0.032 * FEEL.flash + 0.012 * BD.room) * (1 - 0.4 * DANCE.calm);
+  const light = (0.008 + 0.01 * FEEL.voice + 0.032 * FEEL.flash + 0.012 * BD.room) * (1 - 0.4 * DANCE.calm) * lerp(0.4, 1, haze());
   glow(hx, hy, k * (1.7 + 0.5 * FEEL.voice + BD.room * 0.8), k * (1.5 + BD.room * 0.5), ink, light, 1.9);
   if (LY.lights) for (const q of RAYS) if (q.max) drawRay(q, h1, u);
 }
@@ -502,7 +503,11 @@ function drawHoop(q) {
   }
 }
 
-/* ---- her ---- */
+/* ---- her ----
+   while she is herself, louder is sharper: her lines get brighter and finer, and nothing of her lies in the air. what trails is
+   her hands and her hair, thin and soon gone. the haze is for when she lets go */
+const haze = () => (DANCE.out.on && DANCE.out.home < 0 ? 1 : smooth01(DANCE.free));
+const loudNow = () => Math.min(1, 0.3 * FEEL.voice + 0.35 * FEEL.bass + 0.65 * FEEL.punch + 0.35 * FEEL.clap);
 // how bright a place on her two lines is: the note she hears is a light on them, and every sound runs along them
 const LINE_X = new Float64Array(LINE_AT),
   LINE_Y = new Float64Array(LINE_AT),
@@ -550,8 +555,8 @@ function drawSideLine(K, how, ink, heartInk, tone) {
     SEE[1] = between(LINE_Y[a0], LINE_Y[j], LINE_Y[j + 1], LINE_Y[d0], f);
     SEE[3] = 5;
     penTo(
-      (0.7 + 0.6 * Math.sin(Math.PI * u) + 0.6 * l) * DRAW.u,
-      how.a * e + l * 0.7 * e,
+      (0.72 + 0.5 * Math.sin(Math.PI * u)) * how.thin * DRAW.u,
+      how.a * e + l * 0.8 * e,
       mixed(ink, by < 0 ? heartInk : INK[by], clamp(l, 0, 1)),
     );
   }
@@ -569,26 +574,18 @@ function drawLines(ink, black) {
   const bodily = Math.pow(1 - DANCE.free, 1.6);
   if (bodily < 0.01) return;
   const own = v3.mix(v3.mix([1, 0.8, 0.92], INK[6], 0.4), ink, 0.3),
-    bright =
-      (0.16 + 0.3 * FEEL.voice + 0.3 * FEEL.bass + 0.55 * FEEL.punch + 0.25 * FEEL.clap) *
-      (1 - 0.15 * DANCE.calm) *
-      (1 - black * 0.9) *
-      bodily,
-    tone = lerp(-1, 0.62, FEEL.tone),
-    steady =
-      cardNotch() > 1
-        ? [[0, 1]]
-        : [
-            [20, 0.07],
-            [13, 0.12],
-            [6, 0.2],
-            [0, 1],
-          ];
+    loud = loudNow(),
+    how = {
+      a: (0.5 + 2 * loud) * (1 - 0.15 * DANCE.calm) * (1 - black * 0.9) * bodily,
+      more: bodily,
+      thin: 1.05 - 0.25 * loud,
+    },
+    tone = lerp(-1, 0.62, FEEL.tone);
+  // each is a line with a soft side to it, and a fine bright one down its middle
   for (const L of sideLine) {
-    for (const [back, k] of steady) {
-      const K = back ? L.was[L.was.length - 1 - back] : L.at.map((q) => q.v);
-      if (K) drawSideLine(K, { a: bright * k, more: k * bodily }, own, ink, tone);
-    }
+    const K = L.at.map((q) => q.v);
+    drawSideLine(K, { ...how, a: how.a * 0.3, more: how.more * 0.3, thin: 2.5 }, own, ink, tone);
+    drawSideLine(K, how, own, ink, tone);
   }
 }
 function drawHair(ink, black) {
@@ -615,12 +612,12 @@ function sparkBright(i, d, fm) {
     thin = kind === SP_KIND.leg || (kind === SP_KIND.flow && !SP.armed[i]) ? 1 - 0.72 * clamp(SP.u[i], 0, 1) : 1,
     own = kind === SP_KIND.skirt ? 0.3 * FEEL.bass : kind === SP_KIND.arm ? 0.16 : kind === SP_KIND.head ? 0.22 : 0,
     onHer =
-      (0.17 + 0.3 * Math.exp(-d * 1.8) + 0.22 * FEEL.voice + 0.3 * FEEL.punch + own) *
+      (0.32 + 0.12 * Math.exp(-d * 1.8) + 0.12 * FEEL.voice + 0.2 * FEEL.punch + own * 0.8) *
       thin *
       (0.03 + 0.97 * smooth01((d - 0.07) / 0.26)) *
       (1 - 0.25 * DANCE.calm),
     inRoom = (0.24 + 0.3 * FEEL.voice + 0.26 * FEEL.bass + 0.55 * FEEL.punch) * (1.15 - 0.45 * Math.min(1, SP.far[i]));
-  let a = lerp(onHer, inRoom, fm) * (kind === SP_KIND.free ? fm : 1) + SP.lit[i] * lerp(0.75, 0.9, fm);
+  let a = lerp(onHer, inRoom, fm) * (kind === SP_KIND.free ? fm : 1) + SP.lit[i] * lerp(0.42, 0.9, fm);
   if (SP.off[i] > 0) a *= SP.off[i];
   a *= SP.born[i] * (1 - 0.25 * DANCE.gather);
   if (d < 0.3) a *= 0.25 + 0.75 * smooth01(d / 0.3);
@@ -638,6 +635,13 @@ function sparkInk(i, fm, ink) {
     spInk[m] = c + (by[m] - c) * lit;
   }
 }
+/* the string behind a spark. on her body it is the way the spark went on her, never the way she went: so however hard she moves,
+   every string stays short and by itself. toward her hands that lets go, and the string is left in the air */
+const stringStays = (i) => {
+  const kind = SP.kind[i];
+  return kind === SP_KIND.arm || (kind === SP_KIND.flow && SP.armed[i]) ? 1 - ramp01(SP.u[i], 0.4, 0.75) : 1;
+};
+const onHands = (i) => SP.kind[i] !== SP_KIND.free && stringStays(i) < 0.5;
 function drawSpark(i, dyn, ink) {
   const fm = SP.room[i],
     h1 = RIG.at.heart,
@@ -653,7 +657,9 @@ function drawSpark(i, dyn, ink) {
   if (a < 0.004) return;
   sparkInk(i, fm, ink);
   const w = SP.size[i] * (1 + SP.lit[i] * 0.5) * DRAW.u * 1.1 * (1 + soft),
-    step = fm > 0.5 ? 2 : 1;
+    step = fm > 0.5 ? 2 : 1,
+    stays = (1 - fm) * stringStays(i),
+    A = heldBy(i) * 3;
   let px = SEE[0],
     py = SEE[1],
     pk = SEE[2],
@@ -663,7 +669,12 @@ function drawSpark(i, dyn, ink) {
     const o = (i * TRAIL + ((LT.slot - k + TRAIL) % TRAIL)) * 3,
       u = 1 - (k + 1) / (many + 1),
       e = a * u * u * (1 - Math.min(1, soft * 1.6) * smooth01((u - 0.55) / 0.45));
-    see(SP.trail[o], SP.trail[o + 1], SP.trail[o + 2]);
+    const was = ((LT.slot - k + TRAIL) % TRAIL) * HELD_BY * 3 + A;
+    see(
+      SP.trail[o] + (HELD_NOW[A] - HELD[was]) * stays,
+      SP.trail[o + 1] + (HELD_NOW[A + 1] - HELD[was + 1]) * stays,
+      SP.trail[o + 2] + (HELD_NOW[A + 2] - HELD[was + 2]) * stays,
+    );
     if (SEE[3] < 0.5) return;
     stroke(SEE[0], SEE[1], w * (0.35 + 0.65 * u) * SEE[2], e, px, py, w * (0.35 + 0.65 * pu) * pk, pa, spInk);
     px = SEE[0];
@@ -673,13 +684,17 @@ function drawSpark(i, dyn, ink) {
     pa = e;
   }
 }
-function drawSparks(ink) {
+// hands: only the ones on her hands, or only all the others
+function drawSparks(ink, hands) {
   const hit = Math.max(FEEL.punch, 0.75 * FEEL.clap, 0.8 * FEEL.bass, 0.55 * FEEL.voice),
-    // she is as bright as what she hears, right now
-    dyn = lerp(0.5 + 0.9 * hit, 1, 0.45 * DANCE.calm) * (0.35 + 0.65 * DANCE.alive) * (calm ? 0.75 : 1),
+    // the room is as bright as what she hears, right now. on her body that is for her lines to say
+    dyn =
+      (lerp(0.5 + 0.9 * hit, 1, 0.45 * DANCE.calm) * DANCE.free + (0.85 + 0.5 * hit) * (1 - DANCE.free)) *
+      (0.35 + 0.65 * DANCE.alive) *
+      (calm ? 0.75 : 1),
     at = sparksNow();
   for (let n = 0; n < at.length; n += 2) {
-    for (let i = at[n]; i < at[n + 1]; i++) if (SP.here[i]) drawSpark(i, dyn, ink);
+    for (let i = at[n]; i < at[n + 1]; i++) if (SP.here[i] && onHands(i) === hands) drawSpark(i, dyn, ink);
   }
 }
 // her heart: the smallest and the clearest thing there is
@@ -687,10 +702,13 @@ function drawHeart(ink) {
   const [x1, y1, k] = seen(RIG.at.heart),
     g = DANCE.gather,
     b = (1 + 0.5 * heart.hit + 0.25 * FEEL.voice) * (0.45 + 0.55 * DANCE.alive) * (calm ? 0.75 : 1),
-    wide = DRAW.k * 0.42 * (1 + 0.35 * heart.hit - 0.3 * g) * k,
-    mid = 30 * DRAW.u * (1 + 0.5 * heart.hit) * k;
-  glow(x1, y1, wide, wide, ink, (0.2 + 0.9 * g) * b, 3);
-  glow(x1, y1, mid, mid, ink, 3 * b, 2.2);
+    air = haze(),
+    // on her a hit makes the heart itself brighter; the light round it stays inside her chest. in the room it may flood
+    wide = DRAW.k * lerp(0.26, 0.42 * (1 + 0.35 * heart.hit), air) * (1 - 0.3 * g) * k,
+    mid = 30 * DRAW.u * lerp(0.9, 1 + 0.5 * heart.hit, air) * k,
+    round = lerp(0.8, b, air);
+  glow(x1, y1, wide, wide, ink, (0.2 + 0.9 * g) * round, 3);
+  glow(x1, y1, mid, mid, ink, 3 * round, 2.2);
   glow(x1, y1, 9 * DRAW.u * k, 9 * DRAW.u * k, v3.mix(ink, [1, 1, 1], 0.55), 14 * b, 0.8);
 }
 
@@ -823,7 +841,11 @@ function echoKeep(her) {
 const echoWas = (secs) => DRAW.kept.reduce((m, q) => (Math.abs(DRAW.now - secs - q.t) < Math.abs(DRAW.now - secs - m.t) ? q : m)).pic;
 function drawEcho(room, ink, at, outs) {
   const how =
-    Math.min(1.6, FEEL.echo * 0.8 + FEEL.rung * 1.25 * (1 - DANCE.free * 0.6)) * (1 - DANCE.gather) * (1 - outs.white) * (1 - outs.black);
+    Math.min(1.6, FEEL.echo * 0.8 + FEEL.rung * 1.25 * (1 - DANCE.free * 0.6)) *
+    (1 - DANCE.gather) *
+    (1 - outs.white) *
+    (1 - outs.black) *
+    smooth01(DANCE.free);
   if (how < 0.02 || cardNotch() > 2) return;
   const gl = CARD.gl;
   gl.enable(gl.BLEND);
@@ -886,14 +908,30 @@ function drawAll(ink, outs, counts, d) {
     was = half(DRAW.flip ? 1 : 0),
     now = half(DRAW.flip ? 0 : 1);
   DRAW.flip = !DRAW.flip;
+  /* what stays in the air a moment: her hands and her hair while she is herself, thin and soon gone; all of her when she is
+     the room */
+  const tail = wiped('bodeTail', Math.ceil(w / 2), Math.ceil(h1 / 2)),
+    free = smooth01(DANCE.free),
+    long = lerp(0.055, 0.1, free),
+    much = 1 - Math.exp(-d / long);
+  sendList('strokes', 'dStroke', S1, 11, tail, counts.tail, counts.her);
   const both = [
     ['uPic', was],
-    ['uMore', her],
+    ['uMore', tail],
   ];
   fillWith('dAdd', now, both, (g, u) => {
-    g.uniform1f(u.uKeep, Math.exp(-d / 0.1));
-    g.uniform1f(u.uTwo, (1 - Math.exp(-d / 0.1)) * AFTERGLOW);
+    g.uniform1f(u.uKeep, Math.exp(-d / long));
+    g.uniform1f(u.uTwo, much * 2.4 * (1 - free));
   });
+  if (free > 0) {
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    fillWith('dAdd', now, [['uPic', her]], (g, u) => {
+      g.uniform1f(u.uKeep, much * AFTERGLOW * free);
+      g.uniform1f(u.uTwo, 0);
+    });
+    gl.disable(gl.BLEND);
+  }
   if (cardNotch() < 3) echoKeep(her);
   see(...RIG.at.heart);
   const at = [SEE[0] / w, 1 - SEE[1] / h1];
@@ -911,6 +949,7 @@ function drawAll(ink, outs, counts, d) {
     g.uniform2f(u.uRes, w, h1);
     g.uniform2f(u.uHeart, at[0], at[1]);
     g.uniform3fv(u.uInk, ink);
+    g.uniform1f(u.uHaze, lerp(0.34, 1, haze()));
     g.uniform4f(u.uOut, outs.cut, outs.white, outs.black, (LT.t * 61) % 97);
   });
 }
@@ -945,6 +984,7 @@ function bodeFrame() {
   cardBegin();
   eyeSet(dt);
   if (DRAW.vao !== CARD.vao) drawLists();
+  heldNow();
   const want = INK[heart.ci],
     outs = outsNow();
   heart.ink = heart.ink ? v3.mix(heart.ink, want, 1 - Math.exp(-dt * 10.5)) : want.slice();
@@ -958,9 +998,11 @@ function bodeFrame() {
   counts.room = STROKES.n;
   if (LY.edge) drawLines(ink, outs.black);
   if (LY.grit) for (const q of LT.hoops) drawHoop(q);
+  if (LY.swirl) drawSparks(ink, false);
+  counts.tail = STROKES.n; // from here on: what may trail
   if (LY.swirl) {
     drawHair(ink, outs.black);
-    drawSparks(ink);
+    drawSparks(ink, true);
   }
   counts.her = STROKES.n;
   drawSeam();

@@ -174,6 +174,9 @@ they do with a song. These rules come out of the first three (Gali, Bod-e, Wren)
   - *A hit is a push.* It takes three hundredths of a second to arrive, and the more she is already thrown about, the less the next one adds.
   - *Her hands are on a way, never in a place,* loose, and beside her head, never over it or lying on her.
   - *Her light is late, her heart is not.* Her heart is the smallest and the clearest thing in the room, and everything streams from it.
+  - *Louder is sharper, never hazier* (his ruling, 1 Jan). While she is herself, a loud song makes her two lines brighter and finer. Nothing of her
+    stays in the air but her hands and her hair, thin and soon gone: no echo of her body, no old copies of her lines, and the string behind each spark
+    is the way it went on her, not the way she went. The light of her heart stays inside her chest. The haze is saved for letting go (`haze()`).
   - *Two lines, never a skin.* They turn with her outline, and the note she hears is a light on them.
   - *Every kind of sound has one answer:* a kick is the hips and a circle; a clap a shoulder; a quiet hit a hoop at its own height; a held line the
     thread; the voice opens her chest and carries the light out of her hands. So you can tell what answers what.

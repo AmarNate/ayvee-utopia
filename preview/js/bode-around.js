@@ -99,7 +99,7 @@ function seamStep(h) {
 /* ---- her two lines ----
    all that says she has a body. each runs down one side of her, at her edge for whoever is looking, and the sound runs along it */
 const LINE_AT = 24,
-  sideLine = [0, 1].map(() => ({ at: null, was: [] }));
+  sideLine = [0, 1].map(() => ({ at: null }));
 const onTable = (tb, u) => {
   bonePut(tb, u, 0, 0);
   return [PUT[0], PUT[1], PUT[2]];
@@ -149,7 +149,7 @@ function curveAt(K, u) {
   }
   return p;
 }
-function sideLinesStep(J, h, keep) {
+function sideLinesStep(J, h) {
   for (const i of [0, 1]) {
     const L = sideLine[i],
       K = sideKnots(J, i),
@@ -168,9 +168,6 @@ function sideLinesStep(J, h, keep) {
     });
     if (!L.at) L.at = to.map((p) => new Weight(p, 44, 0.9));
     L.at.forEach((q, k) => q.step(to[k], h));
-    if (!keep) continue;
-    L.was.push(L.at.map((q) => q.v.slice()));
-    if (L.was.length > 22) L.was.shift();
   }
 }
 

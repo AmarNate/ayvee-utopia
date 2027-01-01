@@ -549,11 +549,28 @@ function sparkStep(i, h, J) {
   sparkLight(i, h, J.heart, fm);
 }
 // sixty times a second, on every screen, each spark leaves a place behind
+/* what a spark is held by: her heart, her hips, a knee, her head. where each of them was is kept as long as the strings are,
+   so a string can be told against her, and not against the room */
+const HELD_BY = 5,
+  HELD = new Float32Array(TRAIL * HELD_BY * 3),
+  HELD_NOW = new Float32Array(HELD_BY * 3);
+function heldBy(i) {
+  const kind = SP.kind[i];
+  if (kind === SP_KIND.skirt) return 1;
+  if (kind === SP_KIND.leg) return 2 + SP.side[i];
+  return kind === SP_KIND.head ? 4 : 0;
+}
+function heldNow() {
+  const J = RIG.at;
+  [J.heart, J.hips, J.knees[0], J.knees[1], J.skull].forEach((q, n) => HELD_NOW.set(q, n * 3));
+}
 function trailStep(h) {
   LT.due += h;
   if (LT.due < 1 / 60) return false;
   LT.due = Math.min(LT.due - 1 / 60, 1 / 60);
   LT.slot = (LT.slot + 1) % TRAIL;
+  heldNow();
+  HELD.set(HELD_NOW, LT.slot * HELD_BY * 3);
   for (let i = 0; i < SP_ALL; i++) {
     if (!SP.here[i]) continue;
     const o = (i * TRAIL + LT.slot) * 3;

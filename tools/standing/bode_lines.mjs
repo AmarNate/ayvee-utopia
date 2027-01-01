@@ -118,6 +118,13 @@ say('calm light: slow bass, a soft tap, hoops still there, no jump of the eye, h
 say('hits from while the page was away do not land, and she never wakes up in the middle of a letting go', cold.late === 1 && cold.wasOut && !cold.isOut, [cold.late, cold.wasOut, cold.isOut]);
 say('a new song is judged by itself, and the thread goes out with the song', cold.most < 0.1 && cold.thread < 0.2, [cold.most, cold.thread]);
 say('the card has nothing to complain about', !p.logs.some((l) => /feedback|INVALID/i.test(l)), p.logs.filter((l) => !/GPU stall|ReadPixels|willRead/i.test(l)).slice(0, 2).join(' | '));
+const sharp = await p.evaluate(() => {
+  __fresh(); listening = true; BE.steady = 1; BE.period = 0.42; BE.bass = BE.voice = 0.9; const got = [];
+  const k = document.createElement('canvas'); k.width = W; k.height = H; const g = k.getContext('2d', { willReadFrequently: true }), read = (blur) => { g.filter = blur ? 'blur(3px)' : 'none'; g.drawImage(c, 0, 0, W, H); const d = g.getImageData(W * 0.25, 0, W * 0.5, H * 0.75).data, v = []; for (let i = 0; i < d.length; i += 4) v.push(Math.max(d[i], d[i + 1], d[i + 2])); return v; };
+  for (let i = 0; i < 360; i++) { clk += 1 / 60; dt = realDt = 1 / 60; if (i % 25 === 0) BH.out.push(['kick', 1, 0, performance.now()], ['soft', 0.8, i % 4, performance.now()]); if (i % 50 === 25) BH.out.push(['clap', 1, 0, performance.now()]); bodeFrame(); if (i > 120 && i % 30 === 5) { const a = read(false), b = read(true); let e = 0, s = 0; a.forEach((v, n) => { e += Math.abs(v - b[n]); s += v; }); got.push(e / s); } }
+  return { edge: +(got.reduce((x, y) => x + y) / got.length).toFixed(3), haze: haze() };
+});
+say('a loud song makes her sharper, not hazier', sharp.edge > 0.12 && sharp.haze === 0, sharp);
 // the card goes, and comes back
 const card = await p.evaluate(async () => {
   const wait = (ms) => new Promise((r) => { const c = new MessageChannel(); let n = ms; c.port1.onmessage = () => (--n > 0 ? c.port2.postMessage(0) : r()); c.port2.postMessage(0); });

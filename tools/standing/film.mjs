@@ -9,6 +9,8 @@ const {startBrowser,startServer,open,BUILD}=await import('../lib.mjs');
 const [,,W,H,fps,from,to,out,stills]=process.argv;const F=+fps,FIRE=+(process.env.FIRE||1e9),STACKS=+(process.env.STACKS||1);const full=[];
 const b=await startBrowser(),srv=await startServer(BUILD);
 const p=await open(b,srv.url+'/build.html',{size:{width:+W,height:+H},where:process.env.PHONE?'phone':'pc',proven:true,init:process.env.FLAT?()=>{}:()=>{window.__byHand=true}});
+// SEED=1: the same luck every time, so two builds can be laid next to each other
+if(process.env.SEED)await p.evaluate((n)=>{Math.random=()=>{n=(n+0x6d2b79f5)|0;let t=Math.imul(n^(n>>>15),1|n);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}},+process.env.SEED);
 const wav=fs.readFileSync('song.wav').subarray(44).toString('base64'),wavSide=fs.existsSync('side.wav')?fs.readFileSync('side.wav').subarray(44).toString('base64'):'';
 await p.evaluate(w=>{window.__who=w},process.env.WHO||'bode');await p.evaluate(({wav,wavSide})=>{
   const read=(w)=>{const raw=atob(w),n=raw.length/2,pcm=new Float32Array(n);for(let i=0;i<n;i++){let v=raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;pcm[i]=v/32768}return pcm};const pcm=read(wav),side=wavSide?read(wavSide):new Float32Array(pcm.length),n=pcm.length;

@@ -234,5 +234,7 @@ that he kept are proven here too.
 | Hands stay beside her head, never over it, and never snap | `bode_lines.mjs`, two minutes of a hard song | holds |
 | A hit pushes her, it never jolts her | `bode_lines.mjs` (the fastest a hand ever goes) | holds |
 | She lets go by herself on a big drop, rarely (45 s apart at least), and comes back by herself | `bode_lines.mjs`; on two whole songs, at their drops | holds, waits for his eyes |
+| "I love how she moves, don't touch the movement" | the same song with the same luck (`SEED=7 film.mjs`): every bone, every frame, differs by 0 | holds |
+| "Louder should mean sharper and brighter lines, not more haze. Trails only from the hands and hair, thin, fading fast. Save the haze for Focus" | `bode_lines.mjs` (how much of her is edge on a loud song); his song, before and after, same moments: lit area at 0:15 from 42% to 20%, edges doubled; the Focus is unchanged | holds, waits for his eyes |
 | No white, no cuts and no black in calm light | `bode_lines.mjs` | holds |
 | Her feet stand on the controls, never behind them, on his window | stills at 1904x901 | holds |
