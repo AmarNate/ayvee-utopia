@@ -17,6 +17,8 @@ Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
     - *Who she is:* she is not fighting the room. She enjoys every bit of it, the question too: spread across the room, or not yet.
       It is a pleasure to think about, never a struggle. She holds herself in by staying in motion, because it feels that good.
     - *How she stands in it:* head down and inside herself, arms up and open, hands loose. Inward at the top of her, open at the sides.
+      The two sides are one body, never copies: one reaches up long and stays in the shadow, the other bends and catches the light, and they
+      trade. Only in the spread are they equal. She is the brightest thing in a dark room; its lights are small, soft and far off.
       Reread her page in the lore doc (private) before building.
     - *Her body:* two halves that belong together, as the mirror in his 22hrs reel made them, and they never stop moving. Her height barely
       changes, her width does. Pressed together she is pointed at both ends (not yet); parting, she is wide with a small dent at the top and
