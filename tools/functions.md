@@ -1,4 +1,4 @@
-# Ay-Vee α1.5.2a · every function
+# Ay-Vee α1.7 · every function
 
 Made by tools/list_functions.mjs from tools/functions.mjs and the results of the run. Do not write in it.
 
@@ -129,7 +129,7 @@ Made by tools/list_functions.mjs from tools/functions.mjs and the results of the
 | Every switch of Hingez off, then on again | The whole picture is back, nothing missing. | after every switch has been off and on, the same five busy seconds draw the same picture as if nothing had been touched, to the pixel | PASS |
 | The **Trail** switch in Layers (Wren) | That part of the picture goes; the lamp on its row goes dark and the lit count drops by one. | the row is dark and the count is one lower; five busy seconds (the made-up song, the mood on Chorus, taps on the stage) draw a different picture from the same five seconds with it on | PASS |
 | The **Shards and cinders** switch in Layers (Wren) | That part of the picture goes; the lamp on its row goes dark and the lit count drops by one. | the row is dark and the count is one lower; five busy seconds (the made-up song, the mood on Chorus, taps on the stage) draw a different picture from the same five seconds with it on | PASS |
-| The **Coals** switch in Layers (Wren) | That part of the picture goes; the lamp on its row goes dark and the lit count drops by one. | the row is dark and the count is one lower; five busy seconds (the made-up song, the mood on Chorus, taps on the stage) draw a different picture from the same five seconds with it on | FAIL (WRONG: that part of the picture is gone [0.00 apart]) |
+| The **Coals** switch in Layers (Wren) | That part of the picture goes; the lamp on its row goes dark and the lit count drops by one. | the row is dark and the count is one lower; five busy seconds (the made-up song, the mood on Chorus, taps on the stage) draw a different picture from the same five seconds with it on | PASS |
 | The **Dust** switch in Layers (Wren) | That part of the picture goes; the lamp on its row goes dark and the lit count drops by one. | the row is dark and the count is one lower; five busy seconds (the made-up song, the mood on Chorus, taps on the stage) draw a different picture from the same five seconds with it on | PASS |
 | The **Her light on the floor** switch in Layers (Wren) | That part of the picture goes; the lamp on its row goes dark and the lit count drops by one. | the row is dark and the count is one lower; five busy seconds (the made-up song, the mood on Chorus, taps on the stage) draw a different picture from the same five seconds with it on | PASS |
 | Every switch of Wren off, then on again | The whole picture is back, nothing missing. | after every switch has been off and on, the same five busy seconds draw the same picture as if nothing had been touched, to the pixel | PASS |
@@ -277,4 +277,4 @@ Made by tools/list_functions.mjs from tools/functions.mjs and the results of the
 |---|---|---|---|
 | Sets the volume and the sensitivity and reloads | Both are where he left them. | after the reload the sliders, their numbers and the real volume read the same; saved data that is damaged leaves a working studio | PASS |
 
-**156 pass, 15 need his hands, 1 fail.**
+**157 pass, 15 need his hands, 0 fail.**

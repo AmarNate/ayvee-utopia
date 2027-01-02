@@ -18,7 +18,8 @@ fell on nothing, he burned out to white where he crossed her, and his motes read
 - His water under the flat selves is as it was. What he earns is as it was.
 - Words: his paragraph in the guide.
 
-**Checked:** `tools/standing/pelvy_lines.mjs` (a minute of him in every room: caught, in sight, never through her or the floor, behind
+**Checked:** the whole function list (172 runs: 157 pass, 15 need his hands, 0 fail; `tools/results/function-check-a1_7.json`),
+`tools/standing/pelvy_lines.mjs` (a minute of him in every room: caught, in sight, never through her or the floor, behind
 and in front, the same at 30, 60, 120 and 144 frames, calm, a Focus, the phone, no card), the other standing checks, the linters, and a
 cold reader: 8 findings, all fixed but one (the pen for Gali's and Wren's rooms makes small lists every frame: 0.2 ms).
 
