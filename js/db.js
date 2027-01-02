@@ -10,11 +10,24 @@
 
 /* the metadata db (statute, article 2): what must not drift between builds */
 const AV = Object.freeze({
-  version: 'α1.6',
+  version: 'α1.7',
   patch: 'VeilAcute CurVessels, Patch 1.5: They Come Alive',
   /* what each version brought, in plain words: shown under "What's new" on the home and in the guide (his ruling,
      20 Dec 2026: the versions live in the app). the full record is CHANGELOG.md. */
   PATCHES: Object.freeze([
+    {
+      v: 'α1.7',
+      name: 'Pelvy moves in',
+      day: '2 Jan 2027',
+      what: [
+        'Pelvy is in the room now, not on top of it. He goes behind her and comes out on the other side, gets small when he is far, and big when he comes up to look at you.',
+        'He is a real little lantern: ribs, a flame, three tassels that come after him, and three rings that turn round him.',
+        'His light falls on things: on Bod-e\u2019s strings, through Gali\u2019s water, on Wren\u2019s stones, and on the floor.',
+        'When he wins a stack you see it: a ring opens wide round him and falls into place, and he makes a loop for it. At three his rings rattle and he hops at her: please.',
+        'He hides behind her and peeks. He rests low over the floor. He pops up on the beat. On a Focus he dives into her and stays until she is back.',
+        'The pale dots around him are gone. What she gives him are a few fine threads of her own colour.',
+      ],
+    },
     {
       v: 'α1.6',
       name: 'Three stand up',

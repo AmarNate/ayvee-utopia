@@ -80,7 +80,7 @@ const LT = {
   yaw: 0,
   eye: [1, 0, 0],
 };
-const BD = { pelvy: 0, room: 0 }; // what the others ask about her: how far Pelvy is inside her, how far she is the room
+const BD = { room: 0 }; // what the others ask about her: how far she is the room
 
 /* ---- the tables of bones ----
    a line of places, and for every piece of it two directions across. they are carried along from step to step, so nothing

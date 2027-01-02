@@ -11,7 +11,6 @@
      · the circles and the hoops
      · her: her two lines, her hair, her sparks, her heart
      · the thread
-     · Pelvy, when he is inside her
      · putting it together: her afterglow, her echo, the bloom, the cuts, the white and the black
      · one frame (bodeFrame)
    ====================================================================== */
@@ -296,6 +295,20 @@ const STROKES = { most: 70000, n: 0, at: null },
 STROKES.at = new Float32Array(STROKES.most * 11);
 function stroke(x0, y0, w0, a0, x1, y1, w1, a1, c) {
   if (STROKES.n >= STROKES.most || (a0 < 0.0015 && a1 < 0.0015)) return;
+  if (GREEN.on) {
+    // near Pelvy: some of his colour, and a little brighter for it
+    const dx = (x0 + x1) / 2 - GREEN.x,
+      dy = (y0 + y1) / 2 - GREEN.y,
+      q = 1 + (dx * dx + dy * dy) * GREEN.k * 2.2,
+      g = GREEN.a / (q * q);
+    if (g > 0.02) {
+      const m = Math.min(0.85, g);
+      for (let i = 0; i < 3; i++) GREEN.ink[i] = c[i] + (GREEN.c[i] - c[i]) * m;
+      c = GREEN.ink;
+      a0 *= 1 + 0.9 * g;
+      a1 *= 1 + 0.9 * g;
+    }
+  }
   const o = STROKES.n++ * 11,
     b = STROKES.at;
   b[o] = x0;
@@ -835,32 +848,6 @@ function drawSeam() {
   }
 }
 
-/* ---- Pelvy, inside her ----
-   in a Focus he dives into her heart and stays, and she lets go through him: his lantern, and his three rings round it */
-function drawPelvy() {
-  BD.pelvy = ff.on && ff.shape === 'bode' && LY.pelvy ? smooth01((ff.t - 0.5) / 0.4) * smooth01((ff.dur - ff.t) / 1.5) : 0;
-  if (BD.pelvy < 0.01) return;
-  const c = pelvyCol(1).map((v) => Math.pow(v / 255, 2.2)),
-    [x1, y1, k] = seen(RIG.at.heart),
-    a = BD.pelvy * (0.7 + 0.5 * FEEL.punch);
-  glow(x1, y1, 62 * DRAW.u * k, 62 * DRAW.u * k, c, 0.8 * a, 2.4);
-  for (let i = 0; i < 3; i++) {
-    const held = i < (ff.level || 1),
-      r = (19 + i * 9) * DRAW.u * k * (1 + 0.2 * FEEL.punch),
-      tilt = LT.t * (0.9 + i * 0.3) + i * 2.1;
-    penUp();
-    for (let m = 0; m <= 32; m++) {
-      const th = (m / 32) * 2 * Math.PI,
-        ex1 = Math.cos(th) * r,
-        ey1 = Math.sin(th) * r * 0.34;
-      SEE[0] = x1 + ex1 * Math.cos(tilt) - ey1 * Math.sin(tilt);
-      SEE[1] = y1 + ex1 * Math.sin(tilt) + ey1 * Math.cos(tilt);
-      SEE[3] = 5;
-      penTo(1.2 * DRAW.u, (held ? 1.1 : 0.16) * a, c);
-    }
-  }
-}
-
 /* ---- putting it together ---- */
 function fillWith(prog, into, pics, tell) {
   const gl = CARD.gl,
@@ -1046,6 +1033,8 @@ function bodeFrame() {
   eyeSet(dt);
   if (DRAW.vao !== CARD.vao) drawLists();
   heldNow();
+  GREEN.on = false;
+  pelvyIn(dt);
   see(...RIG.at.heart);
   DRAW.heartFar = SEE[3];
   const want = INK[heart.ci],
@@ -1056,9 +1045,10 @@ function bodeFrame() {
   STROKES.n = GLOWS.n = 0;
   drawRoom(ink);
   if (LY.bursts) for (const g of LT.rings) drawCircle(g, ink);
-  drawPelvy();
+  if (LY.pelvy) pelvyDraw();
   if (LY.lamp) drawHeart(ink);
   counts.room = STROKES.n;
+  pelvyOnHer(); // from here on: what his light falls on
   if (LY.bursts) drawEchoes();
   if (LY.edge) drawLines(ink, outs.black);
   if (LY.grit) for (const q of LT.hoops) drawHoop(q);
@@ -1069,6 +1059,7 @@ function bodeFrame() {
     drawSparks(ink, true);
   }
   counts.her = STROKES.n;
+  GREEN.on = false;
   drawSeam();
   drawAll(ink, outs, counts, dt);
   // where her heart is on the screen, for whoever comes to her (Pelvy)

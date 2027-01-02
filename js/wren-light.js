@@ -18,6 +18,8 @@ uniform vec4 uGlow;         // how bright he burns, how dark he has gone, how bi
 uniform vec3 uHead;         // which way he is flying
 uniform vec4 uKin[${WREN_LAMPS}];       // the little wrens that throw light too: where, how bright
 uniform int uKins;
+uniform vec4 uLantern;      // Pelvy: where he is, how much light he gives
+uniform vec3 uLanternInk;
 uniform vec4 uCoal[26];     // the coals between the stones: x, z, how awake, how big
 uniform vec3 uFocus;        // a Focus: how much of it, how loud the bass is, the coals' switch
 out vec4 o;
@@ -139,6 +141,13 @@ void main() {
       float q = length(k);
       k /= q;
       lit += vec3(1.0, 0.4, 0.12) * uKin[i].w / (0.06 + q * q * 1.6) * (max(dot(m, k), 0.0) * 0.1 + worn * 0.05 + pow(max(dot(reflect(rd, m), k), 0.0), 26.0) * 0.4) * uGlow.w;
+    }
+    /* Pelvy's lantern, as he passes: small, and only on the stones right by him */
+    if (uLantern.w > 0.01) {
+      vec3 k = uLantern.xyz - p;
+      float q = length(k);
+      k /= q;
+      lit += uLanternInk * uLantern.w / (0.05 + q * q * 2.2) * (max(dot(m, k), 0.0) * 0.07 + worn * 0.07 * max(dot(normalize(n + k * 0.8), k), 0.0) + pow(max(dot(reflect(rd, m), k), 0.0), 26.0) * 0.22);
     }
     /* a far cold light behind it all, so the tallest stones have an outline even in the dark */
     lit += vec3(0.05, 0.1, 0.24) * (worn * (0.12 + 1.1 * smoothstep(0.5, 6.0, p.z)) + (0.05 + 0.1 * smoothstep(1.0, 7.0, p.z)) * (max(-n.x, 0.0) + 0.35 * n.y) + 0.35 * pow(max(dot(reflect(rd, m), normalize(vec3(-0.5, 0.35, 0.8))), 0.0), 18.0));

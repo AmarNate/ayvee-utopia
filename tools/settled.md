@@ -240,3 +240,10 @@ that he kept are proven here too.
 | "when the bass hits hard and then she like kind of echoes. That was great" | her outline leaves her on a hard kick; `bode_lines.mjs` | holds, he loves it (2 Jan) |
 | No white, no cuts and no black in calm light | `bode_lines.mjs` | holds |
 | Her feet stand on the controls, never behind them, on his window | stills at 1904x901 | holds |
+
+## 2 Jan 2027 · α1.7, Pelvy's new body
+| ruling | proof | state |
+|---|---|---|
+| His kit stays; the body is rebuilt so he is in the room with her: behind her, in front, small when far, big when close, his light on her | `pelvy_lines.mjs`; lines `pelvy.*` | his feel |
+| A new stack is a ring you see him win | `pelvy_lines.mjs` | his feel |
+| Passing builds go straight to the live app; a test copy only when several things could break | α1.6 and α1.7 released that way | holds |

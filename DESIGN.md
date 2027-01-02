@@ -194,3 +194,13 @@ they do with a song. These rules come out of the first three (Gali, Bod-e, Wren)
 
 Every new UI gets its own DESIGN.md with rules born from its own design. Traditional techniques are tools for
 making rules, not the rules themselves.
+
+## 14 · Pelvy (α1.7)
+- **He is somewhere, always.** A place in the room, a size that follows from it, something that can hide him, and a light that lands on
+  something. If he can only be drawn on top, he is not in that room yet.
+- **One lantern, many pens.** He is made once (`pelvyDraw`). A new room brings its own line and its own glow, never its own Pelvy.
+- **He wants something.** What he does comes from an idea with a reason a person could name: curious, shy, tired, greedy, begging. He never
+  drifts for the sake of drifting, and never does the same thing twice running.
+- **Springs, held back a little too little.** That is where the play is: he arrives late, overshoots, swings, lands.
+- **Every ring is a thing that happened.** It is won in front of you, it is lit while he has it, and it goes when he gives it.
+- **His own colour stays readable.** He fills with hers, but never so far that he is lost in front of her.

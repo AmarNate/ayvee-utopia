@@ -49,14 +49,14 @@ def gali_hingez():
         return verdict(o['Gali 120']['old_picture_gone_after_s'] < o['Gali 60']['old_picture_gone_after_s'] * 0.65, **o)
 @t
 def bode_pelvy():
-    """The controls: Bod-e's fade and ribbons (made time-true in 1.3.1) and Pelvy's bob at 30, 60, 120."""
+    """The controls: Bod-e's fade and ribbons (made time-true in 1.3.1) at 30, 60, 120. (Pelvy has his own: standing/pelvy_lines.mjs)"""
     with rig() as (b, u):
         o = {}
         for fps in (30, 60, 120):
             g = listen(b, u + 'probe/index.html')
             o[f'{fps} fps'] = g.evaluate("""(fps)=>{__run(4,fps);const A=__AVX;const wipe=Math.log(.1)/Math.log(1-A.hostFade)/fps;let span=0;for(const p of A.P)span+=p.tl[p.tl.length-1][2]-p.tl[0][2];
-             A.setCharges(2);const ys=[];A.PV.roamT=1e9;A.PV.roamX=100;A.PV.roamY=100;A.PV.lx=100;A.PV.ly=100;__run(1,fps);const real=A.PV.chase;__run(4,fps,()=>{A.PV.chase.length=0;A.PV.roamX=100;A.PV.roamY=100;ys.push(A.PV.ly)});return {old_picture_gone_after_s:+wipe.toFixed(2),ribbon_s:+(span/A.P.length).toFixed(3),pelvy_bob_px:+((Math.max(...ys)-Math.min(...ys))/2).toFixed(2)}}""", fps); g.context.close()
-        return verdict(abs(o['120 fps']['old_picture_gone_after_s'] - o['60 fps']['old_picture_gone_after_s']) > 0.05 or o['120 fps']['pelvy_bob_px'] > 1.5 * o['60 fps']['pelvy_bob_px'], **o)
+             return {old_picture_gone_after_s:+wipe.toFixed(2),ribbon_s:+(span/A.P.length).toFixed(3)}}""", fps); g.context.close()
+        return verdict(abs(o['120 fps']['old_picture_gone_after_s'] - o['60 fps']['old_picture_gone_after_s']) > 0.05, **o)
 @t
 def ears_rate():
     """The ears take a listen every 12 ms; on a busy machine they get fewer. The same 20 s of the same song at 80 and at 16 listens a second."""

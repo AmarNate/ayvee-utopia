@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Ay-Vee Utopia α1.6</title>
-<meta name="version" content="α1.6">
+<meta name="version" content="α1.7">
 <!-- α1.5.1: the home-screen app, its own icon (C, the release) and its label Ay-Vee -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -89,13 +89,13 @@ window.AVFiles = (function () {
   return { arrived: () => (up = !lost) };
 })();
 </script>
-<link rel="stylesheet" href="css/base.css?v=1.6">
-<link rel="stylesheet" href="css/parts.css?v=1.6">
-<link rel="stylesheet" href="css/cards.css?v=1.6">
-<link rel="stylesheet" href="css/hud.css?v=1.6">
-<link rel="stylesheet" href="css/computer.css?v=1.6">
-<link rel="stylesheet" href="css/phone.css?v=1.6">
-<link rel="stylesheet" href="css/home.css?v=1.6">
+<link rel="stylesheet" href="css/base.css?v=1.7">
+<link rel="stylesheet" href="css/parts.css?v=1.7">
+<link rel="stylesheet" href="css/cards.css?v=1.7">
+<link rel="stylesheet" href="css/hud.css?v=1.7">
+<link rel="stylesheet" href="css/computer.css?v=1.7">
+<link rel="stylesheet" href="css/phone.css?v=1.7">
+<link rel="stylesheet" href="css/home.css?v=1.7">
 
 </head>
 
@@ -282,7 +282,7 @@ window.AVFiles = (function () {
     <div class="tindex" id="tindex"></div>
     <div class="row2"><div class="sw sw-lime"></div><div><b>You and Pelvy.</b> <span id="youLine"></span></div></div>
     <div id="legPelvy">
-      <div class="row2"><div class="sw sw-pelvy"></div><div><b>Pelvy.</b> A small lantern at the embodiment's side. He gathers the Echoes: motes drift from her into him, and his three rings are his stacks. Under her he gives back what she just did, a beat late, on dark water, and the deepest bass (the part you feel more than hear) ripples it.</div></div>
+      <div class="row2"><div class="sw sw-pelvy"></div><div><b>Pelvy.</b> A small lantern, and he lives in the room with them: he hides behind her, comes up close to have a look at you, and his light falls on whoever is near. She throws him Echoes and he darts after them. His three rings are his stacks; when he wins one you see it fall into place. At three he can't sit still, and hops at her: please. On a Focus he dives into her and gives it all back.</div></div>
       <div class="row2"><div class="sw sw-lime"></div><div><b>His stacks.</b> Every hundred Echoes is one stack. He holds three at most; full, he can't sit still and hops at whoever is on stage. Focus is you letting him: he turns what he gathered into the Focused Frequency and catches it again on the way down.</div></div>
     </div>
     <div id="legHinge" class="hide">
@@ -366,7 +366,7 @@ window.AVFiles = (function () {
        ribbons.js   every point's last positions, drawn as light, in tiles
        guard.js     watches the frame rate and steps the quality down, or back up, one notch at a time
        bode.js      her steps, in the order they are drawn (renderBode)
-       pelvy.js     the companion: the Echo layer
+       pelvy.js, pelvy-body.js   the companion: what he wants and how he gets there, and what he is made of in each room
        hingez.js    the slab, the hinges, the strings (internal id: hinge)
        wren.js      the spark (internal id: cyn)
        gali.js      the water (internal id: tyde), flat: for a browser with no graphics card to draw with
@@ -392,44 +392,45 @@ window.AVFiles = (function () {
      Internal ids are older than the names: bode = Bod-e, tyde = Gali, hinge = Hingez, cyn = Wren.
      The home stands above the scripts, so its dark covers the studio until everything has started.
      ====================================================================== -->
-<script src="js/vendor/mp4-muxer.js?v=1.6"></script>
-<script src="js/db.js?v=1.6"></script>
-<script src="js/stage.js?v=1.6"></script>
-<script src="js/shared.js?v=1.6"></script>
-<script src="js/focus.js?v=1.6"></script>
-<script src="js/ears.js?v=1.6"></script>
-<script src="js/song.js?v=1.6"></script>
-<script src="js/body.js?v=1.6"></script>
-<script src="js/ribbons.js?v=1.6"></script>
-<script src="js/guard.js?v=1.6"></script>
-<script src="js/bode.js?v=1.6"></script>
-<script src="js/pelvy.js?v=1.6"></script>
-<script src="js/hingez.js?v=1.6"></script>
-<script src="js/wren.js?v=1.6"></script>
-<script src="js/gali.js?v=1.6"></script>
-<script src="js/card.js?v=1.6"></script>
-<script src="js/bode-ears.js?v=1.6"></script>
-<script src="js/bode-hear.js?v=1.6"></script>
-<script src="js/bode-rig.js?v=1.6"></script>
-<script src="js/bode-dance.js?v=1.6"></script>
-<script src="js/bode-light.js?v=1.6"></script>
-<script src="js/bode-around.js?v=1.6"></script>
-<script src="js/bode-draw.js?v=1.6"></script>
-<script src="js/gali-light.js?v=1.6"></script>
-<script src="js/gali-body.js?v=1.6"></script>
-<script src="js/wren-light.js?v=1.6"></script>
-<script src="js/wren-body.js?v=1.6"></script>
-<script src="js/card-start.js?v=1.6"></script>
-<script src="js/loop.js?v=1.6"></script>
-<script src="js/songs.js?v=1.6"></script>
-<script src="js/lab.js?v=1.6"></script>
-<script src="js/hud.js?v=1.6"></script>
-<script src="js/studio.js?v=1.6"></script>
-<script src="js/help.js?v=1.6"></script>
-<script src="js/clip.js?v=1.6"></script>
-<script src="js/tell.js?v=1.6"></script>
-<script src="js/tour.js?v=1.6"></script>
-<script src="js/start.js?v=1.6"></script>
-<script src="js/home.js?v=1.6"></script>
+<script src="js/vendor/mp4-muxer.js?v=1.7"></script>
+<script src="js/db.js?v=1.7"></script>
+<script src="js/stage.js?v=1.7"></script>
+<script src="js/shared.js?v=1.7"></script>
+<script src="js/focus.js?v=1.7"></script>
+<script src="js/ears.js?v=1.7"></script>
+<script src="js/song.js?v=1.7"></script>
+<script src="js/body.js?v=1.7"></script>
+<script src="js/ribbons.js?v=1.7"></script>
+<script src="js/guard.js?v=1.7"></script>
+<script src="js/bode.js?v=1.7"></script>
+<script src="js/pelvy.js?v=1.7"></script>
+<script src="js/hingez.js?v=1.7"></script>
+<script src="js/wren.js?v=1.7"></script>
+<script src="js/gali.js?v=1.7"></script>
+<script src="js/card.js?v=1.7"></script>
+<script src="js/bode-ears.js?v=1.7"></script>
+<script src="js/bode-hear.js?v=1.7"></script>
+<script src="js/bode-rig.js?v=1.7"></script>
+<script src="js/bode-dance.js?v=1.7"></script>
+<script src="js/bode-light.js?v=1.7"></script>
+<script src="js/bode-around.js?v=1.7"></script>
+<script src="js/bode-draw.js?v=1.7"></script>
+<script src="js/gali-light.js?v=1.7"></script>
+<script src="js/gali-body.js?v=1.7"></script>
+<script src="js/wren-light.js?v=1.7"></script>
+<script src="js/wren-body.js?v=1.7"></script>
+<script src="js/pelvy-body.js?v=1.7"></script>
+<script src="js/card-start.js?v=1.7"></script>
+<script src="js/loop.js?v=1.7"></script>
+<script src="js/songs.js?v=1.7"></script>
+<script src="js/lab.js?v=1.7"></script>
+<script src="js/hud.js?v=1.7"></script>
+<script src="js/studio.js?v=1.7"></script>
+<script src="js/help.js?v=1.7"></script>
+<script src="js/clip.js?v=1.7"></script>
+<script src="js/tell.js?v=1.7"></script>
+<script src="js/tour.js?v=1.7"></script>
+<script src="js/start.js?v=1.7"></script>
+<script src="js/home.js?v=1.7"></script>
 </body>
 </html>

@@ -143,6 +143,8 @@ uniform vec4 uFlower[7];    // x, y, size, turn
 uniform vec4 uTint[7];      // its colour, how open it is
 uniform float uGlow;        // how much light there is at all
 uniform float uDim;
+uniform vec4 uLantern;      // Pelvy, while he is out in the room: where he is, how much light he gives
+uniform vec3 uLanternInk;
 out vec4 o;
 const vec3 AQUA = vec3(0.165, 0.83, 1.0);
 /* nothing here goes white: the strongest channel bends under 0.92 and the colour stays */
@@ -249,7 +251,10 @@ void main() {
     c += AQUA * exp(-pow((r - uReach * 0.79) * 26.0, 2.0)) * 0.05 * uOn.x;
     c += AQUA * crest * (0.1 + 0.32 * edge);
     c += vec3(0.004, 0.012, 0.02) * far;
-    /* his light on the floor when he is inside her */
+    /* his light on the floor: under him while he is out in the room, and round her foot once he is inside her */
+    vec3 pl = uLantern.xyz - p;
+    float pq = dot(pl, pl);
+    c += uLanternInk * uLantern.w * 0.05 / (0.05 + pq * 1.3) * pl.y / sqrt(pq) * (0.55 + 0.45 * min(dot(lit, vec3(0.4)), 2.0)) * grain;
     float pr = length(p.xz - uPelvy.xz);
     c += uPelvyInk * uPelvy.w * (0.16 * exp(-pr * 1.6) + 0.12 * exp(-pow(sin(pr * 5.5 - uT * 5.0) * 2.6, 2.0)) * exp(-pr * 1.1));
   } else c += vec3(0.0025, 0.008, 0.017);
@@ -354,17 +359,7 @@ vec3 within(vec3 p, vec3 d, float far) {
   if (uPelvy.w > 0.001) {
     vec3 w = uPelvy.xyz - p;
     float t = clamp(dot(w, d), 0.0, far), off = length(w - d * t);
-    vec3 hot = mix(uPelvyInk, vec3(0.9, 1.0, 0.8), 0.45);
-    float beat = 1.0 + 0.1 * sin(uT * 6.0);
-    c += (hot * smoothstep(0.125 * beat, 0.1 * beat, off) * 1.25 + uPelvyInk * exp(-off * 6.0) * 0.75 + vec3(0.3, 0.62, 0.9) * exp(-off * 2.4) * 0.16) * uPelvy.w;
-    for (int i = 0; i < 3; i++) {
-      float a = uT * (0.5 + 0.17 * float(i)) + float(i) * 2.1;
-      vec3 n = normalize(vec3(sin(a) * 0.8, 1.0, cos(a) * 0.8));
-      float tt = dot(w, n) / (abs(dot(d, n)) < 0.02 ? 0.02 : dot(d, n));
-      if (tt < 0.0 || tt > far) continue;
-      float e = length(p + d * tt - uPelvy.xyz) - (0.24 + 0.13 * float(i)) * beat;
-      c += uPelvyInk * (exp(-e * e * 5200.0) * 0.95 + exp(-abs(e) * 42.0) * 0.16) * uPelvy.w;
-    }
+    c += (uPelvyInk * exp(-off * 6.0) * 0.55 + uPelvyInk * exp(-off * 2.2) * 0.2) * uPelvy.w;      // his light in the water; he himself is drawn in it
   }
   return c;
 }
@@ -418,6 +413,14 @@ vec3 her(vec3 p, vec3 rd, float px) {
   /* her edge: light that ran along inside her skin */
   c = mix(c, back, sheen) + back * 0.085;
   c += AQUA * pow(1.0 - face, 3.2) * (0.2 + 0.32 * uFizz.y) * uGlow;
+  if (uLantern.w > 0.01) {
+    /* Pelvy beside her: his small light on her skin, and, from behind, through her */
+    vec3 l = uLantern.xyz - p;
+    float q2 = dot(l, l), by = uLantern.w / (0.1 + q2 * 1.5);
+    l /= sqrt(q2);
+    float through = pow(max(dot(rd, l), 0.0), 3.0) * exp(-s * 0.9);
+    c += uLanternInk * by * (pow(max(dot(reflect(rd, n), l), 0.0), 70.0) * 0.9 + max(dot(n, l), 0.0) * (0.03 + 0.1 * pow(1.0 - face, 2.0)) + 0.07 * through);
+  }
   c += vec3(0.62, 0.95, 1.0) * smoothstep(0.976, 0.986, dot(reflect(rd, n), -uLamp)) * 0.8 * uOn.x;
   if (uOn.w > 0.0 && uFizz.x > 0.01) {
     vec3 g = p * 15.0, id = floor(g);

@@ -1,5 +1,27 @@
 # Ay-Vee changelog
 
+## α1.7 · 2 Jan 2027 · Pelvy moves in
+Base: α1.6. Asked: "a little bit of an update" for him, "like a VGU": his kit stays, his body and how he moves are new.
+
+**What was wrong:** he was a flat drawing laid over the finished picture. He could not go behind anybody, never got smaller, his light
+fell on nothing, he burned out to white where he crossed her, and his motes read as pale specks.
+**Now** (`pelvy.js`: what he wants and how he gets there; `pelvy-body.js`: what he is made of, in each room):
+- He has a place in the room, in R, and moves on springs: he overshoots, swings and lands. He has ideas (round her, a look at you, hide
+  and peek, a rest over the floor), never the same one twice running; a hit pops him up; at three stacks he hops at her.
+- One drawing of him, and a pen for every room: Bod-e's strokes, Gali's and Wren's pieces, and the flat one (Hingez, or no card).
+  Bod-e hides him by her bones, Gali's water bends him and her floor gives him back, Wren's stones stand before him.
+- His light: a little of his colour on Bod-e's strings near him (nothing else of her is touched: her movement and her light are as they
+  were), on Gali's skin and through her, on the stones, on the floors.
+- A stack that is won is a ring that opens wide and falls in, and a loop. A catch is a gold ring and a loop.
+- From lime to her colour he goes round the colours, not straight across (with Hingez he met a grey in the middle). By Gali and Wren he
+  keeps half of his own, or he was lost in them.
+- His water under the flat selves is as it was. What he earns is as it was.
+- Words: his paragraph in the guide.
+
+**Checked:** `tools/standing/pelvy_lines.mjs` (a minute of him in every room: caught, in sight, never through her or the floor, behind
+and in front, the same at 30, 60, 120 and 144 frames, calm, a Focus, the phone, no card), the other standing checks, the linters, and a
+cold reader: 8 findings, all fixed but one (the pen for Gali's and Wren's rooms makes small lists every frame: 0.2 ms).
+
 ## α1.6 · 2 Jan 2027 · three stand up
 Base: α1.5.2a. Asked: Gali and Wren designed fresh, Bod-e re-imagined so that she moves like somebody. Made in a test copy
 (`preview/`, 28 Dec to 2 Jan) and released from it on his word; that folder only points here now.

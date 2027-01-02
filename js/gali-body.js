@@ -437,7 +437,12 @@ function gbStep(d) {
 
 // ---- the card (card.js) ----
 const GL3 = { reach: 2.05, top: 6, side: 190, map: 768, lamp: [0, -1, 0] };
-cardWants('tyde', { gRays: [GALI_VS_RAYS, GALI_FS_RAYS], gRoom: [GALI_VS_QUAD, GALI_FS_ROOM], gHer: [GALI_VS_QUAD, GALI_FS_HER] });
+cardWants('tyde', {
+  gRays: [GALI_VS_RAYS, GALI_FS_RAYS],
+  gRoom: [GALI_VS_QUAD, GALI_FS_ROOM],
+  gHer: [GALI_VS_QUAD, GALI_FS_HER],
+  pieces: [PIECE_VS, PIECE_FS],
+});
 const flat = {
   node: new Float32Array(32),
   drop: new Float32Array(GALI_DROPS * 4),
@@ -527,10 +532,11 @@ function glHer(u) {
   if (u.uDrops) gl.uniform1i(u.uDrops, flat.drops);
   if (u.uLamp) gl.uniform3f(u.uLamp, GL3.lamp[0], GL3.lamp[1], GL3.lamp[2]);
 }
+const GALI_PITCH = 0.2; // the eye looks a little down
 function glSeen(u) {
   const gl = CARD.gl,
     s = CARD.s,
-    p = 0.2;
+    p = GALI_PITCH;
   gl.uniform2f(u.uRes, CARD.cv.width, CARD.cv.height);
   gl.uniform4f(u.uCam, cx * s, CARD.cv.height - cy * s, R * s, D);
   gl.uniform2f(u.uPitch, Math.cos(p), Math.sin(p));
@@ -542,9 +548,10 @@ function glSeen(u) {
   if (u.uGlow) gl.uniform1f(u.uGlow, 0.75 + GB.open * 0.55);
   gl.uniform1f(u.uDim, (calm ? 0.6 : 1) * (1 - 0.35 * smooth01(GB.ball)));
   const pv = gbPelvy(),
-    ink = pelvyCol(1).map((v) => v / 255);
+    ink = pvInk().map((v) => v / 255);
+  pelvyTell(u);
   if (u.uPelvy) gl.uniform4f(u.uPelvy, pv.x, pv.y, pv.z, pv.is);
-  if (u.uPelvyInk) gl.uniform3f(u.uPelvyInk, lerp(0.71, ink[0], 0.35), lerp(1, ink[1], 0.35), lerp(0.24, ink[2], 0.35));
+  if (u.uPelvyInk) gl.uniform3f(u.uPelvyInk, ...ink);
 }
 // where he is once he has dived in: he drifts round her middle like someone who found a pool
 function gbPelvy() {
@@ -604,6 +611,7 @@ function glScene() {
   gl.uniform1i(u.uRays, 0);
   gl.uniform4fv(u.uRing, flat.ring);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  pelvyInPieces('before', GALI_PITCH, false);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D, wall.tex);
@@ -620,6 +628,7 @@ function glScene() {
   gl.uniform2f(u.uFizz, clamp(highs, 0, 1.2), GB.open);
   gl.uniform1i(u.uSteps, [64, 56, 48, 40][cardNotch()]);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  pelvyInPieces('after', GALI_PITCH, false);
 }
 // a ball that holds her whole body, so the rays that pass wide of her cost nothing
 function gbBound() {
@@ -656,6 +665,7 @@ function galiFrame() {
   })();
   gbStep(dt);
   cardBegin();
+  pelvyIn(dt);
   glPack();
   glRays();
   glScene();

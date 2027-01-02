@@ -322,6 +322,7 @@ function wrenFrame() {
       k = 1 - Math.exp(-dt * 9);
     WB.head = wbUnit([lerp(WB.head[0], to[0], k), lerp(WB.head[1], to[1] * 0.7, k), lerp(WB.head[2], to[2], k)]);
   }
+  pelvyIn(dt);
   wbCoals();
   wbCinders();
   wbDust();
@@ -351,11 +352,13 @@ function wrenFrame() {
   gl.uniform3f(u.uHead, ...WB.head);
   gl.uniform4fv(u.uKin, WB.lamps);
   gl.uniform1i(u.uKins, lamps);
+  pelvyTell(u);
   gl.uniform4fv(u.uCoal, WB.coals);
   gl.uniform3f(u.uFocus, ff.on && ff.shape === 'cyn' ? FF.w * soft : 0, clamp(band[0], 0, 1), LY.wcoals ? 1 : 0);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   gl.depthFunc(gl.LEQUAL);
   pieceSend(wbPitch, true);
+  pelvyInPieces('any', wbPitch, true);
   wbStormDraw();
   wbFly();
   pieceSend(wbPitch, false);

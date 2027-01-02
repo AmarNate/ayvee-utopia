@@ -266,6 +266,19 @@ function pieceSpark(p, r, v, c, a) {
   ];
   for (const [s, k] of q) pieceCorner(corner(s, k), s, k, c, a, 0, 0);
 }
+// a round light at p, r wide, all of it in its own colour. edge: how fast it falls away from its middle
+function pieceGlow(p, r, c, a, edge) {
+  if (a <= 0.004 || r <= 0) return;
+  for (const [s, k] of [
+    [-1, -1],
+    [1, -1],
+    [-1, 1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ])
+    pieceCorner([p[0] + s * r, p[1] + k * r * eyeC, p[2] + k * r * eyeS], s, k, c, a, 3, clamp(edge / 8, 0, 0.99));
+}
 /* a ribbon through the points of pts, from its tail to its head. each point: place, half its width as a vector, strength.
    kind 1: flame.  kind 2: a thread with a bright middle */
 function pieceRibbon(pts, c, kind, seed) {
@@ -341,6 +354,8 @@ void main() {
     float in_ = smoothstep(0.02, 0.1, body);
     c = heat(clamp(body * 1.25 + u * 0.28 - 0.08, 0.0, 1.2)) * in_ + vec3(0.32, 0.05, 0.0) * smoothstep(-0.25, 0.12, body) * 0.35;
     c *= mix(vec3(1.0), vInk.rgb, 0.35);
+  } else if (kind > 2.5) {
+    c = vInk.rgb * pow(max(0.0, 1.0 - length(vIn)), fract(vKind) * 8.0);
   } else {
     float v = abs(vIn.y);
     c = vInk.rgb * (smoothstep(0.34, 0.16, v) * 0.9 + pow(1.0 - v, 3.0) * 0.3);

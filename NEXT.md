@@ -3,8 +3,9 @@
 Carried from memory on 5 Dec 2026. Each new 1.x version gets a fresh chat.
 
 ## α1.6
-- **2 Jan 2027 · α1.6 is live.** He wants builds released when they pass; a test copy only when several things could break. Next, in order: Pelvy's new body (his kit
-  stays), then bones for Gali, then Hingez. The iPhone needs his hands.
+- **2 Jan 2027 · α1.6 is live.** He wants builds released when they pass; a test copy only when several things could break. Pelvy's new body followed the same night
+  (α1.7). Proposed next, from the movement test: bones and ears for Gali (she keeps one pose through a whole song), then Hingez (his
+  slabs hardly swing, he is still flat, and his Focus burns to white). Wren moves well and needs none. The iPhone needs his hands.
 - **28 Dec 2026 · the standing bodies.** Bod-e, Gali and Wren are drawn by the graphics card in the test copy (`preview/`, live under
   /preview/); the app itself is untouched. Gali's sketch was approved the same day; Bod-e and Wren followed in one go, with every
   look from before set aside (DESIGN.md, 13). Hingez is the one awake body that is still flat.
